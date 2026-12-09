@@ -1,0 +1,23 @@
+# TA1 — Observasi kompetitor
+
+Desk review pada 9 Desember 2026 WIB menggunakan Microsoft Edge, viewport 1440 × 940 px, tanpa login. Analisis membahas apa yang terlihat dan dampak yang masih perlu diuji. Screenshot verifikasi atau kesalahan mendokumentasikan kondisi akses saat itu.
+
+| Situs dan tugas | Observasi | Dampak menurut guideline | Keputusan untuk Cari Aja Dulu | Bukti |
+| --- | --- | --- | --- | --- |
+| GSMArena · menemukan cara membandingkan model | Halaman Compare specs menampilkan tiga kolom dengan kolom kiri terisi dan dua slot tersedia. Sidebar merek, area iklan, dan banner juga tampil sebelum tabel spesifikasi terlihat pada viewport yang dibuka. | Slot berdampingan memberi petunjuk visual dan mendukung recognition. Konten sebelum tabel menambah jarak ke informasi utama pada ukuran observasi. | Tampilkan jumlah kandidat, tindakan tambah/hapus, dan tabel dekat satu sama lain. | [Halaman Compare specs](https://www.gsmarena.com/compare.php3), [screenshot](evidence/gsmarena.png) |
+| YouTube · mencari review dari GadgetIn | Hasil kueri menampilkan thumbnail, judul, kreator, dan kontrol seperti Video dan Baru diupload. Hasil yang terlihat mencakup kompilasi rekomendasi, review model, dan kartu kanal. Kartu hasil yang diamati tidak menampilkan perbandingan spesifikasi. | Thumbnail dan nama kreator mendukung recognition. Ragam hasil cocok untuk eksplorasi, tetapi pengguna yang ingin menilai dua HP masih harus mengekstrak model dan spesifikasinya. | Tampilkan kreator dan periode, lalu hubungkan video yang cocok ke detail model terkait. | [Hasil pencarian](https://www.youtube.com/results?search_query=gadgetin+review+hp), [screenshot](evidence/youtube.png) |
+| TikTok · mencari review HP | Halaman pencarian menampilkan kategori Teratas, Pengguna, Video, LIVE, dan Foto. Pada sesi observasi area hasil menampilkan kesalahan server dengan tombol Coba lagi. | Tombol memberi tindakan pemulihan yang jelas. Pada sesi tersebut, tugas menemukan review berhenti sebelum konten bisa dinilai. | Saat sumber video bermasalah, tampilkan penjelasan dan sediakan jalur lewat katalog. | [Pencarian TikTok](https://www.tiktok.com/search?q=review%20hp), [screenshot](evidence/tiktok.png) |
+| Kimovil · menilai perbandingan harga | Browser menampilkan pemeriksaan keamanan pada halaman Compare Mobile Phones dan saat membuka rute alternatif. Teks halaman publik yang dapat dibaca memuat bagian filter dan urutan serta penjelasan perbandingan harga toko. | Tata letak dan perilaku filter masih menunggu observasi visual. | Catat hipotesis untuk diuji tim, yaitu kejelasan konteks harga, mata uang, dan varian pada daftar hasil. | [Teks halaman publik](https://www.kimovil.com/en/compare-smartphones), [screenshot akses](evidence/kimovil.png) |
+| NanoReview · menemukan perbandingan model | Browser menampilkan pemeriksaan keamanan pada halaman Compare Smartphones dan beranda. Teks halaman publik yang dapat dibaca mencantumkan daftar perbandingan perangkat yang tersedia. | Visibilitas kontrol tambah model dan cara memaknai ringkasan spesifikasi masih menunggu observasi visual. | Catat hipotesis untuk diuji tim, yaitu apakah perbedaan spesifikasi tetap terbaca pada mobile. | [Teks halaman publik](https://nanoreview.net/en/phone-compare), [screenshot akses](evidence/nanoreview.png) |
+
+GSMArena memberi pertanda tentang cara menyusun perangkat sebelum pengguna membaca tabel. Untuk tugas yang menekankan efisiensi, blok besar di atas tabel berpotensi menghambat pemindaian. YouTube memberi petunjuk kreator dan waktu yang berguna untuk mencari review, sementara evaluasi spesifikasi tetap membutuhkan langkah tambahan. TikTok menunjukkan pentingnya memberi pengguna jalur pemulihan saat sumber konten gagal. Ini merupakan penilaian berbasis tugas dan pedoman. Uji dengan peserta diperlukan untuk menilai dampak perilaku pada target Cari Aja Dulu. [Nielsen Norman Group, 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
+
+## Template lanjutan untuk tim
+
+1. Pilih tugas, URL, perangkat, viewport, dan keadaan login. Catat tanggal dan zona waktu.
+2. Jalankan alur secara normal. Tulis langkah dan respons yang terlihat, lalu ambil screenshot konteks yang mendukung catatan.
+3. Kaitkan contoh yang membantu atau menghambat tugas dengan satu atau lebih pedoman. Pisahkan dampak yang diamati dan dugaan yang perlu diuji.
+
+| Situs dan URL | Waktu dan perangkat | Tugas dan langkah | Respons yang diamati | Pedoman dan alasan | Bukti screenshot | Implikasi atau status |
+| --- | --- | --- | --- | --- | --- | --- |
+| [situs] | [tanggal, WIB, viewport, login] | [tujuan, urutan] | [apa yang terlihat] | [pedoman dan kaitan dengan tugas] | [path atau akses terkendala] | [keputusan atau langkah verifikasi] |
