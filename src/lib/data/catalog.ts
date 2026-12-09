@@ -1,0 +1,52 @@
+import { z } from "zod";
+import phoneRows from "@/data/phones.json";
+import creatorRows from "@/data/creators.json";
+import curatedRows from "@/data/curated.json";
+import { creatorSchema, curatedSchema, phoneSchema, slugSchema, type Phone } from "./schema";
+
+export const phones = z.array(phoneSchema).min(25).max(30).parse(phoneRows);
+export const creators = z.array(creatorSchema).parse(creatorRows);
+export const curated = curatedSchema.parse(curatedRows);
+const bySlug = new Map(phones.map((phone) => [phone.slug, phone]));
+
+export function getPhone(slug: string) {
+  return slugSchema.safeParse(slug).success ? bySlug.get(slug) : undefined;
+}
+
+export const normalize = (value: string) =>
+  value.normalize("NFKD").toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, " ").trim();
+
+function aliases(phone: Phone) {
+  return [...new Set([phone.name, ...phone.aliases].map(normalize))];
+}
+
+export function searchPhones(query: string, catalog: Phone[] = phones) {
+  const words = normalize(query).split(" ").filter(Boolean);
+  if (!words.length) return catalog;
+  return catalog
+    .map((phone) => ({ phone, names: aliases(phone) }))
+    .filter(({ names }) => names.some((name) => words.every((word) => name.includes(word))))
+    .sort((left, right) => Number(right.names.includes(words.join(" "))) - Number(left.names.includes(words.join(" "))))
+    .map(({ phone }) => phone);
+}
+
+// A shorter alias cannot be emitted when a suffix specifies a different variant.
+const variant = /^(plus|pro|ultra|max|mini|lite|fe|fold|edge|se|5g|4g)\b/;
+
+export function matchVideoPhone(title: string, catalog: Phone[] = phones) {
+  const normalized = " " + normalize(title) + " ";
+  const matches = new Set<string>();
+  for (const phone of catalog) {
+    for (const alias of aliases(phone)) {
+      if (alias.length < 4) continue;
+      const term = " " + alias + " ";
+      let position = normalized.indexOf(term);
+      while (position >= 0) {
+        const remainder = normalized.slice(position + term.length);
+        if (!variant.test(remainder)) matches.add(phone.slug);
+        position = normalized.indexOf(term, position + term.length - 1);
+      }
+    }
+  }
+  return matches.size === 1 ? [...matches][0] : null;
+}

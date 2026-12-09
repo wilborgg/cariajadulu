@@ -1,31 +1,36 @@
 # Status proyek Cari Aja Dulu
 
-Pembaruan 9 Desember 2026 WIB. **Checkpoint 1 · Prototype V1.**
+Pembaruan 9 Desember 2026 WIB. **Checkpoint 2 · Prototype V2 Initial High Fidelity.**
 
-## Hasil Fase 1
+## Hasil Fase 2
 
-| Pekerjaan | Status | Bukti |
+| Lingkup | Status | Bukti |
 | --- | --- | --- |
-| Setup | IMPLEMENTED | Next.js 16.5.1 App Router, TypeScript strict, Tailwind CSS, ESLint, npm lockfile, dan Git lokal. [Cara menjalankan](README.md) |
-| TA1 · Definisi proyek | IMPLEMENTED | Ruang lingkup, peran tim, kaitan bidang, dan observasi kompetitor. Identitas tim dan sebagian observasi kompetitor menunggu masukan. [TA1](docs/assessment/TA1-project-definition/README.md) |
-| TA2 · Data gathering | PENDING HUMAN DATA COLLECTION | Kuesioner 15 pertanyaan, wawancara 9 pertanyaan, consent, header CSV, serta template analisis dan interpretasi. [TA2](docs/assessment/TA2-data-gathering/README.md) |
-| TA3 · User dan task analysis | PROVISIONAL | Tiga persona, empathy maps, journey maps, enam HTA, prioritas MoSCoW, dan ketertelusuran. [TA3](docs/assessment/TA3-user-task-analysis/README.md) |
-| TA4 · Desain aktivitas dan wireframe | IMPLEMENTED | Arsitektur informasi, sitemap, user flow, activity diagrams, tabel interaction styles, dan tujuh layar grayscale dengan keadaan navigasi mobile. [TA4](docs/assessment/TA4-low-fidelity/README.md), [screenshot](prototypes/v1-low-fidelity/README.md) |
-| Prototype V1 | VERIFIED di browser | Simulasi HTML berjalan mandiri. Nama HP, harga, kreator, dan ulasan diberi label simulasi. Pilihan berlaku selama halaman aktif. Referensi Git lokal `prototype-v1`. |
+| Seluruh halaman inti | IMPLEMENTED | Beranda, Trending, Explore, 30 Detail HP, Compare, Smart Finder, Watchlist, serta About, Tentang Data, Privasi, 404, loading, dan error boundary. [TA5](docs/assessment/TA5-high-fidelity/README.md) |
+| Katalog lokal | IMPLEMENTED | 30 HP dari 15 merek, 23 harga referensi bersumber, dan tujuh harga kosong. Spesifikasi, rilis, dan harga yang belum dapat diverifikasi ditandai. [Data JSON](src/data/phones.json) |
+| Ulasan kreator | IMPLEMENTED, LIVE PENDING | YouTube Data API hanya dari server, cache default enam jam, empat tautan kurasi terverifikasi, serta tujuh kanal yang dapat diselesaikan lewat handle. [Deployment](DEPLOYMENT.md) |
+| Interaksi dan tema | VERIFIED di browser | Pencarian global, filter URL, Compare maksimal tiga, Smart Finder deterministik, Watchlist dengan Urungkan, dan preferensi tema gelap/terang. [Tests](tests/e2e/flows.spec.ts) |
+| Arah visual | IMPLEMENTED | Deskripsi referensi A–D dipakai. Logo SVG dan ikon orisinal, hero editorial, serta ilustrasi model yang secara eksplisit diberi label netral. [Design system](docs/DESIGN_SYSTEM.md) |
+| TA5 dan bukti visual | IMPLEMENTED | Screenshot desktop, mobile, dan Beranda terang. [Bukti dan penyempurnaan dari QA](docs/assessment/TA5-high-fidelity/README.md#bukti-layar) |
+| TA2 dan TA3 | PENDING HUMAN DATA COLLECTION · PROVISIONAL | Lampiran yang diterima berlabel simulasi. Persona, kebutuhan, dan requirement menunggu bukti pengguna nyata. [TA2](docs/assessment/TA2-data-gathering/README.md) |
+| Persiapan TA6 | TEMPLATE SIAP | [Lembar evaluasi heuristik](docs/assessment/TA6-evaluation/heuristic-evaluation.md) dan [cognitive walkthrough](docs/assessment/TA6-evaluation/cognitive-walkthrough.md). |
+| Git dan hosting | LOKAL · SIAP IMPOR | V1 tetap di tag `prototype-v1` pada `99cff34`. V2 disimpan di `prototype-v2`. Publikasi GitHub dan deployment ke Vercel Hobby menunggu izin. |
 
 ## Pemeriksaan yang dijalankan
 
-- `npm run lint`, `npm run typecheck`, dan `npm run build` lulus. Build produksi berhasil tanpa `YOUTUBE_API_KEY`. Halaman awal dari server produksi lokal mengembalikan HTTP 200 dan menampilkan judul Cari Aja Dulu di Edge.
-- Playwright dan Microsoft Edge memeriksa pencarian dan hasil kosong, reset dan filter, Trending dan review, rincian spesifikasi, batas tiga kandidat Compare, rekomendasi Smart Finder, serta Watchlist dengan Urungkan pada 1440 px dan 390 px. Navigasi mobile diperiksa dengan Enter dan Escape.
-- Tujuh layar diperiksa pada 360, 390, 768, 1024, 1440, dan 1920 px. Halaman tidak mengalami overflow horizontal dan kontrol utama yang diperiksa memenuhi tinggi 44 px. Tabel Compare memakai area gulir tersendiri.
+- `npm run lint` dan `npm run typecheck` lulus.
+- `npm run test` lulus dengan 9 tes Vitest. Cakupan mencakup skema JSON, pencarian/alias, filter, Finder, Compare/Watchlist, dan adapter YouTube dengan mock sukses, retry, kuota, key kosong, serta status cache.
+- `npm run build` lulus tanpa YouTube API key. Next.js membentuk 43 halaman statis termasuk 30 detail.
+- `npm run test:e2e` lulus dengan 15 tes pada build produksi lokal di Microsoft Edge tanpa API key. Rincian mencakup alur pencarian, Trending, filter, detail, Compare, Finder, Watchlist, dan tema, enam viewport 360–1920 px, axe-core pada tujuh layar di kedua tema, serta 17 screenshot.
+- QA implementasi memperbaiki presentasi hero mobile, kepadatan kolom Compare, dan asosiasi label kontrol Trending. [Catatan penyempurnaan](docs/assessment/TA5-high-fidelity/README.md#penyempurnaan-dari-pemeriksaan-browser)
 
-## Kendala dan masukan tim
+## Menunggu tindakan tim
 
-- TA1 mencatat kendala halaman hasil TikTok serta pemeriksaan keamanan Kimovil dan NanoReview. Lengkapi review visual bila tim dapat membuka UI tersebut. [Observasi kompetitor](docs/assessment/TA1-project-definition/observasi-kompetitor.md)
-- Isi nama/NIM dan riwayat konsep jika tim pernah mengganti topik. Tentukan kontak penanggung jawab dan tanggal pengelolaan data pada lembar persetujuan.
-- Pilot instrumen TA2, kumpulkan jawaban dan wawancara nyata, lalu serahkan ringkasan anonim serta ID temuan untuk memperbarui TA3. Usulan rekrutmen tim adalah 20 respons kuesioner dan 3–5 wawancara.
-- Pengujian perangkat mobile fisik, screen reader, dan pengguna nyata masih pending. Pemeriksaan browser menggunakan emulasi dan ukuran viewport.
+- Pilot instrumen TA2 dan simpan jawaban atau catatan wawancara di ruang privat. Bagikan ringkasan anonim agar kebutuhan dapat ditinjau.
+- Siapkan API key YouTube terbatasi jika ingin menguji live. Kanal, kuota produksi, status Connected, dan perubahan data lintas revalidation belum diverifikasi dengan API live.
+- Tinjau kurasi awal, harga katalog yang berubah, tujuh harga kosong, dan kelengkapan spesifikasi. Observasi visual TA1 untuk Kimovil dan NanoReview masih tertahan oleh pemeriksaan keamanan.
+- Setelah ada izin, publikasikan repository GitHub dan impor ke Vercel. Lanjutkan dengan evaluasi heuristik individual, walkthrough, dan uji screen reader serta perangkat fisik ketika Fase 3 disetujui.
 
-## Berikutnya
+## Riwayat
 
-Fase 2 dimulai setelah ada arahan lanjut. Cakupannya TA5, sistem desain, dan aplikasi high fidelity. Jika hasil TA2 belum tersedia saat fase dilanjutkan, persona dan requirement tetap PROVISIONAL. GitHub dan deploy Vercel menunggu tahapan yang sesuai. Integrasi YouTube dan katalog perangkat terverifikasi termasuk pekerjaan implementasi Fase 2.
+[Prototype V1](prototypes/v1-low-fidelity/README.md) dan bukti screenshot lama tetap tersedia. [Riwayat revisi](docs/REVISION_HISTORY.md)

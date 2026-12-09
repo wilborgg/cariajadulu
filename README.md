@@ -2,24 +2,27 @@
 
 **Sebelum Beli HP, Cari Aja Dulu.** Proyek kelompok BINUS University untuk COMP6800001 Human and Computer Interaction, 2026–2027 Semester 1. Tujuannya membantu pembeli HP di Indonesia menelusuri ulasan, memahami spesifikasi, dan mempersempit pilihan.
 
-## Coba Prototype V1
+## Coba Prototype V2
 
-Buka [wireframe grayscale](prototypes/v1-low-fidelity/index.html) langsung di browser. Gunakan menu dan contoh HP untuk mencoba pencarian, filter, navigasi review, Compare, Smart Finder, dan Watchlist. [Panduan alur dan screenshot desktop serta mobile](prototypes/v1-low-fidelity/README.md)
+Prototype V2 menyediakan Beranda, Trending, Explore, 30 halaman detail HP, Compare, Smart Finder, dan Watchlist dalam tema gelap dan terang. Coba pencarian dengan Ctrl/⌘ K. Filter Explore dan pilihan Compare bisa dibagikan lewat URL. [TA5 dan screenshot desktop serta mobile](docs/assessment/TA5-high-fidelity/README.md)
 
-## Jalankan fondasi Next.js
+## Jalankan di Windows
 
 Gunakan Node.js 24 LTS dan npm. Jalankan perintah dari root proyek.
 
 ```powershell
 npm ci
+Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Buka [localhost:3000](http://localhost:3000) untuk halaman awal. Integrasi YouTube berada di fase berikutnya. Halaman awal dapat dibangun tanpa API key.
+Buka [localhost:3000](http://localhost:3000). Jika `YOUTUBE_API_KEY` kosong, ulasan memakai tautan kurasi dan status `Not Configured`. Isi kunci privat di `.env.local` bila ingin mencoba sumber live. [Konfigurasi, troubleshooting, dan langkah deployment](DEPLOYMENT.md)
 
 ```powershell
 npm run lint
 npm run typecheck
+npm run test
+npm run test:e2e
 npm run build
 ```
 
@@ -30,4 +33,7 @@ npm run build
 - [TA2 · Instrumen riset](docs/assessment/TA2-data-gathering/README.md)
 - [TA3 · Analisis pengguna dan tugas](docs/assessment/TA3-user-task-analysis/README.md)
 - [TA4 · Arsitektur informasi dan wireframe](docs/assessment/TA4-low-fidelity/README.md)
+- [Prototype V1 · Wireframe standalone](prototypes/v1-low-fidelity/README.md)
+- [TA5 · High fidelity](docs/assessment/TA5-high-fidelity/README.md) dan [design system](docs/DESIGN_SYSTEM.md)
+- [TA6 · Template evaluasi heuristik](docs/assessment/TA6-evaluation/heuristic-evaluation.md) dan [cognitive walkthrough](docs/assessment/TA6-evaluation/cognitive-walkthrough.md)
 - [Prinsip HCI](docs/HCI_PRINCIPLES.md), [rubrik](docs/RUBRIC_MAPPING.md), [ketertelusuran kebutuhan](docs/REQUIREMENTS_TRACEABILITY.md), dan [riwayat revisi](docs/REVISION_HISTORY.md)

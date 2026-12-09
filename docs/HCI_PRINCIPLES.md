@@ -1,6 +1,25 @@
 # Penerapan prinsip HCI
 
-Pemetaan awal untuk Prototype V1. Rujukan layar menunjukkan keputusan yang bisa diperiksa di wireframe. Status evaluasi berubah ketika tersedia temuan penggunaan atau bukti otomatis yang spesifik. [Bukti Prototype V1](screenshots/v1-low-fidelity/)
+## Penerapan Prototype V2
+
+| Prinsip atau model | Implementasi dan manfaat pengguna | Bukti dan evaluasi |
+| --- | --- | --- |
+| User-Centered Design | V2 mengambil alur V1 sebagai titik awal dan mencatat setiap perubahan terhadap kebutuhan sementara. Studi TA2 akan menentukan apakah kebutuhan itu bertahan. | [TA5](assessment/TA5-high-fidelity/README.md), [traceability](REQUIREMENTS_TRACEABILITY.md). Menunggu bukti TA2. |
+| Conceptual model dan interface metaphor | Katalog menyajikan kandidat, Explore mempersempit, Detail memperjelas fakta, Compare menyandingkan, dan Watchlist mempertahankan pilihan. | [Detail](screenshots/v2-high-fidelity/desktop-detail.png), [Compare](screenshots/v2-high-fidelity/desktop-compare.png). Pemahaman pengguna menunggu walkthrough. |
+| Visibility, feedback, dan gulf of evaluation | Jumlah kandidat, progres wizard, filter aktif, status sumber, pesan kosong, dan toast memperlihatkan akibat aksi. | [Trending](screenshots/v2-high-fidelity/desktop-trending.png), [Finder](screenshots/v2-high-fidelity/mobile-finder.png). Berfungsi pada pemeriksaan browser. |
+| Constraints, error prevention, dan safety | Compare memiliki batas tiga, Finder meminta angka anggaran valid, dan label harga muncul bila rujukan ada. | [Compare](screenshots/v2-high-fidelity/mobile-compare.png), [tes Playwright](../tests/e2e/flows.spec.ts). Batas diuji. |
+| Mapping, affordance, dan consistency | Tombol telusuri, tambah, hapus, dan simpan dekat dengan objek terkait. Kontrol bersama mengikuti pola fokus dan pressed yang konsisten. | [Design system](DESIGN_SYSTEM.md), [Explore](screenshots/v2-high-fidelity/desktop-explore.png). Perlu penilaian pemahaman. |
+| Recognition, memory, dan gulf of execution | Dialog saran memakai nama model dan riwayat, sehingga pengguna dapat mengenali pilihan dan menemukan cara melanjutkan. | [Pencarian](../src/components/phone/search.tsx), [tes Playwright](../tests/e2e/flows.spec.ts). Keyboard dan riwayat diuji. |
+| Control, reversibility, dan Shneiderman | Reset filter, tombol Kembali, dan Urungkan menjaga pilihan dapat dikoreksi. | [Watchlist](screenshots/v2-high-fidelity/desktop-watchlist.png), [Finder](screenshots/v2-high-fidelity/desktop-finder.png). Alur pemulihan diuji di browser. |
+| Gestalt, Hick, dan progressive disclosure | Review dikelompokkan sebagai unggulan dan daftar, filter dibagi ke kebutuhan serta spesifikasi, dan rincian detail dapat dibuka sesuai tugas. | [Beranda](screenshots/v2-high-fidelity/desktop-beranda.png), [Detail](screenshots/v2-high-fidelity/mobile-detail.png). Dampak waktu dan perhatian menunggu uji. |
+| Fitts dan WCAG 2.2 AA | Sasaran tindakan utama 44 px, fokus terlihat, kontrol berlabel, dan sheet mendukung Escape. | [Design system](DESIGN_SYSTEM.md), [pemeriksaan browser](../PROJECT_STATUS.md). Screen reader dan HP fisik masih perlu uji. |
+| Emotional interaction dan trust | Bahasa pemulihan yang ramah, label ilustrasi, dan status data memberi pengguna cara melanjutkan tanpa menebak sumber. | [Tentang Data](../src/app/methodology/page.tsx), [Trending](screenshots/v2-high-fidelity/mobile-trending.png). Kepercayaan pengguna menunggu evaluasi. |
+
+Effectiveness dan utility dinilai dari penyelesaian tugas serta kecukupan informasi. Efficiency ditinjau melalui waktu dan langkah. Safety diuji lewat batas Compare dan Undo. Learnability dan memorability memerlukan pengamatan penggunaan pertama dan pemakaian kembali. Sasaran UX mencakup helpful, reassuring, dan rasa kendali saat mengubah pilihan. Instructing tampak pada filter dan pencarian, conversing pada langkah Finder, manipulating pada Compare/Watchlist, exploring pada discovery, serta responding pada feedback dan pemulihan. [Interaction styles per tugas](assessment/TA5-high-fidelity/README.md#interaction-styles-per-tugas)
+
+## Pemetaan awal Prototype V1
+
+Rujukan layar menunjukkan keputusan yang bisa diperiksa di wireframe. [Bukti Prototype V1](screenshots/v1-low-fidelity/)
 
 | Prinsip, model, atau pedoman | Implementasi dan komponen | Alasan dan manfaat | Bukti V1 | Status evaluasi |
 | --- | --- | --- | --- | --- |

@@ -2,6 +2,25 @@
 
 Seluruh requirement **PROVISIONAL**. Kolom TA2 merujuk ke instrumen yang siap dipakai. ID temuan dan revisi berbasis peserta menunggu pengumpulan data.
 
+## Bukti Prototype V2
+
+| Need → requirement | Komponen dan prinsip | Skenario pemeriksaan | Bukti V2 dan perubahan |
+| --- | --- | --- | --- |
+| N01 → R01 | PhoneSearch · visibility, recognition | Cari S25U lewat Ctrl/⌘ K, pilih saran dengan panah dan Enter. | [Beranda](screenshots/v2-high-fidelity/desktop-beranda.png). Ditambah autocomplete dan riwayat. |
+| N02 → R02 | Explore · Hick, user control | Pilih Gaming dan isi maksimal Rp3 juta, buka ulang URL, lalu reset. | [Explore](screenshots/v2-high-fidelity/mobile-explore.png). Filter sheet dan chip URL menggantikan kontrol sesi V1. |
+| N03 → R03 | ReviewShelf · visibility, kepercayaan sumber | Cek status tanpa key, saring GadgetIn, dan buka HP terkait. Periode dan tayangan diperiksa lewat logika serta mock. | [Trending](screenshots/v2-high-fidelity/desktop-trending.png). Kartu video beratribusi menggantikan data contoh. |
+| N04 → R04 | Detail dan Gallery · progressive disclosure | Cek harga dan sumber, buka kelompok spesifikasi, ganti sudut ilustrasi. | [Detail](screenshots/v2-high-fidelity/desktop-detail.png). Rincian dilengkapi status per data. |
+| N05 → R05 | CompareView dan tray · constraints, feedback | Tambah empat kandidat, periksa batas, hapus satu, dan lihat hanya perbedaan. | [Compare](screenshots/v2-high-fidelity/mobile-compare.png). Label tabel tetap terlihat saat digeser. |
+| N06 → R06 | Finder · guided interaction, mapping | Pilih budget dan kebutuhan, kembali, baca alasan, lalu simpan satu kandidat. | [Smart Finder](screenshots/v2-high-fidelity/desktop-finder.png). Scoring deterministik menggantikan simulasi. |
+| N07 → R07 | Watchlist dan localStorage · reversal | Tambah, muat ulang browser, hapus, dan urungkan. | [Watchlist](screenshots/v2-high-fidelity/mobile-watchlist.png). Pilihan bertahan dalam browser. |
+| N08 → R08 | Menu mobile dan CSS · Fitts, WCAG | Buka menu dan filter dengan fokus keyboard. Periksa layout pada enam viewport. | [Menu](screenshots/v2-high-fidelity/mobile-menu.png). Sasaran sentuh utama tetap terlihat. |
+| N09 → R09 | Cache YouTube dan status fallback · error recovery | Bangun tanpa key dan uji feed unavailable lewat mock; lanjut Explore. | [Beranda](screenshots/v2-high-fidelity/mobile-beranda.png). Status dan kurasi menggantikan simulasi. |
+| N10 → R10 | URL Explore dan Compare · efficiency | Muat ulang filter Explore dan buka tautan clipboard Compare di tab baru. | [Compare](screenshots/v2-high-fidelity/desktop-compare.png). Pilihan menjadi dapat dibagikan. |
+
+Lihat [hasil uji implementasi](../PROJECT_STATUS.md) dan [skenario evaluasi manusia berikutnya](assessment/TA6-evaluation/cognitive-walkthrough.md).
+
+## Pemetaan awal Prototype V1
+
 | User need | Requirement | Indikator TA2 yang akan diperiksa | UI component | Prinsip HCI | Skenario uji | Bukti desain V1 | Revisi |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | N01 · Cari dengan nama | R01 · Saran dan status hasil | Q05/Q07, W02/W03 | Pencarian beranda dan Explore | Recognition, feedback | Cari nama contoh, lalu cari istilah yang tidak cocok. | [Beranda](screenshots/v1-low-fidelity/desktop-beranda.png) | Menunggu TA2 |

@@ -1,0 +1,1517 @@
+[
+  {
+    "id": "poco-x7-pro-5g",
+    "slug": "poco-x7-pro-5g",
+    "name": "POCO X7 Pro 5G",
+    "brand": "POCO",
+    "aliases": [
+      "POCO X7 Pro",
+      "X7 Pro 5G",
+      "X7 Pro"
+    ],
+    "releaseDate": null,
+    "priceIdr": 5199000,
+    "priceSource": {
+      "name": "Katalog Xiaomi Indonesia",
+      "url": "https://buy.mi.co.id/id/products/851-0-1-0",
+      "checkedAt": "2026-12-09",
+      "note": "12 GB / 512 GB"
+    },
+    "specs": {
+      "chipset": "Dimensity 8400-Ultra",
+      "cpu": "Octa-core hingga 3,25 GHz",
+      "gpu": "Mali-G720",
+      "ramGb": 12,
+      "storageGb": 512,
+      "display": "6,67 inci AMOLED",
+      "resolution": "2712 × 1220",
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 8 MP ultra lebar",
+      "frontCamera": "20 MP",
+      "batteryMah": 6000,
+      "chargingW": 90,
+      "os": "Xiaomi HyperOS 2",
+      "connectivity": "5G, Wi-Fi 6, Bluetooth 5.4",
+      "weightG": null,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/poco-x7-pro/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "poco-x7-5g",
+    "slug": "poco-x7-5g",
+    "name": "POCO X7 5G",
+    "brand": "POCO",
+    "aliases": [
+      "POCO X7",
+      "X7 5G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 3799000,
+    "priceSource": {
+      "name": "Katalog Xiaomi Indonesia",
+      "url": "https://buy.mi.co.id/id/products/851-0-1-0",
+      "checkedAt": "2026-12-09",
+      "note": "8 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Dimensity 7300-Ultra",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 256,
+      "display": "6,67 inci AMOLED",
+      "resolution": "2712 × 1220",
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 8 MP ultra lebar + 2 MP makro",
+      "frontCamera": "20 MP",
+      "batteryMah": 5110,
+      "chargingW": 45,
+      "os": "Xiaomi HyperOS",
+      "connectivity": "5G",
+      "weightG": null,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/poco-x7/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "daily-driver"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "poco-m7-pro-5g",
+    "slug": "poco-m7-pro-5g",
+    "name": "POCO M7 Pro 5G",
+    "brand": "POCO",
+    "aliases": [
+      "POCO M7 Pro",
+      "M7 Pro 5G",
+      "M7 Pro"
+    ],
+    "releaseDate": null,
+    "priceIdr": 2999000,
+    "priceSource": {
+      "name": "POCO Store Indonesia",
+      "url": "https://www.mi.co.id/id/poco/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga mulai, basis katalog 8 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Dimensity 7025-Ultra",
+      "cpu": "Octa-core hingga 2,5 GHz",
+      "gpu": "IMG BXM-8-256",
+      "ramGb": 8,
+      "storageGb": 256,
+      "display": "6,67 inci AMOLED",
+      "resolution": "2400 × 1080",
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 2 MP kedalaman",
+      "frontCamera": "20 MP",
+      "batteryMah": 5110,
+      "chargingW": 45,
+      "os": "Xiaomi HyperOS",
+      "connectivity": "5G, Wi-Fi 5, Bluetooth 5.3, NFC",
+      "weightG": 190,
+      "ipRating": "IP64"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/poco-m7-pro-5g/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "daily-driver",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "poco-c85",
+    "slug": "poco-c85",
+    "name": "POCO C85",
+    "brand": "POCO",
+    "aliases": [
+      "C85"
+    ],
+    "releaseDate": null,
+    "priceIdr": 1549000,
+    "priceSource": {
+      "name": "POCO Store Indonesia",
+      "url": "https://www.mi.co.id/id/poco/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga mulai, basis katalog 6 GB / 128 GB"
+    },
+    "specs": {
+      "chipset": "Helio G81-Ultra",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 6,
+      "storageGb": 128,
+      "display": "6,9 inci Dot Drop",
+      "resolution": "1600 × 720",
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama",
+      "frontCamera": "8 MP",
+      "batteryMah": 6000,
+      "chargingW": 33,
+      "os": "Xiaomi HyperOS",
+      "connectivity": "4G, Wi-Fi dual-band, Bluetooth 5.4",
+      "weightG": null,
+      "ipRating": "IP64"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/poco-c85/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "poco-f7",
+    "slug": "poco-f7",
+    "name": "POCO F7",
+    "brand": "POCO",
+    "aliases": [
+      "F7 POCO"
+    ],
+    "releaseDate": null,
+    "priceIdr": 5999000,
+    "priceSource": {
+      "name": "POCO Store Indonesia",
+      "url": "https://www.mi.co.id/id/poco/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga mulai, basis katalog 12 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Snapdragon 8s Gen 4",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,83 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama + 8 MP ultra lebar",
+      "frontCamera": "20 MP",
+      "batteryMah": 6500,
+      "chargingW": 90,
+      "os": "Xiaomi HyperOS 2",
+      "connectivity": "5G, Wi-Fi 7, Bluetooth 6.0",
+      "weightG": null,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/poco-f7/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "battery-life"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "redmi-note-14-5g",
+    "slug": "redmi-note-14-5g",
+    "name": "Redmi Note 14 5G",
+    "brand": "Redmi",
+    "aliases": [
+      "Xiaomi Redmi Note 14 5G",
+      "Note 14 5G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 3199000,
+    "priceSource": {
+      "name": "Katalog Xiaomi Indonesia",
+      "url": "https://buy.mi.co.id/id/products/851-0-1-0",
+      "checkedAt": "2026-12-09",
+      "note": "8 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Dimensity 7025-Ultra",
+      "cpu": "Octa-core hingga 2,5 GHz",
+      "gpu": "IMG BXM-8-256",
+      "ramGb": 8,
+      "storageGb": 256,
+      "display": "6,67 inci AMOLED",
+      "resolution": "2400 × 1080",
+      "refreshHz": 120,
+      "rearCamera": "108 MP + 8 MP ultra lebar + 2 MP makro",
+      "frontCamera": "20 MP",
+      "batteryMah": 5110,
+      "chargingW": 45,
+      "os": "Xiaomi HyperOS",
+      "connectivity": "5G, Wi-Fi 5, Bluetooth 5.3",
+      "weightG": 190,
+      "ipRating": "IP64"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/redmi-note-14-5g/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "photography",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "redmi-note-14",
+    "slug": "redmi-note-14",
+    "name": "Redmi Note 14",
+    "brand": "Redmi",
+    "aliases": [
+      "Xiaomi Redmi Note 14",
+      "Redmi Note 14 4G",
+      "Note 14 4G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 2399000,
+    "priceSource": {
+      "name": "Katalog Xiaomi Indonesia",
+      "url": "https://buy.mi.co.id/id/products/851-0-1-0",
+      "checkedAt": "2026-12-09",
+      "note": "8 GB / 128 GB, 4G"
+    },
+    "specs": {
+      "chipset": "Helio G99-Ultra",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 128,
+      "display": "6,67 inci AMOLED",
+      "resolution": "2400 × 1080",
+      "refreshHz": 120,
+      "rearCamera": "108 MP + 2 MP kedalaman + 2 MP makro",
+      "frontCamera": "20 MP",
+      "batteryMah": 5500,
+      "chargingW": 33,
+      "os": "Xiaomi HyperOS",
+      "connectivity": "4G, Wi-Fi 5, Bluetooth 5.3",
+      "weightG": null,
+      "ipRating": null
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/redmi-note-14/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "redmi-a5",
+    "slug": "redmi-a5",
+    "name": "Redmi A5",
+    "brand": "Redmi",
+    "aliases": [
+      "Xiaomi Redmi A5"
+    ],
+    "releaseDate": null,
+    "priceIdr": 1599000,
+    "priceSource": {
+      "name": "Katalog Xiaomi Indonesia",
+      "url": "https://buy.mi.co.id/id/products/851-0-1-0",
+      "checkedAt": "2026-12-09",
+      "note": "4 GB / 128 GB"
+    },
+    "specs": {
+      "chipset": "Unisoc T7250",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 4,
+      "storageGb": 128,
+      "display": "6,88 inci",
+      "resolution": "1640 × 720",
+      "refreshHz": 120,
+      "rearCamera": "32 MP utama",
+      "frontCamera": "8 MP",
+      "batteryMah": 5200,
+      "chargingW": 15,
+      "os": "Android 15 Go Edition",
+      "connectivity": "4G, Wi-Fi dual-band, Bluetooth 5.2",
+      "weightG": null,
+      "ipRating": null
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/redmi-a5/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "xiaomi-15",
+    "slug": "xiaomi-15",
+    "name": "Xiaomi 15",
+    "brand": "Xiaomi",
+    "aliases": [
+      "Mi 15"
+    ],
+    "releaseDate": null,
+    "priceIdr": 11999000,
+    "priceSource": {
+      "name": "Katalog Xiaomi Indonesia",
+      "url": "https://buy.mi.co.id/id/products/851-0-1-0",
+      "checkedAt": "2026-12-09",
+      "note": "12 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Snapdragon 8 Elite",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,36 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama + 50 MP telefoto + 50 MP ultra lebar",
+      "frontCamera": "32 MP",
+      "batteryMah": 5240,
+      "chargingW": 90,
+      "os": "Xiaomi HyperOS 2",
+      "connectivity": "5G",
+      "weightG": null,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Spesifikasi Xiaomi Indonesia",
+      "url": "https://www.mi.co.id/id/product/xiaomi-15/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "photography",
+      "flagship",
+      "content-creator",
+      "compact"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "samsung-galaxy-a06-5g",
+    "slug": "samsung-galaxy-a06-5g",
+    "name": "Samsung Galaxy A06 5G",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy A06 5G",
+      "Samsung A06 5G"
+    ],
+    "releaseDate": "2025-03-12",
+    "priceIdr": 2399000,
+    "priceSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/galaxy-a06-5g-hape-dua-jutaan-gaming-lancar-dan-makin-aman",
+      "checkedAt": "2026-12-09",
+      "note": "Harga peluncuran · 6 GB / 128 GB"
+    },
+    "specs": {
+      "chipset": "Dimensity 6300",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 6,
+      "storageGb": 128,
+      "display": "6,7 inci",
+      "resolution": null,
+      "refreshHz": 90,
+      "rearCamera": null,
+      "frontCamera": null,
+      "batteryMah": 5000,
+      "chargingW": 25,
+      "os": "One UI 7",
+      "connectivity": "5G",
+      "weightG": null,
+      "ipRating": "IP54"
+    },
+    "specSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/galaxy-a06-5g-hape-dua-jutaan-gaming-lancar-dan-makin-aman",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "daily-driver",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "samsung-galaxy-a16-5g",
+    "slug": "samsung-galaxy-a16-5g",
+    "name": "Samsung Galaxy A16 5G",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy A16 5G",
+      "Samsung A16 5G"
+    ],
+    "releaseDate": "2024-11-20",
+    "priceIdr": 3799000,
+    "priceSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/upgrade-skill-gaming-kamu-dengan-galaxy-a16-5g-pasti-puas-mainnya",
+      "checkedAt": "2026-12-09",
+      "note": "Harga peluncuran"
+    },
+    "specs": {
+      "chipset": "Dimensity 6300",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 256,
+      "display": "6,7 inci Super AMOLED",
+      "resolution": null,
+      "refreshHz": 90,
+      "rearCamera": "50 MP utama",
+      "frontCamera": null,
+      "batteryMah": 5000,
+      "chargingW": 25,
+      "os": null,
+      "connectivity": "5G",
+      "weightG": null,
+      "ipRating": "IP54"
+    },
+    "specSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/upgrade-skill-gaming-kamu-dengan-galaxy-a16-5g-pasti-puas-mainnya",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "daily-driver"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "samsung-galaxy-a26-5g",
+    "slug": "samsung-galaxy-a26-5g",
+    "name": "Samsung Galaxy A26 5G",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy A26 5G",
+      "Samsung A26 5G"
+    ],
+    "releaseDate": "2025-04-10",
+    "priceIdr": 3999000,
+    "priceSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/galaxy-a26-5g-resmi-hadir-di-indonesia-jadi-awesome-buat-main-free-fire",
+      "checkedAt": "2026-12-09",
+      "note": "Harga perkenalan · saat peluncuran"
+    },
+    "specs": {
+      "chipset": "Exynos 1380",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 256,
+      "display": "6,7 inci Super AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 8 MP ultra lebar + 2 MP makro",
+      "frontCamera": "13 MP",
+      "batteryMah": 5000,
+      "chargingW": null,
+      "os": "One UI 7",
+      "connectivity": "5G",
+      "weightG": 200,
+      "ipRating": "IP67"
+    },
+    "specSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/galaxy-a26-5g-resmi-hadir-di-indonesia-jadi-awesome-buat-main-free-fire",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "daily-driver"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "samsung-galaxy-a36-5g",
+    "slug": "samsung-galaxy-a36-5g",
+    "name": "Samsung Galaxy A36 5G",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy A36 5G",
+      "Samsung A36 5G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 5199000,
+    "priceSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/sudah-hadir-saatnya-upgrade-ke-samsung-galaxy-a56-a36-5g",
+      "checkedAt": "2026-12-09",
+      "note": "Harga mulai saat peluncuran"
+    },
+    "specs": {
+      "chipset": "Snapdragon 6 Gen 3",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": null,
+      "storageGb": null,
+      "display": "6,7 inci Super AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 8 MP ultra lebar + 5 MP makro",
+      "frontCamera": "12 MP",
+      "batteryMah": 5000,
+      "chargingW": 45,
+      "os": "One UI 7",
+      "connectivity": "5G",
+      "weightG": 195,
+      "ipRating": "IP67"
+    },
+    "specSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/samsung-kenalkan-galaxy-a56-5g-galaxy-a36-5g-galaxy-a26-5g-langkah-menuju-ai-untuk-semua",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "content-creator"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "samsung-galaxy-a56-5g",
+    "slug": "samsung-galaxy-a56-5g",
+    "name": "Samsung Galaxy A56 5G",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy A56 5G",
+      "Samsung A56 5G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 6199000,
+    "priceSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/sudah-hadir-saatnya-upgrade-ke-samsung-galaxy-a56-a36-5g",
+      "checkedAt": "2026-12-09",
+      "note": "Harga mulai saat peluncuran"
+    },
+    "specs": {
+      "chipset": "Exynos 1580",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": null,
+      "storageGb": null,
+      "display": "6,7 inci Super AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 12 MP ultra lebar + 5 MP makro",
+      "frontCamera": "12 MP",
+      "batteryMah": 5000,
+      "chargingW": 45,
+      "os": "One UI 7",
+      "connectivity": "5G",
+      "weightG": 198,
+      "ipRating": "IP67"
+    },
+    "specSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/samsung-kenalkan-galaxy-a56-5g-galaxy-a36-5g-galaxy-a26-5g-langkah-menuju-ai-untuk-semua",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "content-creator",
+      "photography"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "samsung-galaxy-s25-ultra",
+    "slug": "samsung-galaxy-s25-ultra",
+    "name": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy S25 Ultra",
+      "Samsung S25 Ultra",
+      "S25 Ultra",
+      "S25U"
+    ],
+    "releaseDate": null,
+    "priceIdr": 22999000,
+    "priceSource": {
+      "name": "Samsung Newsroom Indonesia",
+      "url": "https://news.samsung.com/id/kesan-pertama-peminat-teknologi-untuk-galaxy-s25-series-paling-lengkap",
+      "checkedAt": "2026-12-09",
+      "note": "Harga peluncuran · 12 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Snapdragon 8 Elite for Galaxy",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,9 inci Dynamic AMOLED 2X",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "200 MP utama + 50 MP ultra lebar + 50 MP telefoto + 10 MP telefoto",
+      "frontCamera": "12 MP",
+      "batteryMah": 5000,
+      "chargingW": 45,
+      "os": "One UI 7",
+      "connectivity": "5G",
+      "weightG": 218,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Samsung Indonesia",
+      "url": "https://www.samsung.com/id/smartphones/galaxy-s25-ultra/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "flagship",
+      "gaming",
+      "photography",
+      "content-creator"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "oppo-reno13-f-5g",
+    "slug": "oppo-reno13-f-5g",
+    "name": "OPPO Reno13 F 5G",
+    "brand": "OPPO",
+    "aliases": [
+      "Reno13 F 5G",
+      "Reno 13 F 5G"
+    ],
+    "releaseDate": "2025-01-21",
+    "priceIdr": 5599000,
+    "priceSource": {
+      "name": "OPPO Indonesia · Rilis Reno13",
+      "url": "https://www.oppo.com/id/newsroom/press/oppo-reno13-meluncur-dengan-desain-butterfly/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga peluncuran · 8 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Snapdragon 6 Gen 1",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 256,
+      "display": "6,67 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama + 8 MP ultra lebar + 2 MP",
+      "frontCamera": "32 MP",
+      "batteryMah": 5800,
+      "chargingW": 45,
+      "os": "ColorOS 15",
+      "connectivity": "5G, Wi-Fi 5",
+      "weightG": 192,
+      "ipRating": "IP69"
+    },
+    "specSource": {
+      "name": "OPPO Indonesia",
+      "url": "https://www.oppo.com/id/smartphones/series-reno/reno13-f-5g/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "photography"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "oppo-reno13-5g",
+    "slug": "oppo-reno13-5g",
+    "name": "OPPO Reno13 5G",
+    "brand": "OPPO",
+    "aliases": [
+      "Reno13 5G",
+      "Reno 13 5G",
+      "OPPO Reno13"
+    ],
+    "releaseDate": "2025-01-21",
+    "priceIdr": 8999000,
+    "priceSource": {
+      "name": "OPPO Indonesia · Rilis Reno13",
+      "url": "https://www.oppo.com/id/newsroom/press/oppo-reno13-meluncur-dengan-desain-butterfly/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga peluncuran · 12 GB / 256 GB"
+    },
+    "specs": {
+      "chipset": "Dimensity 8350",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,59 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 8 MP ultra lebar + 2 MP",
+      "frontCamera": "50 MP",
+      "batteryMah": 5600,
+      "chargingW": 80,
+      "os": "ColorOS 15",
+      "connectivity": "5G",
+      "weightG": 181,
+      "ipRating": "IP69"
+    },
+    "specSource": {
+      "name": "OPPO Indonesia",
+      "url": "https://www.oppo.com/id/smartphones/series-reno/reno13/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "content-creator",
+      "photography",
+      "battery-life"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "vivo-y19s",
+    "slug": "vivo-y19s",
+    "name": "Vivo Y19s",
+    "brand": "Vivo",
+    "aliases": [
+      "Y19s"
+    ],
+    "releaseDate": "2024-11-08",
+    "priceIdr": 1599000,
+    "priceSource": {
+      "name": "vivo Indonesia · Harga peluncuran",
+      "url": "https://www.vivo.com/id/about-vivo/news/y19s",
+      "checkedAt": "2026-12-09",
+      "note": "4 GB / 64 GB"
+    },
+    "specs": {
+      "chipset": "Unisoc T612",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 4,
+      "storageGb": 64,
+      "display": "6,68 inci LCD",
+      "resolution": null,
+      "refreshHz": 90,
+      "rearCamera": "50 MP utama",
+      "frontCamera": "5 MP",
+      "batteryMah": 5500,
+      "chargingW": 15,
+      "os": "Funtouch OS 14",
+      "connectivity": "4G",
+      "weightG": 198,
+      "ipRating": "IP64"
+    },
+    "specSource": {
+      "name": "vivo Indonesia",
+      "url": "https://www.vivo.com/id/products/param/y19s",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "realme-c75x",
+    "slug": "realme-c75x",
+    "name": "Realme C75x",
+    "brand": "Realme",
+    "aliases": [
+      "C75x",
+      "Realme C75 X"
+    ],
+    "releaseDate": "2025-03-03",
+    "priceIdr": 2199000,
+    "priceSource": {
+      "name": "realme Indonesia · Harga peluncuran",
+      "url": "https://www.realme.com/id/newsroom/realme-c75x-resmi-hadir-di-indonesia",
+      "checkedAt": "2026-12-09",
+      "note": "8 GB fisik / 128 GB"
+    },
+    "specs": {
+      "chipset": "Helio G81 Ultra",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 128,
+      "display": "6,67 inci",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama",
+      "frontCamera": "5 MP",
+      "batteryMah": 5600,
+      "chargingW": 45,
+      "os": "realme UI 6.0",
+      "connectivity": "4G",
+      "weightG": null,
+      "ipRating": "IP69"
+    },
+    "specSource": {
+      "name": "realme Indonesia",
+      "url": "https://www.realme.com/id/realme-c75x/specs",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "realme-c75",
+    "slug": "realme-c75",
+    "name": "Realme C75",
+    "brand": "Realme",
+    "aliases": [
+      "Realme C 75"
+    ],
+    "releaseDate": null,
+    "priceIdr": 2399000,
+    "priceSource": {
+      "name": "realme Indonesia · Harga peluncuran",
+      "url": "https://www.realme.com/id/newsroom/realme-c75x-resmi-hadir-di-indonesia",
+      "checkedAt": "2026-12-09",
+      "note": "8 GB fisik / 128 GB, Ruby Red"
+    },
+    "specs": {
+      "chipset": "Helio G92 Max",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 128,
+      "display": "6,72 inci FHD+",
+      "resolution": null,
+      "refreshHz": 90,
+      "rearCamera": "50 MP utama",
+      "frontCamera": "8 MP",
+      "batteryMah": 6000,
+      "chargingW": 45,
+      "os": "realme UI 5.0",
+      "connectivity": "4G",
+      "weightG": null,
+      "ipRating": "IP69"
+    },
+    "specSource": {
+      "name": "realme Indonesia",
+      "url": "https://www.realme.com/id/realme-c75/specs",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "tecno-pova-7",
+    "slug": "tecno-pova-7",
+    "name": "Tecno POVA 7",
+    "brand": "Tecno",
+    "aliases": [
+      "POVA 7",
+      "Tecno POVA 7 4G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 1977000,
+    "priceSource": {
+      "name": "TECNO Indonesia Store",
+      "url": "https://www.tecno.co.id/product/tecno-pova-7-128gb/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga tampil · 8 GB fisik / 128 GB"
+    },
+    "specs": {
+      "chipset": "Helio G100 Ultimate",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 128,
+      "display": "6,78 inci FHD+",
+      "resolution": "2460 × 1080",
+      "refreshHz": 120,
+      "rearCamera": "108 MP + 2 MP",
+      "frontCamera": "8 MP",
+      "batteryMah": 7000,
+      "chargingW": 45,
+      "os": "Android 15",
+      "connectivity": "4G, Wi-Fi, NFC",
+      "weightG": null,
+      "ipRating": null
+    },
+    "specSource": {
+      "name": "TECNO Mobile Indonesia",
+      "url": "https://www.tecno-mobile.com/id/phones/tech-specs/techspecs/pova-7/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "battery-life",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "tecno-camon-40",
+    "slug": "tecno-camon-40",
+    "name": "Tecno CAMON 40",
+    "brand": "Tecno",
+    "aliases": [
+      "CAMON 40",
+      "Tecno CAMON 40 4G"
+    ],
+    "releaseDate": null,
+    "priceIdr": 2455000,
+    "priceSource": {
+      "name": "TECNO Indonesia Store",
+      "url": "https://www.tecno.co.id/product/tecno-camon-40-128gb/",
+      "checkedAt": "2026-12-09",
+      "note": "Harga tampil · 8 GB fisik / 128 GB"
+    },
+    "specs": {
+      "chipset": "Helio G100 Ultimate",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 8,
+      "storageGb": 128,
+      "display": "6,78 inci AMOLED",
+      "resolution": "2436 × 1080",
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 8 MP ultra lebar",
+      "frontCamera": "32 MP",
+      "batteryMah": 5200,
+      "chargingW": 45,
+      "os": "Android 15",
+      "connectivity": "4G, Wi-Fi, NFC",
+      "weightG": null,
+      "ipRating": null
+    },
+    "specSource": {
+      "name": "TECNO Mobile Indonesia",
+      "url": "https://www.tecno-mobile.com/id/phones/tech-specs/techspecs/camon-40/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "photography",
+      "best-value"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "infinix-note-60",
+    "slug": "infinix-note-60",
+    "name": "Infinix NOTE 60",
+    "brand": "Infinix",
+    "aliases": [
+      "Infinix Note60"
+    ],
+    "releaseDate": null,
+    "priceIdr": 4999000,
+    "priceSource": {
+      "name": "Infinix Indonesia",
+      "url": "https://id.infinixmobility.com/shop/1620",
+      "checkedAt": "2026-12-09",
+      "note": "Harga katalog"
+    },
+    "specs": {
+      "chipset": "Dimensity 7400 Ultimate",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": null,
+      "storageGb": null,
+      "display": "AMOLED 1,5K",
+      "resolution": null,
+      "refreshHz": 144,
+      "rearCamera": null,
+      "frontCamera": null,
+      "batteryMah": 6500,
+      "chargingW": null,
+      "os": null,
+      "connectivity": "5G",
+      "weightG": null,
+      "ipRating": null
+    },
+    "specSource": {
+      "name": "Infinix Indonesia",
+      "url": "https://id.infinixmobility.com/shop/1620",
+      "checkedAt": "2026-12-09",
+      "note": "Harga katalog"
+    },
+    "needs": [
+      "gaming",
+      "battery-life"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "apple-iphone-16e",
+    "slug": "apple-iphone-16e",
+    "name": "Apple iPhone 16e",
+    "brand": "Apple",
+    "aliases": [
+      "iPhone 16e",
+      "16e"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Apple A18",
+      "cpu": "6 inti",
+      "gpu": "4 inti",
+      "ramGb": null,
+      "storageGb": 128,
+      "display": "6,1 inci Super Retina XDR",
+      "resolution": "2532 × 1170",
+      "refreshHz": null,
+      "rearCamera": "48 MP Fusion",
+      "frontCamera": "12 MP",
+      "batteryMah": null,
+      "chargingW": null,
+      "os": "iOS 18",
+      "connectivity": "5G, Wi-Fi 6, Bluetooth 5.3",
+      "weightG": 167,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Apple Support Indonesia",
+      "url": "https://support.apple.com/id-id/122208",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "compact",
+      "content-creator"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "apple-iphone-16",
+    "slug": "apple-iphone-16",
+    "name": "Apple iPhone 16",
+    "brand": "Apple",
+    "aliases": [
+      "iPhone 16"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Apple A18",
+      "cpu": "6 inti",
+      "gpu": "5 inti",
+      "ramGb": null,
+      "storageGb": 128,
+      "display": "6,1 inci Super Retina XDR",
+      "resolution": "2556 × 1179",
+      "refreshHz": null,
+      "rearCamera": "48 MP Fusion + 12 MP ultra lebar",
+      "frontCamera": "12 MP",
+      "batteryMah": null,
+      "chargingW": null,
+      "os": "iOS 18",
+      "connectivity": "5G, Wi-Fi 7, Bluetooth 5.3",
+      "weightG": 170,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Apple Indonesia",
+      "url": "https://www.apple.com/id/iphone-16/specs/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "photography",
+      "flagship",
+      "content-creator",
+      "compact"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "nothing-phone-3a",
+    "slug": "nothing-phone-3a",
+    "name": "Nothing Phone (3a)",
+    "brand": "Nothing",
+    "aliases": [
+      "Nothing Phone 3a",
+      "Nothing 3a",
+      "Phone (3a)"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Snapdragon 7s Gen 3",
+      "cpu": "Octa-core hingga 2,5 GHz",
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,77 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama + 50 MP telefoto + 8 MP ultra lebar",
+      "frontCamera": "32 MP",
+      "batteryMah": 5000,
+      "chargingW": 50,
+      "os": "Nothing OS 3.1",
+      "connectivity": "5G",
+      "weightG": null,
+      "ipRating": null
+    },
+    "specSource": {
+      "name": "Nothing",
+      "url": "https://intl.nothing.tech/products/phone-3a",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "daily-driver",
+      "photography",
+      "content-creator"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "google-pixel-9",
+    "slug": "google-pixel-9",
+    "name": "Google Pixel 9",
+    "brand": "Google Pixel",
+    "aliases": [
+      "Pixel 9"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Google Tensor G4",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 128,
+      "display": "6,3 inci Actua OLED",
+      "resolution": "2424 × 1080",
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama + 48 MP ultra lebar",
+      "frontCamera": "10,5 MP",
+      "batteryMah": 4700,
+      "chargingW": null,
+      "os": "Android",
+      "connectivity": "5G",
+      "weightG": 198,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "Google Pixel Help",
+      "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "compact",
+      "photography",
+      "content-creator"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "oneplus-13",
+    "slug": "oneplus-13",
+    "name": "OnePlus 13",
+    "brand": "OnePlus",
+    "aliases": [
+      "One Plus 13"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Snapdragon 8 Elite",
+      "cpu": "Qualcomm Oryon hingga 4,32 GHz",
+      "gpu": "Adreno 830",
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,82 inci ProXDR LTPO",
+      "resolution": "3168 × 1440",
+      "refreshHz": 120,
+      "rearCamera": "50 MP utama + 50 MP telefoto + 50 MP ultra lebar",
+      "frontCamera": "32 MP",
+      "batteryMah": 6000,
+      "chargingW": 100,
+      "os": "OxygenOS 15",
+      "connectivity": "5G",
+      "weightG": 213,
+      "ipRating": "IP69"
+    },
+    "specSource": {
+      "name": "OnePlus Global",
+      "url": "https://www.oneplus.com/global/13/specs",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "flagship",
+      "gaming",
+      "battery-life"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "asus-zenfone-12-ultra",
+    "slug": "asus-zenfone-12-ultra",
+    "name": "ASUS Zenfone 12 Ultra",
+    "brand": "ASUS",
+    "aliases": [
+      "Zenfone 12 Ultra",
+      "ASUS Zenfone 12 Ultra"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Snapdragon 8 Elite",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,78 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 144,
+      "rearCamera": "50 MP utama + 13 MP ultra lebar + 32 MP telefoto",
+      "frontCamera": "32 MP",
+      "batteryMah": 5500,
+      "chargingW": 65,
+      "os": "Android 15",
+      "connectivity": "5G",
+      "weightG": 220,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "ASUS Global",
+      "url": "https://www.asus.com/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "gaming",
+      "flagship",
+      "content-creator"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  },
+  {
+    "id": "honor-400",
+    "slug": "honor-400",
+    "name": "Honor 400",
+    "brand": "Honor",
+    "aliases": [
+      "Honor 400 5G"
+    ],
+    "releaseDate": null,
+    "priceIdr": null,
+    "priceSource": null,
+    "specs": {
+      "chipset": "Snapdragon 7 Gen 3",
+      "cpu": null,
+      "gpu": null,
+      "ramGb": null,
+      "storageGb": null,
+      "display": "6,55 inci AMOLED",
+      "resolution": null,
+      "refreshHz": 120,
+      "rearCamera": "200 MP utama + 12 MP ultra lebar",
+      "frontCamera": "50 MP",
+      "batteryMah": 6000,
+      "chargingW": 80,
+      "os": "MagicOS 9.0",
+      "connectivity": "5G",
+      "weightG": 184,
+      "ipRating": "IP66"
+    },
+    "specSource": {
+      "name": "HONOR Indonesia",
+      "url": "https://www.honor.com/id/phones/honor-400/spec/",
+      "checkedAt": "2026-12-09"
+    },
+    "needs": [
+      "photography",
+      "battery-life"
+    ],
+    "image": {
+      "src": "/images/phone-neutral.svg",
+      "alt": "Ilustrasi netral smartphone; bentuk produk dapat berbeda",
+      "credit": "Ilustrasi Cari Aja Dulu"
+    },
+    "dataStatus": "perlu verifikasi"
+  }
+]

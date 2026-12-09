@@ -1,0 +1,61 @@
+{
+  "phones": [
+    {
+      "slug": "poco-x7-pro-5g",
+      "reason": "Untuk meninjau chipset kelas performa dan kapasitas baterai 6.000 mAh dalam satu perangkat.",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "slug": "tecno-pova-7",
+      "reason": "Kandidat budget hemat dengan baterai 7.000 mAh dan penyimpanan 128 GB pada varian ini.",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "slug": "samsung-galaxy-s25-ultra",
+      "reason": "Opsi untuk melihat konfigurasi kamera dengan dua lensa telefoto dan dukungan S Pen.",
+      "updatedAt": "2026-12-09"
+    }
+  ],
+  "videos": [
+    {
+      "platform": "YouTube",
+      "title": "UDAH BANG UDAH 😭! Review POCO X7 Pro Indonesia!",
+      "creator": "GadgetIn",
+      "videoId": "gqAuP7ffoOQ",
+      "phoneSlug": "poco-x7-pro-5g",
+      "publishedAt": "2025-02-20",
+      "url": "https://www.youtube.com/watch?v=gqAuP7ffoOQ",
+      "curatedAt": "2026-12-09"
+    },
+    {
+      "platform": "YouTube",
+      "title": "Santai pun tetep MENANG - Review Samsung S25 ULTRA Indonesia!",
+      "creator": "GadgetIn",
+      "videoId": "ZyJ4T8mD6V8",
+      "phoneSlug": "samsung-galaxy-s25-ultra",
+      "publishedAt": "2025-02-13",
+      "url": "https://www.youtube.com/watch?v=ZyJ4T8mD6V8",
+      "curatedAt": "2026-12-09"
+    },
+    {
+      "platform": "YouTube",
+      "title": "iPhone 16e Review: Who Are You?",
+      "creator": "MKBHD",
+      "videoId": "qF4vZxbSmjo",
+      "phoneSlug": "apple-iphone-16e",
+      "publishedAt": "2025-02-26",
+      "url": "https://www.youtube.com/watch?v=qF4vZxbSmjo",
+      "curatedAt": "2026-12-09"
+    },
+    {
+      "platform": "YouTube",
+      "title": "POCO M7 Pro 5G Resmi di Indonesia, Segini Harganya!",
+      "creator": "Jagat Review",
+      "videoId": "qX1I3w04dY4",
+      "phoneSlug": "poco-m7-pro-5g",
+      "publishedAt": "2025-04-12",
+      "url": "https://www.youtube.com/watch?v=qX1I3w04dY4",
+      "curatedAt": "2026-12-09"
+    }
+  ]
+}

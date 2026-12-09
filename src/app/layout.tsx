@@ -1,17 +1,35 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import Script from "next/script";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { Providers } from "@/components/layout/providers";
+import { description, homeTitle, shouldIndex, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cari Aja Dulu — Temukan HP yang Cocok Buat Kamu",
-  description:
-    "Temukan HP yang sedang dibahas, bandingkan spesifikasi smartphone, dan cari HP sesuai budget serta kebutuhanmu.",
-  robots: { index: false, follow: false },
+  metadataBase: new URL(siteUrl),
+  title: { default: homeTitle, template: "%s · Cari Aja Dulu" },
+  description,
+  robots: { index: shouldIndex, follow: shouldIndex },
+  icons: { icon: "/branding/compact.svg", apple: "/branding/apple-icon.png" },
+  openGraph: { type: "website", siteName, locale: "id_ID", description, images: ["/images/hero-editorial.webp"] },
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b0b0f", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
-      <body>{children}</body>
+    <html lang="id" data-theme="dark" className={GeistSans.variable} suppressHydrationWarning>
+      <body>
+        <Script src="/theme-init.js" strategy="beforeInteractive" />
+        <a className="skip-link" href="#main-content">Lewati ke konten</a>
+        <Providers>
+          <Header />
+          <main id="main-content" tabIndex={-1}>{children}</main>
+          <Footer />
+        </Providers>
+      </body>
     </html>
   );
 }
