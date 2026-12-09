@@ -1,8 +1,45 @@
 # Ketertelusuran kebutuhan pengguna
 
-Seluruh requirement **PROVISIONAL**. Kolom TA2 merujuk ke instrumen yang siap dipakai. ID temuan dan revisi berbasis peserta menunggu pengumpulan data.
+Pembaruan 10 Desember 2026 WIB. Alur ketertelusuran: **Bukti survei → User need → Requirement → Komponen UI → Prinsip HCI → Evaluasi yang diusulkan**.
 
-## Bukti Prototype V2
+- Bukti survei memakai ID S1–S6 dari [kuesioner aktual TA2](assessment/TA2-data-gathering/kuesioner.md) (N = 22). Angka lengkap ada di [analisis survei](assessment/TA2-data-gathering/analisis.md).
+- Requirement yang tidak diukur survei ditulis "tidak diukur survei".
+- Label SURVEY-SUPPORTED, TEAM-DECISION, dan PROVISIONAL mengikuti definisi di [TA3](assessment/TA3-user-task-analysis/README.md#label-bukti).
+- Survei diisi pada 9 Desember 2026, bersamaan dengan penyelesaian V2. Survei memvalidasi sebagian requirement V2 dan menjadi masukan V3, tetapi bukan dasar desain V1 atau V2.
+- Kode Q01–Q15 dan W01–W09 adalah **instrumen rencana** yang tidak disebar. Kode tersebut hanya muncul di tabel riwayat V1.
+
+## Alur berbasis survei
+
+| Bukti survei | User need | Requirement | Komponen UI (V2) | Prinsip HCI | Evaluasi yang diusulkan |
+| --- | --- | --- | --- | --- | --- |
+| S6 budget dan spesifikasi 8/22 (36,36%). S3 budget 5/22 (22,73%). S4 harga 5/22 (22,73%). | N02 | R02 · SURVEY-SUPPORTED | Form filter Explore, chip filter aktif, bagian "Cari sesuai budget" di Beranda | Visibility, user control, Hick | CW C2, TA7 skenario 2, HE H6 dan H7. Backlog [SRV-01](assessment/TA6-evaluation/backlog-revisi-v3.md#backlog-srv). |
+| S2 YouTube 17/22 (77,27%). S5 skor 4–5 15/22 (68,18%). | N03 | R03 · SURVEY-SUPPORTED | ReviewShelf, kartu video, bagian "Review terkait" di Detail | Visibility, match with real world, trust | CW C4, TA7 skenario 4 |
+| S4 performa atau chipset 9/22 (40,91%). S4 harga 5/22 (22,73%). | N04 | R04 dan UG3 · SURVEY-SUPPORTED | Kartu HP, sorotan Detail, harga referensi, baris Compare | Progressive disclosure, visual hierarchy | HE H1, H2, dan H8, TA7 skenario 2 dan 3. Backlog [SRV-03](assessment/TA6-evaluation/backlog-revisi-v3.md#backlog-srv). |
+| S6 Compare 5/22 (22,73%). S3 membandingkan spesifikasi 6/22 (27,27%). | N05 | R05 · SURVEY-SUPPORTED | Halaman Compare, tray Compare, tombol Bandingkan | Constraints, feedback | CW C3, TA7 skenario 3 |
+| S6 Smart Finder 4/22 (18,18%). S3 terlalu banyak pilihan 4/22 (18,18%). | N06 | R06 · SURVEY-SUPPORTED | Smart Finder tiga langkah dan alasan hasil | Guided interaction, mapping, user control | CW C5, TA7 skenario 5. Backlog [SRV-02](assessment/TA6-evaluation/backlog-revisi-v3.md#backlog-srv). |
+| S6 dibahas kreator 2/22 (9,09%). | N11 | R11 · PROVISIONAL | Bagian Sedang Dibahas Kreator dan halaman Trending | Visibility, aesthetic and minimalist design | CW C1, TA7 skenario 1. Backlog [SRV-06](assessment/TA6-evaluation/backlog-revisi-v3.md#backlog-srv). |
+| S3 kepercayaan review 5/22 (22,73%). | N12 | R12 dan UX1 · SURVEY-SUPPORTED | Harga dengan tanggal dan sumber di Detail, sumber spesifikasi, status sumber video | Visibility of system status, help and documentation, trust | HE H1 dan H10, TA7 pertanyaan pasca-tugas. Backlog [SRV-04](assessment/TA6-evaluation/backlog-revisi-v3.md#backlog-srv). |
+| S6 bahasa sederhana 3/22 (13,64%). S3 istilah teknis 2/22 (9,09%). | N13 | R13 · PROVISIONAL | Label spesifikasi di Detail dan Compare. Penjelasan istilah belum ada. | Match between system and real world | HE H2 dan H10, TA7 pertanyaan pemahaman istilah. Backlog [SRV-05](assessment/TA6-evaluation/backlog-revisi-v3.md#backlog-srv). |
+| S1 hanya ketika ingin membeli 20/22 (90,91%). | N14 | R14 dan UG1 · SURVEY-SUPPORTED | Pencarian hero, navigasi utama, CTA Beranda | Recognition rather than recall, learnability | CW C1–C5, TA7 keberhasilan percobaan pertama. Backlog SRV-01 dan SRV-02. |
+| S2 dua sumber atau lebih 21/22 (95,45%). | N03, N04 | UG2 · SURVEY-SUPPORTED | Detail yang menyatukan spesifikasi, harga, dan review | Efficiency | TA7 skenario 2–4 |
+
+### Requirement yang tidak diukur survei
+
+| Bukti survei | User need | Requirement | Komponen UI (V2) | Prinsip HCI | Evaluasi yang diusulkan |
+| --- | --- | --- | --- | --- | --- |
+| Tidak diukur survei. Konteks: S2 Google 13/22 (59,09%). | N01 | R01 · TEAM-DECISION | PhoneSearch di hero dan header (Ctrl/⌘ K) | Recognition, feedback | HE H6 dan H7 |
+| Tidak diukur survei | N07 | R07 · TEAM-DECISION | Watchlist dan localStorage | Reversal | HE H3 |
+| Tidak diukur survei. Arahan dosen: berjalan di PC dan HP. | N08 | R08 · TEAM-DECISION | Menu mobile, sheet filter, layout responsif | Fitts, WCAG 2.2 | TA6 evaluasi responsive dan aksesibilitas, TA7 di HP dan PC |
+| Tidak diukur survei | N09 | R09 dan R09-NF · TEAM-DECISION | Katalog JSON lokal, cache YouTube, status fallback | Error recovery | Tes otomatis, HE H9 |
+| Tidak diukur survei | N10 | R10 · TEAM-DECISION | URL Explore dan Compare, tombol Salin tautan | Efficiency | HE H7 |
+| Tidak diukur survei | — | R15 · TEAM-DECISION (scope lock) | Tidak ada akun, database, atau analytics | — | Pemeriksaan scope |
+| Tidak diukur survei | — | R16 · TEAM-DECISION | Bahasa Indonesia, Rupiah, WIB | Consistency | HE H4 |
+
+Environment requirement (E1–E3), usability goals (UG1–UG6), dan UX goals (UX1–UX4) beserta labelnya ada di [TA3](assessment/TA3-user-task-analysis/README.md).
+
+## Bukti implementasi Prototype V2
+
+Tabel ini mencatat pemeriksaan implementasi V2 oleh tim, bukan hasil usability testing.
 
 | Need → requirement | Komponen dan prinsip | Skenario pemeriksaan | Bukti V2 dan perubahan |
 | --- | --- | --- | --- |
@@ -17,11 +54,13 @@ Seluruh requirement **PROVISIONAL**. Kolom TA2 merujuk ke instrumen yang siap di
 | N09 → R09 | Cache YouTube dan status fallback · error recovery | Bangun tanpa key dan uji feed unavailable lewat mock; lanjut Explore. | [Beranda](screenshots/v2-high-fidelity/mobile-beranda.png). Status dan kurasi menggantikan simulasi. |
 | N10 → R10 | URL Explore dan Compare · efficiency | Muat ulang filter Explore dan buka tautan clipboard Compare di tab baru. | [Compare](screenshots/v2-high-fidelity/desktop-compare.png). Pilihan menjadi dapat dibagikan. |
 
-Lihat [hasil uji implementasi](../PROJECT_STATUS.md) dan [skenario evaluasi manusia berikutnya](assessment/TA6-evaluation/cognitive-walkthrough.md).
+Lihat [hasil uji implementasi](../PROJECT_STATUS.md), [skenario evaluasi manusia berikutnya](assessment/TA6-evaluation/cognitive-walkthrough.md), dan [evaluasi implikasi survei terhadap V2](assessment/TA6-evaluation/backlog-revisi-v3.md).
 
-## Pemetaan awal Prototype V1
+## Pemetaan awal Prototype V1 (riwayat)
 
-| User need | Requirement | Indikator TA2 yang akan diperiksa | UI component | Prinsip HCI | Skenario uji | Bukti desain V1 | Revisi |
+Tabel ini disimpan sebagai riwayat. Kolom ketiga merujuk ke **instrumen rencana** (Q01–Q15 dan W01–W09) yang tidak pernah disebar, sehingga tidak berisi bukti. Kolom Revisi mencatat status saat V1 dibuat. Bukti survei aktual ada di bagian [Alur berbasis survei](#alur-berbasis-survei).
+
+| User need | Requirement | Instrumen rencana TA2 (tidak disebar) | UI component | Prinsip HCI | Skenario uji | Bukti desain V1 | Revisi |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | N01 · Cari dengan nama | R01 · Saran dan status hasil | Q05/Q07, W02/W03 | Pencarian beranda dan Explore | Recognition, feedback | Cari nama contoh, lalu cari istilah yang tidak cocok. | [Beranda](screenshots/v1-low-fidelity/desktop-beranda.png) | Menunggu TA2 |
 | N02 · Saring sesuai budget | R02 · Filter dan reset | Q08/Q09, W04 | Filter Explore | Visibility, user control | Pilih budget dan Gaming, cek ringkasan, lalu reset. | [Explore](screenshots/v1-low-fidelity/mobile-explore.png) | Menunggu TA2 |

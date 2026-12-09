@@ -1,64 +1,141 @@
 # TA3 — Analisis pengguna dan tugas
 
-**PROVISIONAL.** Persona, empathy map, journey, dan requirement di bawah merupakan hipotesis desain. Rujukan Q/W menunjukkan pertanyaan riset yang akan dipakai untuk memeriksa asumsi.
+Pembaruan 10 Desember 2026 WIB, berdasarkan [survei TA2](../TA2-data-gathering/analisis.md) (kuesioner online, N = 22).
 
-## Karakteristik dan kebutuhan
+- Prototype V1 dan V2 dirancang dari kebutuhan PROVISIONAL tim. Survei diisi pada 9 Desember 2026, bersamaan dengan penyelesaian V2, sehingga survei **bukan** dasar desain V1 atau V2.
+- Survei dipakai untuk memvalidasi sebagian requirement V2 dan sebagai masukan Prototype V3.
+- Persona, journey map, dan HTA ada di [persona dan journey map](persona-dan-journey.md) serta [Hierarchical Task Analysis](hta.md).
 
-Target adalah pembeli di Indonesia dengan pengalaman teknis, anggaran, dan perangkat pencarian yang beragam. Pengguna bisa mengenal nama seri tanpa hafal varian, mengetahui kebutuhan tanpa memahami istilah spesifikasi, atau sudah memiliki dua kandidat yang ingin diperiksa. Konteks yang perlu diuji mencakup pemakaian sentuh, laptop dengan keyboard, sambungan internet yang tidak stabil, dan keputusan yang terjadi dalam beberapa sesi.
+## Label bukti
 
-## Persona dan empathy map
+| Label | Arti |
+| --- | --- |
+| **SURVEY-SUPPORTED** | Didukung data survei. Selalu mencantumkan S#, n/22, dan persentase. Validasi lanjutan dilakukan lewat TA6 (heuristic evaluation dan cognitive walkthrough) dan TA7 (task usability testing). |
+| **TEAM-DECISION** | Tidak diukur survei. Dasarnya konsep produk, arahan dosen, atau master prompt proyek. |
+| **PROVISIONAL** | Asumsi yang perlu divalidasi. Label ini juga dipakai untuk hal yang diukur survei tetapi buktinya lemah. |
 
-| Persona provisional | Konteks, tujuan, dan hambatan | Says · pertanyaan yang mungkin diajukan | Thinks · keputusan yang dipertimbangkan | Does · perilaku yang akan diperiksa | Feels · respons yang akan diperiksa |
-| --- | --- | --- | --- | --- | --- |
-| P1 · Pembeli hemat | Membeli HP untuk rutinitas, memiliki batas pengeluaran, perlu menyaring harga dan menjelaskan pilihan. | Model mana yang masih masuk budget? | Apakah harga untuk varian yang saya lihat? | Mengurutkan harga, membuka sumber, lalu menyimpan kandidat. | Khawatir saat harga atau varian tidak jelas. |
-| P2 · Gamer mobile dan penggemar teknologi | Mencari perangkat untuk game dan suka menelusuri detail teknis, perlu membandingkan spesifikasi serta melihat demonstrasi penggunaan. | Apa beda chipset, layar, dan baterainya? | Apakah ulasan menguji skenario saya? | Mencari model, membuka review, membandingkan dua atau tiga model. | Ragu saat judul ulasan atau skor tidak menjelaskan konteks. |
-| P3 · Pembeli umum | Mengenal beberapa merek tetapi kurang familier dengan spesifikasi, perlu jalur untuk memulai dan bahasa yang mudah dipahami. | Kalau pemakaian saya seperti ini, mulai dari mana? | Apa arti spesifikasi ini untuk tugas sehari-hari? | Memilih kebutuhan di Smart Finder, membaca alasan, menyimpan hasil. | Bingung ketika semua pilihan terasa setara. |
+Kolom **kekuatan** adalah penilaian tim, bukan uji statistik. *Kuat*: dipilih lebih dari sepertiga responden pada item yang langsung relevan. *Sedang*: dipilih 4–6 dari 22 responden pada item yang langsung relevan. *Lemah*: dipilih 3 dari 22 responden atau kurang. Semua persentase dihitung dari 22 responden.
 
-Seluruh isi kolom empathy map adalah pertanyaan atau perkiraan kerja tim. Periksa P1 melalui Q06–Q09, W03–W04, dan W08. Periksa P2 melalui Q10–Q13 serta W05–W07. Periksa P3 melalui Q08 dan Q13–Q15 serta W04, W08, dan W09.
+## Karakteristik pengguna
 
-## User journey maps
+Karakteristik berikut hanya menggambarkan 22 responden survei, yang diambil secara convenience dari satu grup WhatsApp angkatan.
 
-| Persona | Pemicu dan masuk | Menyaring atau memahami | Menilai dan memutuskan | Friksi untuk diuji | Peluang desain |
-| --- | --- | --- | --- | --- | --- |
-| P1 | HP lama perlu diganti → Beranda → Explore | Memilih budget dan cek ringkasan hasil | Membuka detail harga, menyimpan kandidat, kembali di perangkat yang sama | Harga berbeda menurut varian atau tanggal | Tampilkan varian, sumber, tanggal, dan status simpan. |
-| P2 | Ingin peningkatan untuk game → Trending | Menyaring kreator atau periode, lalu membuka satu HP | Menambah dua kandidat ke Compare dan membaca baris yang berbeda | Nama model mirip, video membahas varian lain, spesifikasi terlalu padat | Tampilkan nama varian di kartu dan tabel Compare dengan heading yang terjaga. |
-| P3 | Menimbang penggantian HP → Smart Finder | Menentukan budget dan kebutuhan, lalu meninjau preferensi | Membaca alasan rekomendasi, membuka detail, dan menyimpan pilihan | Istilah teknis dan pilihan yang terlalu banyak sekaligus | Bagi pertanyaan menjadi langkah pendek dan sediakan tombol kembali. |
-
-## Kebutuhan dan requirement
-
-| Need | Kebutuhan sementara | Requirement dan kategori |
+| Karakteristik | Bukti | Label |
 | --- | --- | --- |
-| N01 | Menemukan HP dari nama yang dikenal | R01 · Fungsional dan karakteristik pengguna. Pencarian nama dan alias, saran yang bisa dipilih, serta status tanpa hasil. |
-| N02 | Memulai dari batas harga dan kebutuhan | R02 · Fungsional. Explore menerapkan filter budget dan kebutuhan, menampilkan filter aktif, dan dapat direset. |
-| N03 | Menemukan HP yang dibahas dan menilai sumber | R03 · Fungsional dan data. Trending menampilkan periode, kreator, dan status sumber. Data video ditautkan ke model hanya jika cocok. |
-| N04 | Mengetahui varian, harga, dan spesifikasi | R04 · Data dan usability. Detail memuat varian, tanggal dan sumber harga, serta spesifikasi yang dikelompokkan. Field yang belum terverifikasi diberi status. |
-| N05 | Menilai beberapa kandidat yang setara | R05 · Fungsional dan usability. Compare menambah atau menghapus sampai tiga HP, menampilkan baris objektif, serta menjelaskan batas dengan feedback. |
-| N06 | Mendapat arahan ketika belum memiliki kandidat | R06 · Fungsional dan UX. Smart Finder memandu preferensi, mengizinkan revisi langkah, dan menjelaskan alasan hasil. |
-| N07 | Kembali ke kandidat yang pernah ditemukan | R07 · Fungsional. Watchlist menyimpan kandidat di perangkat pada aplikasi, dengan hapus, undo, dan akses cepat ke Compare. |
-| N08 | Menyelesaikan alur di HP dan laptop | R08 · Nonfungsional dan environment. Navigasi reflow, kontrol sentuh yang memadai, fokus terlihat, dan alur utama dapat dioperasikan dengan keyboard. |
-| N09 | Melanjutkan pencarian saat sumber review bermasalah | R09 · Nonfungsional dan data. Katalog dan detail tetap dapat dibuka ketika YouTube belum dikonfigurasi atau sumber video mengalami gangguan. |
-| N10 | Membagikan atau melanjutkan pencarian dengan pilihan yang sama | R10 · Fungsional. Explore dan Compare mendukung tautan yang merepresentasikan pilihan saat implementasi aplikasi. |
+| Mencari informasi smartphone secara sesekali, ketika ingin membeli HP | S1: 20/22 (90,91%) | SURVEY-SUPPORTED |
+| Memakai beberapa sumber sekaligus, terutama video dan mesin pencari | S2: rata-rata 3,09 sumber. 21/22 (95,45%) memakai dua sumber atau lebih. YouTube 17/22 (77,27%), TikTok 14/22 (63,64%), Google 13/22 (59,09%). | SURVEY-SUPPORTED |
+| Paling memprioritaskan performa atau chipset, lalu harga | S4: performa atau chipset 9/22 (40,91%), harga 5/22 (22,73%), kamera 4/22 (18,18%), RAM dan penyimpanan 3/22 (13,64%), baterai 1/22 (4,55%) | SURVEY-SUPPORTED |
+| Review kreator cukup berpengaruh terhadap keputusan | S5: median 4, modus 4. Skor 4–5: 15/22 (68,18%). | SURVEY-SUPPORTED |
+| Kesulitan memilih tersebar, tanpa satu kesulitan dominan | S3: membandingkan spesifikasi 6/22 (27,27%), budget 5/22 (22,73%), kepercayaan review 5/22 (22,73%), terlalu banyak pilihan 4/22 (18,18%), istilah teknis 2/22 (9,09%) | SURVEY-SUPPORTED |
+| Tingkat pemahaman istilah teknis | Tidak diukur langsung. Istilah teknis jarang menjadi kesulitan terbesar (S3: 2/22, 9,09%). | PROVISIONAL |
+| Usia, domisili, jurusan, pekerjaan, gender, budget, dan perangkat yang dipakai untuk mencari | Tidak tercatat. Survei tidak memuat pertanyaan penyaring. | — |
 
-Usability goals yang diprioritaskan mencakup effectiveness (penyelesaian tugas), efficiency (waktu dan langkah), safety (pemulihan filter atau penghapusan), utility (informasi untuk mengambil keputusan), learnability (berhasil pada percobaan pertama), dan memorability (menemukan kembali tindakan saat kembali). UX goals mencakup helpful dan reassuring ketika menjelaskan sumber serta empowering ketika pengguna dapat mengubah pilihan. Evaluasi akan menilai kesulitan, alasan ragu, dan kepuasan peserta.
+## User needs
+
+ID N01–N10 dipertahankan dari Fase 1 agar riwayat V1 dan V2 tetap dapat ditelusuri. N03 diperjelas menjadi kebutuhan melihat review kreator, sedangkan kebutuhan menemukan HP yang sedang dibahas dipisah menjadi N11 supaya label buktinya tidak tercampur. N12–N14 adalah kebutuhan baru dari survei.
+
+| ID | Kebutuhan | Bukti | Label | Kekuatan | Validasi lanjutan |
+| --- | --- | --- | --- | --- | --- |
+| N01 | Menemukan HP dari nama model yang dikenal | Tidak diukur survei. Konteks: S2 Google 13/22 (59,09%) menunjukkan kebiasaan memakai mesin pencari. | TEAM-DECISION | — | TA6 heuristic evaluation (H6, H7) |
+| N02 | Mempersempit pilihan berdasarkan budget dan spesifikasi | S6: 8/22 (36,36%). S3 budget: 5/22 (22,73%). S4 harga: 5/22 (22,73%). | SURVEY-SUPPORTED | Kuat | TA6 walkthrough C2, TA7 skenario 2 |
+| N03 | Melihat review kreator sebagai bahan pertimbangan | S2 YouTube: 17/22 (77,27%). S5 skor 4–5: 15/22 (68,18%). | SURVEY-SUPPORTED | Kuat | TA6 walkthrough C4, TA7 skenario 4 |
+| N04 | Mengetahui harga, varian, dan spesifikasi utama, terutama chipset | S4: performa atau chipset 9/22 (40,91%), harga 5/22 (22,73%) | SURVEY-SUPPORTED | Kuat | TA6 heuristic evaluation (H1, H2), TA7 skenario 2 dan 3 |
+| N05 | Membandingkan beberapa kandidat | S6: 5/22 (22,73%). S3 membandingkan spesifikasi: 6/22 (27,27%). | SURVEY-SUPPORTED | Sedang | TA6 walkthrough C3, TA7 skenario 3 |
+| N06 | Mendapat arahan ketika pilihan terlalu banyak atau belum punya kandidat | S6 Smart Finder: 4/22 (18,18%). S3 terlalu banyak pilihan: 4/22 (18,18%). Nama fitur tidak dijelaskan di form. | SURVEY-SUPPORTED | Sedang | TA6 walkthrough C5, TA7 skenario 5 |
+| N07 | Kembali ke kandidat yang pernah ditemukan | Tidak diukur survei | TEAM-DECISION | — | TA6 heuristic evaluation (H3) |
+| N08 | Menyelesaikan alur di HP dan laptop | Tidak diukur survei. Arahan dosen: prototipe harus berjalan di PC dan HP. | TEAM-DECISION | — | TA6 evaluasi responsive dan aksesibilitas, TA7 di HP dan PC |
+| N09 | Tetap bisa memakai katalog saat sumber review bermasalah | Tidak diukur survei | TEAM-DECISION | — | Tes otomatis, TA6 heuristic evaluation (H9) |
+| N10 | Membagikan atau melanjutkan pilihan yang sama | Tidak diukur survei | TEAM-DECISION | — | TA6 heuristic evaluation (H7) |
+| N11 | Menemukan HP yang sedang dibahas kreator sebagai titik awal | S6: 2/22 (9,09%). Dari 15 responden dengan skor S5 4–5, hanya 1 yang memilih fitur ini. | PROVISIONAL | Lemah | TA6 walkthrough C1, TA7 skenario 1 |
+| N12 | Menilai apakah review dan data dapat dipercaya | S3: 5/22 (22,73%) | SURVEY-SUPPORTED | Sedang | TA6 heuristic evaluation (H1, H10), TA7 pertanyaan pasca-tugas |
+| N13 | Memahami istilah spesifikasi dengan bahasa sederhana | S6: 3/22 (13,64%). S3 istilah teknis: 2/22 (9,09%). | PROVISIONAL | Lemah | TA6 heuristic evaluation (H2), TA7 pertanyaan pemahaman istilah |
+| N14 | Menyelesaikan tugas utama tanpa harus mempelajari antarmuka terlebih dahulu | S1: 20/22 (90,91%) mencari hanya ketika ingin membeli. Kaitannya dengan learnability merupakan inferensi tim. | SURVEY-SUPPORTED | Kuat | TA6 walkthrough C1–C5, TA7 keberhasilan percobaan pertama |
+
+## User requirements
+
+Kolom **Label** mengikuti need terkait, kecuali disebut lain. Requirement SURVEY-SUPPORTED tetap divalidasi di TA6 dan TA7 sesuai kolom validasi pada tabel need.
+
+### Functional requirements
+
+| ID | Need | Requirement | Label dan bukti |
+| --- | --- | --- | --- |
+| R01 | N01 | Pencarian nama dan alias dengan saran yang bisa dipilih, riwayat pencarian, dan status tanpa hasil. | TEAM-DECISION |
+| R02 | N02 | Explore menyediakan filter rentang budget, budget maksimal, kebutuhan, dan spesifikasi. Filter aktif terlihat dan bisa direset. | SURVEY-SUPPORTED · S6 8/22 (36,36%), S3 5/22 (22,73%) |
+| R03 | N03 | Review kreator tampil di Detail dan Trending dengan nama kreator, tanggal unggah, sumber, dan tautan ke video asli. | SURVEY-SUPPORTED · S2 17/22 (77,27%), S5 skor 4–5 15/22 (68,18%) |
+| R05 | N05 | Compare menambah dan menghapus sampai tiga HP, menampilkan baris spesifikasi yang objektif, dan menjelaskan batas dengan feedback. | SURVEY-SUPPORTED · S6 5/22 (22,73%), S3 6/22 (27,27%) |
+| R06 | N06 | Smart Finder memandu preferensi secara bertahap, mengizinkan revisi langkah, dan menjelaskan alasan setiap hasil. | SURVEY-SUPPORTED · S6 4/22 (18,18%), S3 4/22 (18,18%) |
+| R07 | N07 | Watchlist menyimpan kandidat di perangkat, dengan hapus, Urungkan, dan akses cepat ke Compare. | TEAM-DECISION |
+| R10 | N10 | Explore dan Compare memakai URL yang merepresentasikan pilihan. | TEAM-DECISION |
+| R11 | N11 | Bagian "Sedang Dibahas Kreator" dan Trending menampilkan video dari kreator yang dikonfigurasi beserta HP terkait, dengan penjelasan bahwa daftar ini bukan ranking pasar. | PROVISIONAL · S6 2/22 (9,09%) |
+
+### Data requirements
+
+| ID | Need | Requirement | Label dan bukti |
+| --- | --- | --- | --- |
+| R04 | N04 | Detail memuat varian, harga beserta sumber dan tanggal, spesifikasi yang dikelompokkan, dan status data per field. Chipset dan harga termasuk informasi ringkas yang terlihat di kartu, Detail, dan Compare. | SURVEY-SUPPORTED · S4 9/22 (40,91%) dan 5/22 (22,73%) |
+| R12 | N12 | Setiap harga, spesifikasi, dan review menampilkan sumber, tanggal pengecekan atau unggah, dan atribusi kreator. Data yang belum terverifikasi diberi label. | SURVEY-SUPPORTED · S3 5/22 (22,73%) |
+| R09 | N09 | Katalog, Detail, Explore, Compare, Smart Finder, dan Watchlist berjalan dari data JSON lokal. Data YouTube hanya diambil dari server, dengan status Connected, Not Configured, Unavailable, atau Stale. | TEAM-DECISION |
+
+### Non-functional requirements
+
+| ID | Need | Requirement | Label dan bukti |
+| --- | --- | --- | --- |
+| R08 | N08 | Layout reflow tanpa horizontal overflow pada 360–1920 px, sasaran sentuh utama minimal 44 px, fokus terlihat, dan alur utama bisa dioperasikan dengan keyboard (pedoman WCAG 2.2 AA). | TEAM-DECISION |
+| R09-NF | N09 | Build dan halaman tetap berjalan tanpa `YOUTUBE_API_KEY`. Panggilan YouTube di-cache dan memiliki timeout serta retry terbatas. | TEAM-DECISION |
+| R15 | — | Tidak ada akun, database, analytics, atau penyimpanan data pengguna di server. Pilihan pengguna hanya disimpan di localStorage. | TEAM-DECISION (scope lock) |
+
+### Environment requirements
+
+| ID | Requirement | Label dan bukti |
+| --- | --- | --- |
+| E1 | Dipakai di PC dan HP. Perangkat yang dipakai responden untuk mencari tidak ditanyakan. | TEAM-DECISION (arahan dosen) |
+| E2 | Keputusan bisa terjadi dalam beberapa sesi, dan pembelian terjadi di luar Cari Aja Dulu. Marketplace merupakan salah satu sumber informasi (S2: 8/22, 36,36%), tetapi alur pembelian tidak diukur. | PROVISIONAL |
+| E3 | Koneksi internet bisa tidak stabil, sehingga katalog lokal tetap harus dapat diakses. | PROVISIONAL |
+
+### User characteristics requirements
+
+| ID | Need | Requirement | Label dan bukti |
+| --- | --- | --- | --- |
+| R14 | N14 | Jalan masuk ke tugas utama (pencarian, budget, Compare, Smart Finder) terlihat dari Beranda tanpa perlu diingat, karena pengguna datang sesekali. | SURVEY-SUPPORTED · S1 20/22 (90,91%) |
+| R13 | N13 | Istilah spesifikasi utama, misalnya chipset dan refresh rate, bisa dijelaskan dengan bahasa sederhana tanpa menyembunyikan nilai teknisnya. | PROVISIONAL · S6 3/22 (13,64%), S3 2/22 (9,09%) |
+| R16 | — | Bahasa Indonesia, Rupiah, dan zona waktu WIB. | TEAM-DECISION |
+
+### Usability goals
+
+| ID | Goal | Fokus pada Cari Aja Dulu | Label dan bukti |
+| --- | --- | --- | --- |
+| UG1 | Learnability | Berhasil pada percobaan pertama karena pengguna datang sesekali. | SURVEY-SUPPORTED · S1 20/22 (90,91%) |
+| UG2 | Efficiency | Mengurangi perpindahan antarsumber saat menyaring dan membandingkan. | SURVEY-SUPPORTED · S2 21/22 (95,45%) memakai dua sumber atau lebih |
+| UG3 | Utility | Menampilkan informasi yang diprioritaskan pengguna, yaitu chipset dan harga. | SURVEY-SUPPORTED · S4 9/22 (40,91%) dan 5/22 (22,73%) |
+| UG4 | Effectiveness | Tugas utama TA7 dapat diselesaikan. | TEAM-DECISION · diukur di TA7 |
+| UG5 | Safety | Batas Compare, reset filter, dan Urungkan mencegah kesalahan yang sulit dipulihkan. | TEAM-DECISION |
+| UG6 | Memorability | Pengguna yang kembali pada pembelian berikutnya tetap mengenali menu dan tindakan. | PROVISIONAL |
+
+### User experience goals
+
+| ID | Goal | Fokus pada Cari Aja Dulu | Label dan bukti |
+| --- | --- | --- | --- |
+| UX1 | Trustworthy dan reassuring | Sumber, tanggal, dan atribusi kreator terlihat, sehingga pengguna bisa menilai informasi. | SURVEY-SUPPORTED · S3 5/22 (22,73%) |
+| UX2 | Helpful, tidak membingungkan | Pilihan dipersempit secara bertahap ketika terlalu banyak. | SURVEY-SUPPORTED · S3 4/22 (18,18%) |
+| UX3 | Empowering | Pengguna bisa mengubah filter, preferensi, dan kandidat kapan saja. | TEAM-DECISION |
+| UX4 | Tidak frustrating | Bahasa pesan kosong dan pesan error yang ramah, dengan langkah pemulihan. | TEAM-DECISION |
 
 ## Prioritas MoSCoW
 
-| Prioritas | Requirement | Alasan sementara |
-| --- | --- | --- |
-| Must | R01–R09 | Menopang enam tugas utama atau menjaga akses dan interpretasi sumber. |
-| Should | R10 | Membantu melanjutkan atau membagikan keputusan setelah jalur utama tersedia. |
-| Could | Penjelasan istilah tambahan berdasarkan pertanyaan peserta. | Bergantung pada istilah yang terbukti menghambat keputusan. |
-| Won’t pada proyek ini | Akun, transaksi, sinkronisasi antarperangkat, dan ranking pasar. | Berada di luar lingkup dan kebutuhan data program. |
+Prioritas di bawah adalah usulan tim. Dokumen ini tidak memindahkan prioritas dan tidak menghapus fitur yang sudah dibuat. Ketegangan antara prioritas dan bukti survei dicatat sebagai rekomendasi untuk diputuskan tim.
 
-## Hierarchical Task Analysis
+| Prioritas | Fitur | Need | Label dan bukti | Catatan dan rekomendasi |
+| --- | --- | --- | --- | --- |
+| Must | Search | N01 | TEAM-DECISION · pencarian nama tidak diukur | S6 mengukur pencarian berdasarkan budget dan spesifikasi, bukan pencarian nama. |
+| Must | Filter budget dan spesifikasi | N02 | SURVEY-SUPPORTED · S6 8/22 (36,36%), S3 5/22 (22,73%) | Bukti terkuat di S6. Konsisten dengan prioritas Must. |
+| Must | Compare | N05 | SURVEY-SUPPORTED · S6 5/22 (22,73%), S3 6/22 (27,27%) | Konsisten. |
+| Must | Smart Finder | N06 | SURVEY-SUPPORTED · S6 4/22 (18,18%), S3 4/22 (18,18%) | Bukti sedang, dan responden tidak mengetahui wujud fiturnya. Prioritas Must tetap keputusan tim karena Smart Finder satu-satunya jalur guided interaction bagi pengguna yang belum punya kandidat. Validasi lewat TA7 skenario 5. |
+| Must | Informasi harga beserta sumbernya | N04, N12 | SURVEY-SUPPORTED · S4 5/22 (22,73%), S3 kepercayaan 5/22 (22,73%) | Survei tidak menanyakan sumber atau tanggal harga secara khusus. |
+| Should | Penjelasan spesifikasi sederhana | N13 | PROVISIONAL · S6 3/22 (13,64%), S3 2/22 (9,09%) | **Bukti lemah.** Dua responden yang kesulitan dengan istilah teknis tidak memilih fitur ini. Rekomendasi: pertahankan sebagai Should dengan cakupan ringan, misalnya penjelasan singkat untuk chipset dan refresh rate. Tambah cakupan hanya jika TA6 atau TA7 menemukan istilah yang menghambat. |
+| Should | Integrasi review YouTube | N03 | SURVEY-SUPPORTED · S2 17/22 (77,27%), S5 skor 4–5 15/22 (68,18%) | Bukti kuat untuk review sebagai bahan pertimbangan. Prioritas Should konsisten dengan S5 × S6. Di production, status sumber YouTube saat ini Not Configured, sehingga yang tampil adalah tautan kurasi. |
+| Should | Sedang Dibahas Kreator | N11 | PROVISIONAL · S6 2/22 (9,09%) | **Ketegangan.** Fitur ini paling jarang dipilih sebagai fitur paling dibutuhkan, tetapi di V2 menjadi bagian kedua Beranda dan CTA utama hero. Rekomendasi: pertahankan fitur dan prioritasnya, lalu evaluasi ulang posisinya di Beranda ([SRV-06](../TA6-evaluation/backlog-revisi-v3.md)). Validasi lewat TA7 skenario 1. |
+| Could | Watchlist | N07 | TEAM-DECISION · tidak ditanyakan | Sudah dibuat di V2 dan dipertahankan. |
+| Could | Tautan TikTok kurasi | N03 | TEAM-DECISION · tidak ditanyakan | S2 menunjukkan TikTok dipakai 14/22 (63,64%) sebagai sumber informasi, tetapi fitur tautan kurasi tidak ditanyakan. Saat ini belum ada tautan TikTok kurasi, sehingga bagiannya disembunyikan. |
+| Won't | Akun, transaksi, sinkronisasi antarperangkat, database, analytics, skor popularitas, Tier List, TikTok API | — | TEAM-DECISION · scope lock | Di luar cakupan proyek. |
 
-| Tujuan | Subtugas dan rencana |
-| --- | --- |
-| HTA 1 · Menemukan HP yang dibahas | 1.1 Buka Trending dari Beranda atau navigasi. 1.2 Pilih periode dan bila perlu kreator. 1.3 Baca kartu dan pilih HP terkait. 1.4 Buka detail. Jalankan 1.1 → 1.2 → 1.3 → 1.4. Jika tidak ada hasil, ubah filter atau lanjut Explore. |
-| HTA 2 · Mencari HP sesuai budget | 2.1 Buka Explore atau pilih budget dari Beranda. 2.2 Terapkan batas harga. 2.3 Periksa filter aktif dan daftar. 2.4 Buka kandidat. Jalankan 2.1 → 2.2 → 2.3 → 2.4. Jika daftar kosong, ubah filter atau reset di 2.2. |
-| HTA 3 · Menemukan ulasan | 3.1 Mulai dari HP yang diketahui atau nama kreator. 3.2 Buka Detail → Review atau Trending → filter kreator. 3.3 Periksa judul, kreator, tanggal, dan varian. 3.4 Buka sumber asli saat tersedia. Ulangi 3.2 jika ulasan tidak relevan. |
-| HTA 4 · Membandingkan HP | 4.1 Temukan kandidat. 4.2 Tambahkan kandidat sampai tersedia dua atau tiga. 4.3 Buka Compare. 4.4 Periksa baris yang diperlukan dan aktifkan perbedaan bila perlu. 4.5 Hapus atau ganti kandidat bila diperlukan dan kembali ke 4.2. Saat batas penuh, hapus satu sebelum menambah. |
-| HTA 5 · Mendapat rekomendasi | 5.1 Buka Smart Finder. 5.2 Masukkan budget. 5.3 Pilih kebutuhan dan preferensi. 5.4 Baca alasan hasil. 5.5 Buka detail atau kembali untuk mengubah preferensi. Jika kosong, sesuaikan budget atau prioritas melalui 5.2–5.3. |
-| HTA 6 · Menyimpan HP | 6.1 Buka kartu atau detail. 6.2 Aktifkan Simpan dan periksa feedback. 6.3 Buka Watchlist untuk menemukan HP. 6.4 Jika salah menghapus, pakai Urungkan dan periksa daftar. |
-
-[Pemetaan kebutuhan ke bukti TA2 dan skenario uji](../../REQUIREMENTS_TRACEABILITY.md)
+[Ketertelusuran bukti survei → kebutuhan → requirement → komponen UI → prinsip HCI → evaluasi](../../REQUIREMENTS_TRACEABILITY.md)

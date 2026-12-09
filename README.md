@@ -4,6 +4,10 @@
 
 ## Coba Prototype V2
 
+- Production: https://cariajadulu.my.id
+- URL Vercel: https://cariajadulu.vercel.app
+- Repository: [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu)
+
 Prototype V2 menyediakan Beranda, Trending, Explore, 30 halaman detail HP, Compare, Smart Finder, dan Watchlist dalam tema gelap dan terang. Coba pencarian dengan Ctrl/⌘ K. Filter Explore dan pilihan Compare bisa dibagikan lewat URL. [TA5 dan screenshot desktop serta mobile](docs/assessment/TA5-high-fidelity/README.md)
 
 ## Jalankan di Windows
@@ -16,7 +20,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Buka [localhost:3000](http://localhost:3000). Jika `YOUTUBE_API_KEY` kosong, ulasan memakai tautan kurasi dan status `Not Configured`. Isi kunci privat di `.env.local` bila ingin mencoba sumber live. [Konfigurasi, troubleshooting, dan langkah deployment](DEPLOYMENT.md)
+Buka [localhost:3000](http://localhost:3000). Jika `YOUTUBE_API_KEY` kosong, ulasan memakai tautan kurasi dan status `Not Configured`. Isi kunci privat di `.env.local` bila ingin mencoba sumber live. [Konfigurasi, domain, deploy otomatis, dan troubleshooting](DEPLOYMENT.md)
 
 ```powershell
 npm run lint
@@ -30,10 +34,10 @@ npm run build
 
 - [Status dan checkpoint](PROJECT_STATUS.md)
 - [TA1 · Definisi proyek](docs/assessment/TA1-project-definition/README.md)
-- [TA2 · Instrumen riset](docs/assessment/TA2-data-gathering/README.md)
+- [TA2 · Survei kebutuhan pengguna (kuesioner, 22 respons)](docs/assessment/TA2-data-gathering/README.md)
 - [TA3 · Analisis pengguna dan tugas](docs/assessment/TA3-user-task-analysis/README.md)
 - [TA4 · Arsitektur informasi dan wireframe](docs/assessment/TA4-low-fidelity/README.md)
 - [Prototype V1 · Wireframe standalone](prototypes/v1-low-fidelity/README.md)
 - [TA5 · High fidelity](docs/assessment/TA5-high-fidelity/README.md) dan [design system](docs/DESIGN_SYSTEM.md)
-- [TA6 · Template evaluasi heuristik](docs/assessment/TA6-evaluation/heuristic-evaluation.md) dan [cognitive walkthrough](docs/assessment/TA6-evaluation/cognitive-walkthrough.md)
+- [TA6 · Template evaluasi heuristik](docs/assessment/TA6-evaluation/heuristic-evaluation.md), [cognitive walkthrough](docs/assessment/TA6-evaluation/cognitive-walkthrough.md), dan [backlog revisi V3 berbasis survei](docs/assessment/TA6-evaluation/backlog-revisi-v3.md)
 - [Prinsip HCI](docs/HCI_PRINCIPLES.md), [rubrik](docs/RUBRIC_MAPPING.md), [ketertelusuran kebutuhan](docs/REQUIREMENTS_TRACEABILITY.md), dan [riwayat revisi](docs/REVISION_HISTORY.md)

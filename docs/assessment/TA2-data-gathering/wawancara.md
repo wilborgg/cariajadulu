@@ -1,5 +1,7 @@
 # Panduan wawancara semi-terstruktur
 
+> **TIDAK DIGUNAKAN — keputusan tim.** Wawancara tidak dilakukan. TA2 hanya memakai kuesioner online S1–S6 ([README TA2](README.md)). Panduan di bawah adalah instrumen rencana (W01–W09) yang disimpan sebagai riwayat proyek. Panduan ini tidak diisi dan tidak menghasilkan data.
+
 Setelah persetujuan, jelaskan bahwa percakapan berfokus pada proses memilih HP. Mintalah contoh konkret. Beri jeda agar peserta menjawab dengan kata-katanya sendiri. Jika peserta belum pernah melakukan langkah tertentu, catat konteksnya dan lanjut.
 
 | ID | Pertanyaan utama | Pendalaman jika perlu |

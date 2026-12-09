@@ -4,7 +4,7 @@
 
 | Prinsip atau model | Implementasi dan manfaat pengguna | Bukti dan evaluasi |
 | --- | --- | --- |
-| User-Centered Design | V2 mengambil alur V1 sebagai titik awal dan mencatat setiap perubahan terhadap kebutuhan sementara. Studi TA2 akan menentukan apakah kebutuhan itu bertahan. | [TA5](assessment/TA5-high-fidelity/README.md), [traceability](REQUIREMENTS_TRACEABILITY.md). Menunggu bukti TA2. |
+| User-Centered Design | V2 mengambil alur V1 sebagai titik awal dan mencatat setiap perubahan terhadap kebutuhan sementara. Survei TA2 (22 respons) memvalidasi sebagian kebutuhan itu dan menghasilkan usulan revisi V3. | [TA5](assessment/TA5-high-fidelity/README.md), [traceability](REQUIREMENTS_TRACEABILITY.md), [backlog revisi V3](assessment/TA6-evaluation/backlog-revisi-v3.md). Validasi lanjutan lewat TA6 dan TA7. |
 | Conceptual model dan interface metaphor | Katalog menyajikan kandidat, Explore mempersempit, Detail memperjelas fakta, Compare menyandingkan, dan Watchlist mempertahankan pilihan. | [Detail](screenshots/v2-high-fidelity/desktop-detail.png), [Compare](screenshots/v2-high-fidelity/desktop-compare.png). Pemahaman pengguna menunggu walkthrough. |
 | Visibility, feedback, dan gulf of evaluation | Jumlah kandidat, progres wizard, filter aktif, status sumber, pesan kosong, dan toast memperlihatkan akibat aksi. | [Trending](screenshots/v2-high-fidelity/desktop-trending.png), [Finder](screenshots/v2-high-fidelity/mobile-finder.png). Berfungsi pada pemeriksaan browser. |
 | Constraints, error prevention, dan safety | Compare memiliki batas tiga, Finder meminta angka anggaran valid, dan label harga muncul bila rujukan ada. | [Compare](screenshots/v2-high-fidelity/mobile-compare.png), [tes Playwright](../tests/e2e/flows.spec.ts). Batas diuji. |

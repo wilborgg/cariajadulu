@@ -2,7 +2,7 @@
 
 BINUS University · COMP6800001 Human and Computer Interaction · 2026–2027 Semester 1
 
-Prototype V2 mengimplementasikan alur dari wireframe V1 sebagai website Next.js responsif. Target tugas dan kebutuhan pengguna **PROVISIONAL** karena materi yang diterima pada checkpoint sebelumnya berlabel simulasi. [Requirements traceability](../../REQUIREMENTS_TRACEABILITY.md)
+Prototype V2 mengimplementasikan alur dari wireframe V1 sebagai website Next.js responsif. Target tugas dan kebutuhan pengguna V2 dirancang sebagai **PROVISIONAL**. Survei [TA2](../TA2-data-gathering/README.md) (kuesioner online, 22 respons, 9 Desember 2026) kemudian memvalidasi sebagian requirement V2 dan menjadi masukan V3, tetapi bukan dasar desain V2. [Requirements traceability](../../REQUIREMENTS_TRACEABILITY.md)
 
 ## Analisis referensi visual
 

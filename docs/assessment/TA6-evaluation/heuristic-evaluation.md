@@ -25,6 +25,8 @@ Gunakan severity 0 untuk tanpa masalah, 1 untuk kosmetik, 2 untuk gangguan ringa
 
 | Finding ID | Halaman dan langkah | Heuristik | Deskripsi dan dampak | Bukti | Severity 0–4 | Rekomendasi | Revisi | Hasil retest |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [H-E01-01] | [halaman, kondisi, langkah] | [H1–H10] | [observasi] | [screenshot/catatan] | [0–4] | [perubahan] | [setelah persetujuan] | [hasil aktual] |
+| [HE-E01-01] | [halaman, kondisi, langkah] | [H1–H10] | [observasi] | [screenshot/catatan] | [0–4] | [perubahan] | [setelah persetujuan] | [hasil aktual] |
+
+Format ID temuan: `HE-` diikuti kode evaluator dan nomor urut, misalnya `HE-E01-01`. Prefix ini membedakan temuan heuristic evaluation dari item `SRV-` di [backlog revisi V3](backlog-revisi-v3.md), yang berasal dari survei TA2.
 
 Gunakan bukti dari evaluator manusia, pemeriksaan otomatis, dan review berbantuan AI pada kolom atau lampiran terpisah. [Heuristik Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) · [Panduan evaluasi heuristik](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/)
