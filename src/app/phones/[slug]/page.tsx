@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Battery, ChevronDown, Cpu, HardDrive, Monitor } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Battery, Box, ChevronDown, Cpu, HardDrive, Monitor } from "lucide-react";
 import { PhoneCard, PhonePrice } from "@/components/phone/card";
 import { Gallery } from "@/components/phone/gallery";
 import { ComparisonTray, PhoneActions } from "@/components/phone/actions";
 import { SectionHeader } from "@/components/ui/sections";
+import { Button } from "@/components/ui/button";
 import { VideoCard } from "@/components/home/reviews";
-import { curated, getPhone, phones } from "@/lib/data/catalog";
+import { curated, getModel3d, getPhone, phones } from "@/lib/data/catalog";
 import { formatDate, formatSpec, needLabels, specGroups } from "@/lib/data/labels";
 import { pageMetadata } from "@/lib/site";
 import { curatedReviews, getFeed } from "@/lib/youtube/server";
@@ -51,6 +52,9 @@ export default async function DetailPage({ params }: Props) {
         <div className="detail-needs">{phone.needs.map((need) => <Link key={need} href={"/explore?need=" + need}>{needLabels[need]}</Link>)}</div>
         <PhonePrice phone={phone} source />
         <PhoneActions phone={phone} labeled />
+        {getModel3d(phone.slug) && <Button asChild variant="secondary" className="view-3d">
+          <Link href={"/phones/" + phone.slug + "/3d"}><Box size={17} aria-hidden="true" /> Lihat 3D <ArrowRight size={16} aria-hidden="true" /></Link>
+        </Button>}
         <dl className="highlight-grid">{highlights.map(([Icon, label, value]) => <div key={label}>
           <dt><Icon size={17} aria-hidden="true" />{label}</dt><dd>{value}</dd>
         </div>)}</dl>

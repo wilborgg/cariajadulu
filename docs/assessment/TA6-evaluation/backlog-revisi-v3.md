@@ -6,7 +6,7 @@ Dibuat 10 Desember 2026 WIB. Dokumen ini menilai implikasi desain dari survei TA
 >
 > - Backlog ini **berasal dari survei** (S1–S6, N = 22), bukan dari heuristic evaluation atau usability testing. Jenis bukti setiap item adalah SURVEY-DERIVED.
 > - Temuan heuristic evaluation tim akan dicatat terpisah dengan prefix `HE-` di [lembar evaluasi heuristik](heuristic-evaluation.md), lalu digabungkan dengan backlog ini saat menentukan prioritas V3.
-> - Backlog ini **belum diimplementasikan**. Prototype V2 tidak diubah pada tahap ini.
+> - SRV-01 sampai SRV-04 **dikerjakan di V2.1** (10 Desember 2026) dan menunggu validasi TA6/TA7. SRV-05 dan SRV-06 belum dikerjakan. Lihat [status V2.1](#status-v21).
 
 Sumber angka: [analisis survei TA2](../TA2-data-gathering/analisis.md). Kebutuhan dan requirement: [TA3](../TA3-user-task-analysis/README.md).
 
@@ -80,8 +80,23 @@ Prioritas adalah usulan berdasarkan kekuatan bukti survei dan jarak V2 dari impl
 | SRV-05 | S6 bahasa sederhana 3/22 (13,64%). S3 istilah teknis 2/22 (9,09%), dan keduanya tidak memilih fitur ini di S6. | N13, R13 | Detail (grup spesifikasi) dan Compare | Tambahkan penjelasan singkat untuk beberapa istilah utama, misalnya chipset dan refresh rate, tanpa menyembunyikan nilai teknisnya. | Match between system and real world (H2), help and documentation (H10), progressive disclosure | **Rendah.** Bukti lemah. Cakupan diperluas hanya jika TA6 atau TA7 menemukan istilah yang menghambat. | HE (H2, H10), TA7 pertanyaan pemahaman istilah | SURVEY-DERIVED |
 | SRV-06 | S6 dibahas kreator 2/22 (9,09%), opsi paling jarang dipilih. Dari 15 responden dengan skor S5 4–5, hanya 1 yang memilihnya. | N11, R11, R14 | Beranda: CTA utama hero dan urutan bagian | Evaluasi apakah CTA utama hero dan bagian kedua Beranda sebaiknya mengarah ke tugas yang lebih sering dipilih, seperti budget atau Compare. Fitur Sedang Dibahas Kreator tidak dihapus dan prioritas Should tetap. | Aesthetic and minimalist design (H8), Hick's law, user-centered design | **Sedang, validasi dulu.** Survei mengukur fitur paling dibutuhkan, bukan daya tarik bagian ini. Perubahan dilakukan hanya bila HE atau TA7 menunjukkan bagian ini menghambat tugas lain. | HE (H8), CW C1, TA7 skenario 1 dan 2 | SURVEY-DERIVED |
 
+## Status V2.1
+
+Diperbarui 10 Desember 2026 WIB. Pengukuran production dan evaluasi implikasi di atas tetap menggambarkan V2. Status di bawah hanya menyatakan bahwa perubahan sudah dibuat. Belum ada bukti bahwa perubahan ini membantu pengguna.
+
+| ID | Status | Perubahan di V2.1 | File |
+| --- | --- | --- | --- |
+| SRV-01 | **DIKERJAKAN DI V2.1 — menunggu validasi TA6/TA7** | Label "Atau mulai dari budget" dan grid 3 × 2 berisi enam pilihan budget ringkas ("< Rp2 juta" sampai "> Rp12 juta") di bawah pencarian hero. Setiap pilihan membuka `/explore?budget=<key>`. Di Explore, "Rentang budget" dan "Budget maksimal (Rp)" kini berada di urutan 1–2, lalu Merek dan Kebutuhan (keputusan D-01). | `src/components/home/home.tsx`, `src/lib/data/labels.ts`, `src/components/phone/explore.tsx`, `src/app/globals.css` |
+| SRV-02 | **DIKERJAKAN DI V2.1 — menunggu validasi TA6/TA7** | Tombol lebar "Bingung? Coba Smart Finder" di bawah grid budget. Terlihat di layar pertama pada 390 × 844 dan 1440 × 900. | `src/components/home/home.tsx`, `src/app/globals.css` |
+| SRV-03 | **DIKERJAKAN DI V2.1 — menunggu validasi TA6/TA7** | Chipset di kartu HP berada di baris sendiri dengan warna teks utama dan ketebalan 620. Baterai dan penyimpanan tetap di baris redup di bawahnya. | `src/components/phone/card.tsx`, `src/app/globals.css` |
+| SRV-04 | **DIKERJAKAN DI V2.1 — menunggu validasi TA6/TA7** | Kartu HP dan baris harga Compare menampilkan "Harga per [tanggal]*". Catatan "*Harga dapat berubah sewaktu-waktu." muncul sekali per daftar. HP tanpa sumber harga menampilkan "Harga Indonesia belum terverifikasi." Detail tetap menautkan sumber harga. | `src/components/phone/card.tsx`, `src/components/compare/compare.tsx`, `src/components/phone/explore.tsx`, `src/components/phone/watchlist.tsx`, `src/components/finder/finder.tsx`, `src/components/home/recommendations.tsx` |
+| SRV-05 | BELUM | Tidak dikerjakan di V2.1. | — |
+| SRV-06 | BELUM · validasi dulu | Tombol utama hero dan posisi "Sedang Dibahas Kreator" sebagai bagian kedua Beranda sengaja tidak diubah. | — |
+
+Tes otomatis untuk SRV-01, SRV-02, dan SRV-04 ada di [`tests/e2e/flows.spec.ts`](../../../tests/e2e/flows.spec.ts). Tes ini memeriksa bahwa fitur bekerja, bukan bahwa pengguna terbantu.
+
 ## Langkah berikutnya
 
-1. Tim menjalankan heuristic evaluation pada V2 dan mencatat temuan dengan ID `HE-` di [lembar evaluasi heuristik](heuristic-evaluation.md).
+1. Setelah V2.1 di-merge ke `main`, evaluator E1–E3 menjalankan heuristic evaluation pada production dengan [kit evaluasi](heuristic-evaluation.md) dan mencatat temuan dengan ID `HE-`.
 2. Temuan HE dan item SRV digabungkan, lalu diprioritaskan ulang oleh tim.
 3. Implementasi V3 dimulai setelah keputusan tim. Hasilnya divalidasi dengan [cognitive walkthrough](cognitive-walkthrough.md) dan task usability testing TA7.

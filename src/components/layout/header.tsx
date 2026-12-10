@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, Menu, Moon, Search, Sun } from "lucide-react";
+import { ArrowRight, Menu, Moon, Search, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { PhoneSearch } from "@/components/phone/search";
@@ -16,7 +16,7 @@ function subscribeTheme(change: () => void) {
   return () => observer.disconnect();
 }
 const readTheme = () => document.documentElement.dataset.theme === "light";
-const defaultTheme = () => false;
+const defaultTheme = () => true;
 
 function ThemeToggle() {
   const light = useSyncExternalStore(subscribeTheme, readTheme, defaultTheme);
@@ -94,7 +94,7 @@ export function Header() {
                 <nav className="mobile-navigation" aria-label="Navigasi mobile">
                   {links.map(({ href, label, active }) => (
                     <DialogClose key={href} asChild>
-                      <Link href={href} aria-current={active ? "page" : undefined}>{label}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+                      <Link href={href} aria-current={active ? "page" : undefined}>{label}<ArrowRight size={17} aria-hidden="true" /></Link>
                     </DialogClose>
                   ))}
                 </nav>

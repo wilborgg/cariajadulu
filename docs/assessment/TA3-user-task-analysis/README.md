@@ -11,6 +11,7 @@ Pembaruan 10 Desember 2026 WIB, berdasarkan [survei TA2](../TA2-data-gathering/a
 | Label | Arti |
 | --- | --- |
 | **SURVEY-SUPPORTED** | Didukung data survei. Selalu mencantumkan S#, n/22, dan persentase. Validasi lanjutan dilakukan lewat TA6 (heuristic evaluation dan cognitive walkthrough) dan TA7 (task usability testing). |
+| **SURVEY-SUPPORTED (sebagian)** | Hanya sebagian isi butir yang didukung survei. Bagian yang tidak ditanyakan survei disebut di kolom catatan dan tetap merupakan keputusan tim. |
 | **TEAM-DECISION** | Tidak diukur survei. Dasarnya konsep produk, arahan dosen, atau master prompt proyek. |
 | **PROVISIONAL** | Asumsi yang perlu divalidasi. Label ini juga dipakai untuk hal yang diukur survei tetapi buktinya lemah. |
 
@@ -130,7 +131,7 @@ Prioritas di bawah adalah usulan tim. Dokumen ini tidak memindahkan prioritas da
 | Must | Filter budget dan spesifikasi | N02 | SURVEY-SUPPORTED · S6 8/22 (36,36%), S3 5/22 (22,73%) | Bukti terkuat di S6. Konsisten dengan prioritas Must. |
 | Must | Compare | N05 | SURVEY-SUPPORTED · S6 5/22 (22,73%), S3 6/22 (27,27%) | Konsisten. |
 | Must | Smart Finder | N06 | SURVEY-SUPPORTED · S6 4/22 (18,18%), S3 4/22 (18,18%) | Bukti sedang, dan responden tidak mengetahui wujud fiturnya. Prioritas Must tetap keputusan tim karena Smart Finder satu-satunya jalur guided interaction bagi pengguna yang belum punya kandidat. Validasi lewat TA7 skenario 5. |
-| Must | Informasi harga beserta sumbernya | N04, N12 | SURVEY-SUPPORTED · S4 5/22 (22,73%), S3 kepercayaan 5/22 (22,73%) | Survei tidak menanyakan sumber atau tanggal harga secara khusus. |
+| Must | Informasi harga beserta sumbernya | N04, N12 | SURVEY-SUPPORTED (sebagian) · S4 harga 5/22 (22,73%), S3 kepercayaan 5/22 (22,73%) | Survei mendukung kebutuhan informasi harga dan kepercayaan, tetapi tidak menanyakan sumber atau tanggal harga secara khusus. Bagian sumber dan tanggal adalah keputusan tim. Di V2.1, tanggal harga tampil di kartu dan Compare (SRV-04). |
 | Should | Penjelasan spesifikasi sederhana | N13 | PROVISIONAL · S6 3/22 (13,64%), S3 2/22 (9,09%) | **Bukti lemah.** Dua responden yang kesulitan dengan istilah teknis tidak memilih fitur ini. Rekomendasi: pertahankan sebagai Should dengan cakupan ringan, misalnya penjelasan singkat untuk chipset dan refresh rate. Tambah cakupan hanya jika TA6 atau TA7 menemukan istilah yang menghambat. |
 | Should | Integrasi review YouTube | N03 | SURVEY-SUPPORTED · S2 17/22 (77,27%), S5 skor 4–5 15/22 (68,18%) | Bukti kuat untuk review sebagai bahan pertimbangan. Prioritas Should konsisten dengan S5 × S6. Di production, status sumber YouTube saat ini Not Configured, sehingga yang tampil adalah tautan kurasi. |
 | Should | Sedang Dibahas Kreator | N11 | PROVISIONAL · S6 2/22 (9,09%) | **Ketegangan.** Fitur ini paling jarang dipilih sebagai fitur paling dibutuhkan, tetapi di V2 menjadi bagian kedua Beranda dan CTA utama hero. Rekomendasi: pertahankan fitur dan prioritasnya, lalu evaluasi ulang posisinya di Beranda ([SRV-06](../TA6-evaluation/backlog-revisi-v3.md)). Validasi lewat TA7 skenario 1. |

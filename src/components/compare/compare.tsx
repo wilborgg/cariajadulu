@@ -7,7 +7,7 @@ import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import { updateSelections, useNotice, useSelections } from "@/components/layout/providers";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/sections";
-import { PhoneImage, PhonePrice } from "@/components/phone/card";
+import { imageLabel, PhoneImage, PhonePrice, PriceNote } from "@/components/phone/card";
 import { getPhone, phones } from "@/lib/data/catalog";
 import { formatSpec, specGroups } from "@/lib/data/labels";
 import type { Phone } from "@/lib/data/schema";
@@ -97,7 +97,7 @@ export function CompareView() {
               <thead><tr><th scope="col">Spesifikasi</th>{selected.map((phone) => <th scope="col" key={phone.slug}>
                 <div className="compare-product">
                   <Button size="icon" variant="ghost" className="compare-remove" aria-label={"Hapus " + phone.name} onClick={() => toggle(phone.slug)}><X size={17} /></Button>
-                  <PhoneImage phone={phone} /><small className="muted">Ilustrasi</small>
+                  <PhoneImage phone={phone} /><small className="muted">{imageLabel(phone)}</small>
                   <Link className="text-link" href={"/phones/" + phone.slug}>{phone.name}</Link>
                 </div>
               </th>)}</tr></thead>
@@ -114,6 +114,7 @@ export function CompareView() {
               </tbody>
             </table>
           </div>
+          {(!differentOnly || pricesDiffer) && selected.some((phone) => phone.priceSource) && <PriceNote className="compare-note" />}
           <div className="compare-share">
             <label className="field" htmlFor="compare-link">Tautan bagikan<input id="compare-link" value={origin + shareUrl} readOnly /></label>
             <Button onClick={copyLink}><Copy size={17} /> Salin tautan</Button>

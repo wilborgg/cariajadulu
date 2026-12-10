@@ -1,6 +1,6 @@
 # Status proyek Cari Aja Dulu
 
-Pembaruan 10 Desember 2026 WIB. **Checkpoint 2 · Prototype V2 Initial High Fidelity**, ditambah pembaruan dokumentasi TA2 dan TA3 berbasis survei sebagai persiapan Fase 3. Pembaruan ini hanya mengubah dokumentasi. Kode aplikasi, `public/`, `tests/`, dan konfigurasi build tidak berubah.
+Pembaruan 10 Desember 2026 WIB. **V2.1 · polesan dan SRV-01 sampai SRV-04** selesai di branch `feat/v2.1-polish` dan menunggu merge ke `main`. Production masih menjalankan Prototype V2 sampai branch tersebut di-merge. V2.1 tidak diberi tag. Bagian Fase 2 di bawah tetap menggambarkan V2.
 
 ## Akses
 
@@ -10,7 +10,28 @@ Pembaruan 10 Desember 2026 WIB. **Checkpoint 2 · Prototype V2 Initial High Fide
 | URL Vercel (URL yang dikirim ke dosen) | https://cariajadulu.vercel.app |
 | Repository | [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu) (public) |
 | Proyek Vercel | `cariajadulu` (Hobby). Push ke `main` memicu deploy production. |
-| Sumber YouTube di production | **Not Configured**. Beranda dan Trending menampilkan tautan kurasi tim. Diperiksa 10 Desember 2026 pukul 01.22 WIB di kedua URL. |
+| Sumber YouTube di production | **Connected**. Diperiksa 10 Desember 2026 pukul 16.13 WIB di kedua URL. Sebelumnya berstatus Not Configured (diperiksa pukul 01.22 WIB). |
+
+## V2.1 · branch `feat/v2.1-polish`
+
+| Lingkup | Status | Bukti |
+| --- | --- | --- |
+| SRV-01 sampai SRV-04 | DIKERJAKAN DI V2.1 — menunggu validasi TA6/TA7 | Pilihan budget dan tombol Smart Finder di hero, chipset di baris sendiri, serta tanggal harga di kartu dan Compare. SRV-05 dan SRV-06 belum dikerjakan. [Status SRV](docs/assessment/TA6-evaluation/backlog-revisi-v3.md#status-v21) |
+| Polesan tampilan dan interaksi | IMPLEMENTED · TEAM-DECISION | P-01 sampai P-10, I-01 sampai I-03, dan urutan filter D-01 dari audit tim. Tema terang menjadi default. [TA5 · V2.1](docs/assessment/TA5-high-fidelity/README.md#v21--polesan-dan-srv-01-sampai-srv-04) |
+| Katalog | IMPLEMENTED | 75 HP dari 20 merek. 52 HP memiliki harga resmi bersumber dan 23 belum. Data 45 HP tambahan dicek 10 Desember 2026 hanya dari situs atau toko resmi. Nilai yang tidak tertulis di sumber resmi dibiarkan kosong. itel P80 tidak ditambahkan karena nama itu tidak ditemukan di situs resmi itel Indonesia. [Data JSON](src/data/phones.json) |
+| Rekomendasi | IMPLEMENTED | Menggantikan Sorotan Tim di posisi ketiga Beranda. Rangkuman video GadgetIn "Rekomendasi HP TERBAIK buat OKTOBER 2026!" dalam dua belas kategori harga. [Data](src/data/recommendations.json) |
+| Model 3D | IMPLEMENTED | `/phones/apple-iphone-18-pro-max/3d`. Model komunitas Sketchfab oleh Ranguel (CC BY 4.0), dimuat setelah tombol ditekan. |
+| Foto produk | SEMENTARA | Foto GSMArena untuk 71 dari 75 HP, dimuat langsung dari server GSMArena dan tidak disimpan di repository. Dipakai untuk keperluan tugas dan dihapus setelah penilaian dengan mengembalikan `image.src` ke ilustrasi netral. |
+| Kit heuristic evaluation | SIAP · BELUM DILAKUKAN | Panduan E1–E3, lima tugas inti, pertanyaan per heuristik, severity 0–4, prosedur penggabungan, dan lembar CSV kosong. [Kit HE](docs/assessment/TA6-evaluation/heuristic-evaluation.md) |
+
+### Pemeriksaan V2.1 (10 Desember 2026)
+
+- `npm run lint`: 0 error. Tujuh peringatan berasal dari skrip lokal di `research-private/` yang tidak masuk repository. Kode repository bebas peringatan.
+- `npm run typecheck` lulus.
+- `npm run test` lulus dengan 11 tes Vitest, termasuk skema Rekomendasi, model 3D, foto, dan urutan default.
+- `npm run build` tanpa YouTube API key lulus dengan 89 halaman statis, termasuk 75 detail dan satu halaman 3D.
+- `npm run test:e2e` pada build produksi lokal di Microsoft Edge tanpa API key: 22 lulus dan 1 dilewati (pengambilan screenshot). Cakupan mencakup alur V2, SRV-01 dan SRV-02 pada 390 dan 1440 px, SRV-03 dan SRV-04, urutan default Explore, Rekomendasi, halaman 3D, layout delapan halaman pada 360–1920 px, axe-core pada delapan halaman di kedua tema tanpa pelanggaran, serta tanpa error console pada motion normal dan reduced motion.
+- Screenshot sesudah ada di [`docs/screenshots/v2.1-polish/`](docs/screenshots/v2.1-polish/).
 
 ## Hasil Fase 2
 
@@ -44,12 +65,13 @@ Pembaruan 10 Desember 2026 WIB. **Checkpoint 2 · Prototype V2 Initial High Fide
 
 ## Langkah berikutnya
 
-1. **Heuristic evaluation tim pada V2 (TA6).** Setiap evaluator menilai secara individual dan mencatat temuan dengan ID `HE-`.
-2. Gabungkan temuan HE dengan backlog SRV, lalu tim memutuskan cakupan Prototype V3.
-3. Siapkan butir persetujuan eksplisit sebelum usability testing TA7. Lihat [catatan persetujuan](docs/assessment/TA2-data-gathering/persetujuan.md).
-4. Siapkan API key YouTube terbatasi jika ingin menguji live. Kanal, kuota produksi, status Connected, dan perubahan data lintas revalidation belum diverifikasi dengan API live.
-5. Tinjau kurasi awal, harga katalog yang berubah, tujuh harga kosong, dan kelengkapan spesifikasi. Observasi visual TA1 untuk Kimovil dan NanoReview masih tertahan oleh pemeriksaan keamanan.
-6. Lanjutkan dengan cognitive walkthrough, uji screen reader, dan uji perangkat fisik di Fase 3.
+1. Tinjau preview deployment branch `feat/v2.1-polish`, lalu merge ke `main` bila tim setuju.
+2. **Heuristic evaluation E1–E3 pada production V2.1 (TA6)** dengan [kit evaluasi](docs/assessment/TA6-evaluation/heuristic-evaluation.md). Setiap evaluator menilai secara individual dan mencatat temuan dengan ID `HE-`.
+3. Gabungkan temuan HE dengan backlog SRV, lalu tim memutuskan cakupan Prototype V3, termasuk SRV-05 dan SRV-06.
+4. Siapkan butir persetujuan eksplisit sebelum usability testing TA7. Lihat [catatan persetujuan](docs/assessment/TA2-data-gathering/persetujuan.md).
+5. Lengkapi data: 23 HP tanpa harga resmi, spesifikasi yang masih kosong, konfirmasi nama itel P80, dan harga HP lama yang sudah berubah di sumber resmi beserta tanggal ceknya. Observasi visual TA1 untuk Kimovil dan NanoReview masih tertahan oleh pemeriksaan keamanan.
+6. Hapus foto GSMArena setelah penilaian.
+7. Lanjutkan dengan cognitive walkthrough, uji screen reader, dan uji perangkat fisik di Fase 3.
 
 ## Riwayat
 

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/sections";
 import { ComparisonTray } from "@/components/phone/actions";
-import { PhoneCard } from "@/components/phone/card";
+import { PhoneCard, priceNote } from "@/components/phone/card";
 import { phones } from "@/lib/data/catalog";
 import { formatPrice, needLabels } from "@/lib/data/labels";
 import { brands, needKeys } from "@/lib/data/schema";
@@ -19,11 +20,16 @@ const limits = [2_000_000, 3_000_000, 5_000_000, 8_000_000, 12_000_000, 25_000_0
 
 export function Finder() {
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(0);
   const [input, setInput] = useState<Preferences>(initial);
   const heading = useRef<HTMLHeadingElement>(null);
+  const reduced = useReducedMotion();
   const complete = step === steps.length;
   const results = complete ? recommend(phones, input) : [];
+  const enter = direction === 0 || reduced ? false : { opacity: 0, x: direction * 18 };
+  const settle = { opacity: 1, x: 0, transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] as const } };
   function jump(next: number) {
+    setDirection(next > step ? 1 : -1);
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
@@ -37,10 +43,10 @@ export function Finder() {
         {steps.map((label, index) => <li key={label} aria-current={index === step ? "step" : undefined}
           className={index <= step ? "step-active" : undefined}><span>{index + 1}</span>{label}</li>)}
       </ol>
-      {complete ? <section className="finder-result">
+      {complete ? <motion.section key="result" className="finder-result" initial={enter} animate={settle}>
         <div className="section-header">
           <div><h2 tabIndex={-1} ref={heading}>Rekomendasi untukmu</h2><p className="muted">
-            {formatPrice(input.budget)} · {needLabels[input.need]}. Spesifikasi yang belum tersedia tidak dihitung.
+            {formatPrice(input.budget)} · {needLabels[input.need]}. Spesifikasi yang belum tersedia tidak dihitung. {priceNote}
           </p></div>
           <div className="actions"><Button onClick={() => jump(0)}>Ubah pilihan</Button><Button variant="ghost" onClick={reset}><RotateCcw size={16} /> Reset</Button></div>
         </div>
@@ -55,10 +61,16 @@ export function Finder() {
           Naikkan batas harga untuk melihat lebih banyak pilihan yang memiliki harga referensi.
         </Empty>}
         <ComparisonTray />
-      </section> : <form className="finder-panel" onSubmit={(event) => { event.preventDefault(); jump(step + 1); }}>
+      </motion.section> : <form className="finder-panel" onSubmit={(event) => { event.preventDefault(); jump(step + 1); }}>
         <p className="eyebrow">Langkah {step + 1} dari {steps.length}</p>
-        <h2 tabIndex={-1} ref={heading}>{["Berapa budget maksimalmu?", "Apa kebutuhan utamamu?", "Ada preferensi tambahan?"][step]}</h2>
-        <progress aria-label="Progres Smart Finder" value={step + 1} max={steps.length} />
+        <motion.h2 key={"judul-" + step} tabIndex={-1} ref={heading} initial={enter} animate={settle}>
+          {["Berapa budget maksimalmu?", "Apa kebutuhan utamamu?", "Ada preferensi tambahan?"][step]}
+        </motion.h2>
+        <div className="finder-progress" role="progressbar" aria-label="Progres Smart Finder" aria-valuemin={1} aria-valuemax={steps.length}
+          aria-valuenow={step + 1} aria-valuetext={"Langkah " + (step + 1) + " dari " + steps.length}>
+          <span style={{ width: ((step + 1) / steps.length) * 100 + "%" }} />
+        </div>
+        <motion.div key={"isi-" + step} className="finder-step" initial={enter} animate={settle}>
         {step === 0 && <>
           <div className="choice-grid" role="group" aria-label="Pilihan budget maksimal">
             {limits.map((value) => <Button key={value} type="button" aria-pressed={input.budget === value}
@@ -95,6 +107,7 @@ export function Finder() {
             </div>
           </fieldset>
         </>}
+        </motion.div>
         <div className="finder-nav">
           {step > 0 ? <Button type="button" onClick={() => jump(step - 1)}><ArrowLeft size={17} /> Kembali</Button> :
             <Button asChild variant="ghost"><Link href="/explore">Lihat katalog</Link></Button>}

@@ -6,11 +6,11 @@ const comparePath = "/compare?phones=poco-x7-pro-5g,samsung-galaxy-s25-ultra,app
 const routes = [
   ["beranda", "/"], ["trending", "/trending"], ["explore", "/explore"],
   ["detail", "/phones/poco-x7-pro-5g"], ["compare", comparePath],
-  ["finder", "/smart-finder"], ["watchlist", "/watchlist"],
+  ["finder", "/smart-finder"], ["watchlist", "/watchlist"], ["model-3d", "/phones/apple-iphone-18-pro-max/3d"],
 ] as const;
 
 for (const width of [360, 390, 768, 1024, 1440, 1920]) {
-  test("layout tujuh halaman pada " + width + " px", async ({ page }) => {
+  test("layout delapan halaman pada " + width + " px", async ({ page }) => {
     await page.setViewportSize({ width, height: width < 800 ? 844 : 1000 });
     for (const [name, path] of routes) {
       await page.goto(path);
@@ -18,7 +18,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       const geometry = await page.evaluate(() => ({
         width: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
-        allTargets: [...document.querySelectorAll(".header-actions button, .hero-actions .button, .phone-actions button")]
+        allTargets: [...document.querySelectorAll(".header-actions button, .hero-actions .button, .hero-start .button, .recommendation-tabs .button, .phone-actions button")]
           .map((element) => element.getBoundingClientRect()).filter((rect) => rect.width),
       }));
       expect(geometry.content, name + " overflow").toBe(geometry.width);
@@ -42,34 +42,58 @@ for (const theme of ["dark", "light"]) {
   });
 }
 
-test("dokumentasi screenshot Prototype V2", async ({ browser }) => {
-  test.skip(process.env.CAPTURE_SCREENSHOTS !== "1", "Set CAPTURE_SCREENSHOTS=1 untuk memperbarui screenshot.");
-  const directory = "docs/screenshots/v2-high-fidelity";
-  await mkdir(directory, { recursive: true });
-  for (const [prefix, width, height] of [["desktop", 1440, 1000], ["mobile", 390, 844]] as const) {
-    const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
-    await page.addInitScript(() => {
-      if (!localStorage.getItem("cari-aja-dulu:selections:v2")) localStorage.setItem("cari-aja-dulu:selections:v2", JSON.stringify({
-        compared: [], saved: ["poco-x7-pro-5g", "tecno-pova-7"], recent: [],
-      }));
-    });
-    for (const [name, path] of routes) {
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test("tanpa error console dan fokus Smart Finder tetap terjaga · motion " + reducedMotion, async ({ browser }) => {
+    const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", reducedMotion });
+    const errors: string[] = [];
+    page.on("console", (message) => { if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) errors.push(message.text()); });
+    page.on("pageerror", (error) => errors.push(error.message));
+    for (const [, path] of routes) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
-      if (name === "watchlist") await expect(page.getByRole("heading", { name: "2 HP tersimpan" })).toBeVisible();
+    }
+    await page.goto("/smart-finder");
+    await page.getByRole("button", { name: "Lanjut" }).click();
+    await expect(page.getByRole("heading", { name: "Apa kebutuhan utamamu?" })).toBeFocused();
+    await expect(page.getByRole("progressbar", { name: "Progres Smart Finder" })).toHaveAttribute("aria-valuenow", "2");
+    await page.goto("/explore");
+    await page.getByRole("complementary", { name: "Filter smartphone" }).getByLabel("Merek").selectOption("Samsung");
+    await page.getByRole("complementary", { name: "Filter smartphone" }).getByRole("button", { name: "Terapkan filter" }).click();
+    await page.getByRole("button", { name: "Hapus filter Samsung" }).click();
+    await expect(page.getByRole("button", { name: "Hapus filter Samsung" })).toHaveCount(0);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+}
+
+async function loadAllImages() {
+  await document.fonts.ready;
+  document.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
+  await Promise.all([...document.images].map((image) => image.complete ? null
+    : new Promise((resolve) => { image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true }); })));
+}
+
+test("dokumentasi screenshot V2.1", async ({ browser }) => {
+  test.skip(process.env.CAPTURE_SCREENSHOTS !== "1", "Set CAPTURE_SCREENSHOTS=1 untuk memperbarui screenshot.");
+  const directory = "docs/screenshots/v2.1-polish";
+  await mkdir(directory, { recursive: true });
+  const shots = routes.filter(([name]) => ["beranda", "explore", "detail", "compare"].includes(name));
+  for (const [prefix, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844]] as const) {
+    const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+    // Foto pihak ketiga tidak ikut tersimpan di repo: di screenshot dokumentasi, foto diganti ilustrasi netral.
+    await page.route(/^https:\/\/fdn2\.gsmarena\.com\//, (route) => route.fulfill({ path: "public/images/phone-neutral.svg", contentType: "image/svg+xml" }));
+    for (const [name, path] of shots) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      await expect(page.locator("main h1")).toBeVisible();
       if (name === "compare") await expect(page.getByText("3 dari 3 HP dipilih")).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(loadAllImages);
       await page.screenshot({ path: directory + "/" + prefix + "-" + name + ".png", fullPage: true, animations: "disabled" });
     }
-    await page.goto("/");
-    if (prefix === "mobile") {
-      await page.getByRole("button", { name: "Buka menu" }).click();
-      await page.screenshot({ path: directory + "/mobile-menu.png", animations: "disabled" });
-      await page.keyboard.press("Escape");
-    }
-    await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.screenshot({ path: directory + "/" + prefix + "-beranda-terang.png", fullPage: true, animations: "disabled" });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Aktifkan tema gelap" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.evaluate(loadAllImages);
+    await page.screenshot({ path: directory + "/" + prefix + "-beranda-gelap.png", fullPage: true, animations: "disabled" });
     await page.close();
   }
 });

@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, BatteryCharging, Camera, Gamepad2, GitCompareArrows, Play, Scan, Smartphone, Sparkles, Video, WalletCards } from "lucide-react";
 import { PhoneSearch } from "@/components/phone/search";
-import { PhoneCard } from "@/components/phone/card";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/sections";
-import { creators, curated, getPhone } from "@/lib/data/catalog";
-import { budgets, needLabels } from "@/lib/data/labels";
+import { creators } from "@/lib/data/catalog";
+import { budgetShortLabels, budgets, needLabels, type Budget } from "@/lib/data/labels";
 import { needKeys } from "@/lib/data/schema";
 import { curatedReviews, getFeed } from "@/lib/youtube/server";
 import { ReviewShelf } from "./reviews";
@@ -23,6 +22,15 @@ export function Hero() {
         <h1 id="hero-title">Sebelum Beli HP,<br /><span>Cari Aja Dulu.</span></h1>
         <p>Temukan HP yang sedang dibahas, lihat review dari kreator favoritmu, dan pilih smartphone yang paling sesuai dengan kebutuhanmu.</p>
         <PhoneSearch mode="hero" />
+        <div className="hero-start">
+          <p className="hero-start-label" id="hero-budget-label">Atau mulai dari budget</p>
+          <div className="hero-budget-grid" role="group" aria-labelledby="hero-budget-label">
+            {(Object.keys(budgets) as Budget[]).map((key) => <Button asChild key={key}>
+              <Link href={"/explore?budget=" + key}>{budgetShortLabels[key]}</Link>
+            </Button>)}
+          </div>
+          <Button asChild className="finder-chip"><Link href="/smart-finder">Bingung? Coba Smart Finder <ArrowRight size={16} aria-hidden="true" /></Link></Button>
+        </div>
         <div className="hero-actions">
           <Button asChild variant="primary"><Link href="#sedang-dibahas">Lihat yang Sedang Dibahas <ArrowDown size={17} /></Link></Button>
           <Button asChild><Link href="/compare"><GitCompareArrows size={17} /> Bandingkan HP</Link></Button>
@@ -38,20 +46,6 @@ export function Hero() {
 
 export async function HomeReviews() {
   return <ReviewShelf feed={await getFeed()} curated={curatedReviews} />;
-}
-
-export function TeamPicks() {
-  return (
-    <section className="section">
-      <SectionHeader title="Sorotan Tim" text="Pilihan untuk menjelajahi spesifikasi dan rentang harga yang berbeda." href="/explore" action="Jelajahi katalog" />
-      <div className="product-grid home-products">
-        {curated.phones.map((pick) => {
-          const phone = getPhone(pick.slug);
-          return phone && <PhoneCard key={pick.slug} phone={phone} reason={pick.reason} date={pick.updatedAt} />;
-        })}
-      </div>
-    </section>
-  );
 }
 
 export function CreatorSpotlight() {

@@ -8,6 +8,7 @@ export const needKeys = [
 export const brands = [
   "Apple", "Samsung", "Xiaomi", "POCO", "Redmi", "OPPO", "Vivo", "Realme",
   "Infinix", "Tecno", "ASUS", "Nothing", "Google Pixel", "OnePlus", "Honor",
+  "Advan", "Itel", "Nubia", "Motorola", "iQOO",
 ] as const;
 
 export const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80);
@@ -38,9 +39,13 @@ export const phoneSchema = z.object({
   specSource: sourceSchema,
   needs: z.array(z.enum(needKeys)),
   image: z.object({
-    src: z.string().regex(/^\/images\/[a-z0-9/-]+\.(svg|webp)$/),
+    src: z.union([
+      z.string().regex(/^\/images\/[a-z0-9/-]+\.(svg|webp)$/),
+      z.string().regex(/^https:\/\/fdn2\.gsmarena\.com\/vv\/bigpic\/[a-z0-9._-]+\.jpg$/),
+    ]),
     alt: z.string().min(1),
     credit: z.string().min(1),
+    sourceUrl: z.url({ protocol: /^https$/, hostname: /^www\.gsmarena\.com$/ }).optional(),
   }),
   dataStatus: z.enum(["terverifikasi", "perlu verifikasi", "contoh"]),
 }).refine(({ priceIdr, priceSource }) => (priceIdr === null) === (priceSource === null), {
@@ -76,7 +81,40 @@ export const curatedSchema = z.object({
   videos: z.array(curatedVideo),
 });
 
+export const model3dSchema = z.object({
+  slug: slugSchema,
+  uid: z.string().regex(/^[a-f0-9]{32}$/),
+  title: z.string().min(1),
+  author: z.string().min(1),
+  authorUrl: z.url({ protocol: /^https$/, hostname: /^sketchfab\.com$/ }),
+  modelUrl: z.url({ protocol: /^https$/, hostname: /^sketchfab\.com$/ }),
+  license: z.string().min(1),
+  licenseUrl: z.url({ protocol: /^https$/, hostname: /^creativecommons\.org$/ }),
+  checkedAt: z.iso.date(),
+});
+
+export const recommendationRoles = ["utama", "alternatif", "disinggung"] as const;
+export const recommendationSchema = z.object({
+  source: z.object({
+    title: z.string().min(1),
+    creator: z.string().min(1),
+    url: z.url({ protocol: /^https$/, hostname: /^(www\.)?youtube\.com$/ }),
+    videoId: videoIdSchema,
+    summarizedAt: z.iso.date(),
+  }),
+  defaultCategory: z.string().min(1),
+  categories: z.array(z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    label: z.string().min(1),
+    note: z.string().min(1).optional(),
+    picks: z.array(z.object({ slug: slugSchema, role: z.enum(recommendationRoles), note: z.string().min(1) })),
+  })).length(12),
+}).refine((data) => data.categories.some((category) => category.id === data.defaultCategory))
+  .refine((data) => new URL(data.source.url).searchParams.get("v") === data.source.videoId);
+
 export type Phone = z.infer<typeof phoneSchema>;
+export type Recommendations = z.infer<typeof recommendationSchema>;
+export type Model3d = z.infer<typeof model3dSchema>;
 export type Creator = z.infer<typeof creatorSchema>;
 export type CuratedVideo = z.infer<typeof curatedVideo>;
 export type Need = (typeof needKeys)[number];

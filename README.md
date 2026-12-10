@@ -2,13 +2,13 @@
 
 **Sebelum Beli HP, Cari Aja Dulu.** Proyek kelompok BINUS University untuk COMP6800001 Human and Computer Interaction, 2026–2027 Semester 1. Tujuannya membantu pembeli HP di Indonesia menelusuri ulasan, memahami spesifikasi, dan mempersempit pilihan.
 
-## Coba Prototype V2
+## Coba Prototype V2.1
 
 - Production: https://cariajadulu.my.id
 - URL Vercel: https://cariajadulu.vercel.app
 - Repository: [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu)
 
-Prototype V2 menyediakan Beranda, Trending, Explore, 30 halaman detail HP, Compare, Smart Finder, dan Watchlist dalam tema gelap dan terang. Coba pencarian dengan Ctrl/⌘ K. Filter Explore dan pilihan Compare bisa dibagikan lewat URL. [TA5 dan screenshot desktop serta mobile](docs/assessment/TA5-high-fidelity/README.md)
+Prototype V2.1 menyediakan Beranda dengan pilihan budget, jalan pintas Smart Finder, dan Rekomendasi GadgetIn, serta Trending, Explore, 75 halaman detail HP, halaman model 3D iPhone 18 Pro Max, Compare, Smart Finder, dan Watchlist. Tema terang menjadi default dan tema gelap tetap tersedia. Coba pencarian dengan Ctrl/⌘ K. Filter Explore dan pilihan Compare bisa dibagikan lewat URL. Foto produk dari GSMArena dipakai sementara untuk keperluan tugas dan akan dihapus setelah penilaian. [TA5 dan screenshot desktop serta mobile](docs/assessment/TA5-high-fidelity/README.md)
 
 ## Jalankan di Windows
 
@@ -39,5 +39,5 @@ npm run build
 - [TA4 · Arsitektur informasi dan wireframe](docs/assessment/TA4-low-fidelity/README.md)
 - [Prototype V1 · Wireframe standalone](prototypes/v1-low-fidelity/README.md)
 - [TA5 · High fidelity](docs/assessment/TA5-high-fidelity/README.md) dan [design system](docs/DESIGN_SYSTEM.md)
-- [TA6 · Template evaluasi heuristik](docs/assessment/TA6-evaluation/heuristic-evaluation.md), [cognitive walkthrough](docs/assessment/TA6-evaluation/cognitive-walkthrough.md), dan [backlog revisi V3 berbasis survei](docs/assessment/TA6-evaluation/backlog-revisi-v3.md)
+- [TA6 · Kit heuristic evaluation E1–E3](docs/assessment/TA6-evaluation/heuristic-evaluation.md), [cognitive walkthrough](docs/assessment/TA6-evaluation/cognitive-walkthrough.md), dan [backlog revisi V3 berbasis survei](docs/assessment/TA6-evaluation/backlog-revisi-v3.md)
 - [Prinsip HCI](docs/HCI_PRINCIPLES.md), [rubrik](docs/RUBRIC_MAPPING.md), [ketertelusuran kebutuhan](docs/REQUIREMENTS_TRACEABILITY.md), dan [riwayat revisi](docs/REVISION_HISTORY.md)

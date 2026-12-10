@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName, locale: "id_ID", description, images: ["/images/hero-editorial.webp"] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b0b0f", interactiveWidget: "resizes-content" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f7f7fb", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" data-theme="dark" className={GeistSans.variable} suppressHydrationWarning>
+    <html lang="id" data-theme="light" className={GeistSans.variable} suppressHydrationWarning>
       <body>
         <Script src="/theme-init.js" strategy="beforeInteractive" />
         <a className="skip-link" href="#main-content">Lewati ke konten</a>

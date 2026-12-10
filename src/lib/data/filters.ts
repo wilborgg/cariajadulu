@@ -38,6 +38,7 @@ export function filterPhones(catalog: Phone[], filters: Filters) {
     if (filters.sort === "price-asc") return (a.priceIdr ?? Infinity) - (b.priceIdr ?? Infinity);
     if (filters.sort === "price-desc") return (b.priceIdr ?? -Infinity) - (a.priceIdr ?? -Infinity);
     if (filters.sort === "newest") return (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "");
+    if ((a.priceIdr === null) !== (b.priceIdr === null)) return a.priceIdr === null ? 1 : -1;
     return a.name.localeCompare(b.name, "id");
   });
 }

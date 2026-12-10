@@ -2,15 +2,23 @@ import { z } from "zod";
 import phoneRows from "@/data/phones.json";
 import creatorRows from "@/data/creators.json";
 import curatedRows from "@/data/curated.json";
-import { creatorSchema, curatedSchema, phoneSchema, slugSchema, type Phone } from "./schema";
+import recommendationRows from "@/data/recommendations.json";
+import modelRows from "@/data/models-3d.json";
+import { creatorSchema, curatedSchema, model3dSchema, phoneSchema, recommendationSchema, slugSchema, type Phone } from "./schema";
 
-export const phones = z.array(phoneSchema).min(25).max(30).parse(phoneRows);
+export const phones = z.array(phoneSchema).min(70).max(120).parse(phoneRows);
 export const creators = z.array(creatorSchema).parse(creatorRows);
 export const curated = curatedSchema.parse(curatedRows);
+export const recommendations = recommendationSchema.parse(recommendationRows);
+export const models3d = z.array(model3dSchema).parse(modelRows);
 const bySlug = new Map(phones.map((phone) => [phone.slug, phone]));
 
 export function getPhone(slug: string) {
   return slugSchema.safeParse(slug).success ? bySlug.get(slug) : undefined;
+}
+
+export function getModel3d(slug: string) {
+  return models3d.find((model) => model.slug === slug);
 }
 
 export const normalize = (value: string) =>

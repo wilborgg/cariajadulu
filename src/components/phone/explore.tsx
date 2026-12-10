@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X, SearchX } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -11,13 +12,13 @@ import { filterKeys, filterPhones, parseFilters, type Filters } from "@/lib/data
 import { budgets, needLabels, formatPrice, formatNumber } from "@/lib/data/labels";
 import { brands } from "@/lib/data/schema";
 import { PhoneSearch } from "./search";
-import { PhoneCard } from "./card";
+import { PhoneCard, priceNote } from "./card";
 import { ComparisonTray } from "./actions";
 
 const present = <T extends number | string>(values: (T | null)[]) => [...new Set(values.filter((v): v is T => v !== null))];
 const filterOptions = [
-  { name: "brand", label: "Merek", options: brands.map((brand): [string, string] => [brand, brand]) },
   { name: "budget", label: "Rentang budget", options: Object.entries(budgets).map(([key, budget]): [string, string] => [key, budget.label]) },
+  { name: "brand", label: "Merek", options: brands.map((brand): [string, string] => [brand, brand]) },
   { name: "need", label: "Kebutuhan", options: Object.entries(needLabels) },
   { name: "chipset", label: "Chipset", options: present(phones.map((phone) => phone.specs.chipset)).sort().map((value): [string, string] => [value, value]) },
   { name: "ram", label: "RAM fisik", options: present(phones.map((phone) => phone.specs.ramGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
@@ -41,10 +42,11 @@ function FilterForm({ filters, onApply, onReset }: { filters: Filters; onApply: 
   }
   return (
     <form className="filter-form" onSubmit={submit}>
-      {filterOptions.slice(0, 3).map(renderFilter)}
+      {renderFilter(filterOptions[0])}
       <label className="field">Budget maksimal (Rp)
         <input name="maxPrice" type="number" min={1} max={100000000} step={1} inputMode="numeric" placeholder="Mis. 3000000" defaultValue={filters.maxPrice ?? ""} />
       </label>
+      {filterOptions.slice(1, 3).map(renderFilter)}
       <details open={filterOptions.slice(3).some(({ name }) => filters[name] !== undefined) || undefined}>
         <summary>Filter spesifikasi</summary>
         <div className="filter-extra">{filterOptions.slice(3).map(renderFilter)}</div>
@@ -60,6 +62,8 @@ export function ExploreCatalog() {
   const filters = parseFilters(search);
   const [dialog, setDialog] = useState(false);
   const [visible, setVisible] = useState(9);
+  const [changed, setChanged] = useState(false);
+  const reduced = useReducedMotion();
   const result = filterPhones(phones, filters);
 
   function replace(values: Partial<Filters>, reset = false) {
@@ -70,6 +74,7 @@ export function ExploreCatalog() {
     }
     window.history.pushState(null, "", "/explore" + (params.size ? "?" + params.toString() : ""));
     setVisible(9);
+    setChanged(true);
   }
   function apply(data: FormData) {
     const values = Object.fromEntries(data.entries());
@@ -119,13 +124,24 @@ export function ExploreCatalog() {
           </div>
         </div>
         {chips.length > 0 && <div className="active-chips" aria-label="Filter aktif">
-          {chips.map(({ key, label }) => <Button key={key} onClick={() => replace({ [key]: undefined })}
-            aria-label={"Hapus filter " + label}>{label}<X size={13} /></Button>)}
+          <AnimatePresence initial={false} mode="popLayout">
+            {chips.map(({ key, label }) => <motion.span key={key} className="chip-motion" layout={reduced ? false : "position"}
+              initial={reduced ? false : { opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}
+              exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.92 }} transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}>
+              <Button onClick={() => replace({ [key]: undefined })} aria-label={"Hapus filter " + label}>{label}<X size={13} /></Button>
+            </motion.span>)}
+          </AnimatePresence>
           <Button variant="ghost" onClick={reset}>Reset semua</Button>
         </div>}
-        <p className="results-count" role="status">{result.length} smartphone <span>· {result.length ? "Harga referensi Indonesia bila tersedia" : "Ubah filter untuk mencari lagi"}</span></p>
+        <p className="results-count" role="status">{result.length} smartphone <span>· {result.length ? priceNote : "Ubah filter untuk mencari lagi"}</span></p>
         {result.length ? <>
-          <div className="product-grid">{result.slice(0, visible).map((phone) => <PhoneCard key={phone.slug} phone={phone} />)}</div>
+          <div className="product-grid" key={paramsKey}>{result.slice(0, visible).map((phone, index) => (
+            <motion.div className="grid-cell" key={phone.slug} animate={{ opacity: 1, y: 0 }}
+              initial={!reduced && (changed || index >= 9) ? { opacity: 0, y: 10 } : false}
+              transition={{ duration: 0.24, delay: (index % 9) * 0.035, ease: [0.23, 1, 0.32, 1] }}>
+              <PhoneCard phone={phone} />
+            </motion.div>))}
+          </div>
           {visible < result.length && <div className="center mt-7"><Button onClick={() => setVisible((count) => count + 9)}>Muat lebih banyak</Button></div>}
         </> : <Empty title="Belum ada smartphone yang cocok" icon={SearchX} action={<Button onClick={reset}>Reset filter</Button>}>
           Kurangi jumlah filter atau gunakan kata kunci yang lebih pendek.

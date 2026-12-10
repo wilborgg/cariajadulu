@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./brand";
 import { mainLinks } from "./navigation";
 
@@ -19,7 +18,7 @@ export function Footer() {
           <p className="footer-label">Informasi</p>
           <div className="footer-links">
             <Link href="/about">Tentang Kami</Link><Link href="/methodology">Tentang Data</Link>
-            <Link href="/privacy">Privasi</Link><Link href="/methodology#disclaimer">Disclaimer <ArrowUpRight size={13} aria-hidden="true" /></Link>
+            <Link href="/privacy">Privasi</Link><Link href="/methodology#disclaimer">Disclaimer</Link>
           </div>
         </nav>
       </div>

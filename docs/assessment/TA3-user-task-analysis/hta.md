@@ -20,7 +20,7 @@ Validasi lanjutan untuk semua tugas: cognitive walkthrough C1–C5 (TA6) dan ske
       1. Dari Beranda, pilih "Lihat yang Sedang Dibahas", atau gulir ke bagian Sedang Dibahas Kreator
       2. Atau buka Trending dari navigasi
    2. Sesuaikan daftar
-      1. Pilih periode 7 atau 30 hari (nonaktif saat status Not Configured atau Unavailable)
+      1. Pilih periode 7 atau 30 hari (sejak V2.1 disembunyikan saat status Not Configured atau Unavailable, dengan keterangan di baris status sumber)
       2. Pilih kreator di Trending
    3. Baca kartu video: kreator, tanggal, judul, dan nama HP terkait
    4. Pilih nama HP di kartu, atau di daftar "HP dalam ulasan ini" pada Trending, untuk membuka Detail

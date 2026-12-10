@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { BrowseOptions, CreatorSpotlight, Hero, HomeReviews, TeamPicks } from "@/components/home/home";
+import { BrowseOptions, CreatorSpotlight, Hero, HomeReviews } from "@/components/home/home";
+import { RecommendationShelf } from "@/components/home/recommendations";
 import { ComparisonTray } from "@/components/phone/actions";
 import { SectionHeader } from "@/components/ui/sections";
 import { homeTitle, pageMetadata } from "@/lib/site";
@@ -14,7 +15,7 @@ export default function Home() {
       <SectionHeader title="Sedang Dibahas Kreator" href="/trending" action="Lihat semua ulasan" />
       <Suspense fallback={<div className="skeleton review-skeleton" role="status">Memuat ulasan kreator…</div>}><HomeReviews /></Suspense>
     </section>
-    <TeamPicks />
+    <RecommendationShelf />
     <BrowseOptions />
     <CreatorSpotlight />
     <ComparisonTray />

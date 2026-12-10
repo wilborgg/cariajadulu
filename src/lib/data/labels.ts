@@ -20,6 +20,9 @@ export const budgets = {
   "over-12": { label: "Di atas Rp12 juta", min: 12_000_001, max: Infinity },
 } as const;
 export type Budget = keyof typeof budgets;
+export const budgetShortLabels: Record<Budget, string> = {
+  "under-2": "< Rp2 juta", "2-3": "Rp2–3 juta", "3-5": "Rp3–5 juta", "5-8": "Rp5–8 juta", "8-12": "Rp8–12 juta", "over-12": "> Rp12 juta",
+};
 
 export const formatNumber = new Intl.NumberFormat("id-ID").format;
 export const formatPrice = (value: number | null) =>

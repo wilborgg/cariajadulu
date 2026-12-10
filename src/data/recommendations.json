@@ -1,0 +1,135 @@
+{
+  "source": {
+    "title": "Rekomendasi HP TERBAIK buat OKTOBER 2026!",
+    "creator": "GadgetIn",
+    "url": "https://www.youtube.com/watch?v=QxUnueSg1Rs",
+    "videoId": "QxUnueSg1Rs",
+    "summarizedAt": "2026-12-10"
+  },
+  "defaultCategory": "2-25",
+  "categories": [
+    {
+      "id": "1-15",
+      "label": "Rp1–1,5 juta",
+      "note": "Tidak ada rekomendasi. Menurut kreator, kelas ini didominasi barang tiruan, HP bekas, atau merek yang belum teruji.",
+      "picks": []
+    },
+    {
+      "id": "15-2",
+      "label": "Rp1,5–2 juta",
+      "picks": [
+        { "slug": "redmi-a7-pro", "role": "utama", "note": "Satu-satunya pilihan di kelas ini: sudah memakai penyimpanan UFS dan layar 6,9 inci. Ada iklan di aplikasi bawaan." }
+      ]
+    },
+    {
+      "id": "2-25",
+      "label": "Rp2–2,5 juta",
+      "note": "Disinggung juga itel P80. Model ini belum masuk katalog karena nama tersebut tidak ditemukan di situs resmi itel Indonesia.",
+      "picks": [
+        { "slug": "advan-x1", "role": "utama", "note": "Performa paling kencang di kelasnya, RAM 8 GB, NFC, dan giroskop fisik. Kepastian pembaruan sistemnya belum jelas." },
+        { "slug": "samsung-galaxy-a07", "role": "utama", "note": "Pilihan aman dengan dukungan pembaruan OS jangka panjang. RAM 4 GB, tanpa giroskop fisik dan NFC." },
+        { "slug": "nubia-v80-max", "role": "alternatif", "note": "Alternatif dengan RAM lebih lega, tetapi penyimpanannya masih eMMC." },
+        { "slug": "itel-a300-plus", "role": "alternatif", "note": "Punya layar tambahan di punggung. Penyimpanannya masih eMMC." }
+      ]
+    },
+    {
+      "id": "25-3",
+      "label": "Rp2,5–3 juta",
+      "picks": [
+        { "slug": "infinix-hot-70", "role": "utama", "note": "Chipset Helio G100, penyimpanan UFS, kamera 50 MP, NFC, dan baterai 6.000 mAh. Kekurangannya RAM 4 GB di rentang ini." },
+        { "slug": "itel-super-26-ultra", "role": "disinggung", "note": "Juara edisi sebelumnya, tetapi stok di toko resmi sudah habis." },
+        { "slug": "redmi-note-14-5g", "role": "disinggung", "note": "Stoknya sudah tidak tersedia di pasaran." }
+      ]
+    },
+    {
+      "id": "3-4",
+      "label": "Rp3–4 juta",
+      "picks": [
+        { "slug": "moto-g57-power-5g", "role": "utama", "note": "Baterai 7.000 mAh, layar 120 Hz, dan tahan hujan. Layak selama harganya masih di kelas ini; pembaruan OS hanya sekali." },
+        { "slug": "advan-macha-5g", "role": "utama", "note": "Sudah 5G dengan layar AMOLED Full HD. Kekurangannya mentok di Android 15." },
+        { "slug": "infinix-hot-70", "role": "alternatif", "note": "Varian RAM lebih besar sebagai opsi upgrade dari kelas sebelumnya." },
+        { "slug": "tecno-pova-curve-5g", "role": "disinggung", "note": "Juara edisi sebelumnya yang stoknya sudah habis." }
+      ]
+    },
+    {
+      "id": "4-5",
+      "label": "Rp4–5 juta",
+      "picks": [
+        { "slug": "infinix-note-60", "role": "utama", "note": "Paket serba bisa: kamera bagus, layar 1,5K 144 Hz, baterai 6.500 mAh, dan speaker stereo. Tahan air sebatas cipratan." },
+        { "slug": "moto-g86-power-5g", "role": "utama", "note": "Spesifikasi setara dengan rating IP68 dan perekaman video yang stabil. Stoknya mulai menipis." },
+        { "slug": "infinix-note-edge", "role": "utama", "note": "Opsi lebih hemat dengan layar lengkung, baterai besar, dan dual speaker. Prosesornya lebih pelan." },
+        { "slug": "iqoo-z11x", "role": "alternatif", "note": "Kembaran vivo T5 Pro untuk yang ingin merek lebih dikenal." },
+        { "slug": "vivo-t5-pro", "role": "alternatif", "note": "Kembaran iQOO Z11x." }
+      ]
+    },
+    {
+      "id": "5-6",
+      "label": "Rp5–6 juta",
+      "picks": [
+        { "slug": "tecno-camon-50-pro-5g", "role": "utama", "note": "Paket lengkap dengan tiga kamera termasuk telefoto. Harganya relatif stabil sejak peluncuran." },
+        { "slug": "motorola-edge-60-fusion", "role": "disinggung", "note": "Harganya terpantau naik melewati kelas ini." },
+        { "slug": "moto-g67-power", "role": "disinggung", "note": "Dinilai banyak mengalami penurunan spesifikasi." }
+      ]
+    },
+    {
+      "id": "6-8",
+      "label": "Rp6–8 juta",
+      "picks": [
+        { "slug": "poco-x8-pro", "role": "utama", "note": "Fokus gaming: performa kencang dengan desain, baterai, dan kamera yang aman." },
+        { "slug": "iqoo-neo-10", "role": "utama", "note": "Fokus gaming tanpa iklan bawaan. Tahan air sebatas hujan." },
+        { "slug": "redmi-note-17-pro-max-5g", "role": "utama", "note": "Serba bisa dengan baterai 10.000 mAh." },
+        { "slug": "samsung-galaxy-a57-5g", "role": "utama", "note": "Serba bisa untuk penggemar Samsung." },
+        { "slug": "tecno-camon-50-pro-5g", "role": "alternatif", "note": "Serba bisa: varian RAM dan penyimpanan lebih besar." },
+        { "slug": "infinix-gt-50-pro", "role": "alternatif", "note": "Tombol trigger fisik dan pendingin ekstra, tetapi chipsetnya tidak sekencang dua pilihan gaming utama." },
+        { "slug": "nubia-neo-5-gt", "role": "alternatif", "note": "Tombol trigger fisik dan kipas pendingin, dengan chipset di bawah dua pilihan gaming utama." }
+      ]
+    },
+    {
+      "id": "8-10",
+      "label": "Rp8–10 juta",
+      "picks": [
+        { "slug": "xiaomi-17t", "role": "utama", "note": "Seimbang di hampir semua sektor, kamera Leica, dan tanpa iklan." },
+        { "slug": "iqoo-15r", "role": "utama", "note": "Sangat kencang dengan bodi metal, tetapi tanpa lensa telefoto." },
+        { "slug": "poco-x8-pro-max", "role": "utama", "note": "Performa sangat kencang dengan layar dan bodi besar, tanpa lensa telefoto." },
+        { "slug": "motorola-edge-60-pro", "role": "utama", "note": "Opsi Motorola di rentang ini." },
+        { "slug": "samsung-galaxy-s25-fe", "role": "utama", "note": "Lebih direkomendasikan daripada Galaxy S26 FE." },
+        { "slug": "samsung-galaxy-s26-fe", "role": "disinggung", "note": "Dinilai kalah menarik dari Galaxy S25 FE karena harga atau spesifikasinya." }
+      ]
+    },
+    {
+      "id": "10-15",
+      "label": "Rp10–15 juta",
+      "picks": [
+        { "slug": "iqoo-15", "role": "utama", "note": "Spesifikasi flagship dengan baterai besar dan kamera serius, walau belum setara kelas Ultra." },
+        { "slug": "poco-f9-ultra", "role": "utama", "note": "Prosesor sekelas iQOO 15 dengan RAM 16 GB dan penyimpanan 512 GB. Stoknya sering habis." },
+        { "slug": "oppo-reno15-pro-max-5g", "role": "utama", "note": "Generasi sebelumnya yang harganya sudah turun." },
+        { "slug": "samsung-galaxy-s25", "role": "utama", "note": "Model dasar yang ringkas." }
+      ]
+    },
+    {
+      "id": "15-20",
+      "label": "Rp15–20 juta",
+      "picks": [
+        { "slug": "samsung-galaxy-s25-ultra", "role": "utama", "note": "Dinilai menarik untuk dipakai bertahun-tahun setelah harganya turun." },
+        { "slug": "samsung-galaxy-s26-ultra", "role": "utama", "note": "Masuk di batas atas kelas ini setelah harganya turun dari harga rilis." },
+        { "slug": "xiaomi-17-ultra", "role": "utama", "note": "Harganya dinilai stabil di kelas ini." },
+        { "slug": "oppo-find-x9", "role": "utama", "note": "Flagship ringkas yang lebih dipilih daripada Find X9s." },
+        { "slug": "oppo-find-x9s", "role": "disinggung", "note": "Dinilai mengalami penurunan spesifikasi dibanding Find X9." },
+        { "slug": "apple-iphone-17", "role": "disinggung", "note": "Pembanding: varian dasarnya disebut sudah mendekati batas atas kelas ini." }
+      ]
+    },
+    {
+      "id": "20-plus",
+      "label": "Rp20 juta ke atas",
+      "picks": [
+        { "slug": "apple-iphone-18-pro", "role": "utama", "note": "Flagship Apple terbaru." },
+        { "slug": "apple-iphone-18-pro-max", "role": "utama", "note": "Flagship Apple terbaru dengan layar lebih besar." },
+        { "slug": "oppo-find-x9-ultra", "role": "utama", "note": "Flagship kamera dari OPPO." },
+        { "slug": "vivo-x300-ultra", "role": "utama", "note": "Flagship kamera dari vivo." },
+        { "slug": "samsung-galaxy-z-fold8", "role": "utama", "note": "HP lipat varian standar." },
+        { "slug": "samsung-galaxy-z-fold8-ultra", "role": "utama", "note": "HP lipat varian Ultra." },
+        { "slug": "apple-iphone-17-pro", "role": "alternatif", "note": "Opsi lebih hemat; bedanya terutama di pilihan warna dan daya tahan baterai." }
+      ]
+    }
+  ]
+}

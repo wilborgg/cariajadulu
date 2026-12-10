@@ -1,7 +1,7 @@
 try {
-  document.documentElement.dataset.theme = localStorage.getItem("cari-aja-dulu:theme") === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = localStorage.getItem("cari-aja-dulu:theme") === "dark" ? "dark" : "light";
 } catch {
-  document.documentElement.dataset.theme = "dark";
+  document.documentElement.dataset.theme = "light";
 }
 document.querySelector('meta[name="theme-color"]')?.setAttribute(
   "content",
