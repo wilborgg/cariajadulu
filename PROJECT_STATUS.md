@@ -1,25 +1,28 @@
 # Status proyek Cari Aja Dulu
 
-Pembaruan 17 Desember 2026 WIB. **V2.2 tersedia lokal untuk peninjauan tim.**
+Pembaruan 17 Desember 2026 WIB. **V2.2 tersedia di branch `feat/v2.2-ui` untuk peninjauan tim.**
 
 **V2.1 · polesan dan SRV-01 sampai SRV-04** selesai di branch `feat/v2.1-polish` dan menunggu merge ke `main`. Production masih menjalankan Prototype V2 sampai branch tersebut di-merge. V2.1 tidak diberi tag. Bagian V2.1 dan Fase 2 mencatat bukti historis masing-masing versi.
 
-## V2.2 · branch codex/v2.2-ui
+## V2.2 · branch feat/v2.2-ui
 
-Pembaruan 17 Desember 2026 WIB. Revisi lokal dari `feat/v2.1-polish` (`f6c217f`) setelah persetujuan mockup. [Riwayat revisi](docs/REVISION_HISTORY.md) · [Desain V2.2](docs/DESIGN_SYSTEM.md)
+Pembaruan 17 Desember 2026 WIB. Revisi dari `feat/v2.1-polish` (`f6c217f`) setelah persetujuan mockup, lalu diperbaiki berdasarkan tinjauan tim. Branch ini belum di-merge dan tidak diberi tag. [Riwayat revisi](docs/REVISION_HISTORY.md) · [Desain V2.2](docs/DESIGN_SYSTEM.md)
 
 - Navbar berisi Home, Trending, Phones, dan Smart Finder. Pilihan ID/EN di header tersimpan di browser.
 - Compare memakai ikon HP dan dialog yang dapat dibuka dari halaman aktif. Pemilihan maksimal tiga dan tautan bagikan dipertahankan.
-- Galeri Detail menampilkan model komunitas berlisensi CC BY 4.0 secara inline setelah diklik. Kartu dan tabel memakai pratinjau lokal. Dari 75 HP, tujuh memiliki model terverifikasi dan 68 memakai ilustrasi netral. [Sumber aset](src/data/models-3d.json)
+- Galeri Detail menampilkan model komunitas berlisensi CC BY 4.0 secara inline setelah diklik. Kartu dan tabel memakai pratinjau lokal. Dari 75 HP, tujuh memiliki model 3D. Lisensi dan nama pembuat ketujuh model dicek pada 17 Desember 2026. [Sumber aset](src/data/models-3d.json)
+- Pratinjau Galaxy S25 FE dan S25 Ultra dirender ulang oleh tim dari model yang sama, dengan sudut belakang agar kamera terlihat.
+- HP tanpa model 3D memakai foto produk GSMArena sementara (64 HP). Empat HP tanpa foto memakai ilustrasi netral. Foto GSMArena wajib dihapus setelah penilaian.
 - Panel Coba Smart Finder di hero mengikuti mockup 8A dan palet 9B. Watchlist dan bagian Kenali Kreatornya dihapus.
 - Validasi pengguna TA6 dan TA7 menunggu tim.
 
 ### Pemeriksaan V2.2
 
-- Lint dan typecheck lulus. Vitest lulus 11 tes. Build produksi lokal lulus dengan kunci YouTube kosong.
-- Playwright lulus 24 tes di Microsoft Edge. Pemeriksaan mencakup 360, 390, 768, 1.024, 1.440, dan 1.920 px, dua tema, peralihan bahasa, Compare, dan penempatan pemutar 3D setelah klik. Axe tidak melaporkan pelanggaran pada delapan keadaan halaman yang diuji di kedua tema.
+- Commit `946b668` diperiksa ulang pada 17 Desember 2026: lint, typecheck, Vitest 11 tes, dan build produksi dengan kunci YouTube kosong lulus. Playwright di Microsoft Edge: 23 tes lulus dan 1 dilewati (screenshot). Pemeriksaan mencakup 360, 390, 768, 1.024, 1.440, dan 1.920 px, dua tema, peralihan bahasa, Compare, dan penempatan pemutar 3D setelah klik. Axe tidak melaporkan pelanggaran pada delapan keadaan halaman di kedua tema.
+- Pada 390 × 844, tombol Coba Smart Finder masih berada di layar pertama, tetapi hanya 13 px dari tepi bawah. Tes SRV-02 kembali memeriksa bahwa tombol terlihat penuh di layar pertama.
+- Perubahan setelah `946b668` (foto GSMArena, pratinjau S25 FE dan S25 Ultra, teks EN, tombol bahasa, tes, dan dokumen) baru diperiksa dengan lint dan typecheck. Tes otomatis ditunda sampai UI final atas keputusan tim.
 - Uji pemutar Sketchfab asli di Edge headless mengonfirmasi kanvas iPhone 18 Pro Max tampil dan merespons drag. Pengujian gerak untuk seluruh model masih terbuka.
-- Bukti layar tersimpan di `research-private/v2.2-qa`. Jalankan `npm run test:e2e -- -g "dokumentasi screenshot V2.2"` dengan `CAPTURE_SCREENSHOTS=1` untuk memperbaruinya.
+- Screenshot V2.2 belum diambil. Setelah UI final, jalankan `npm run test:e2e -- -g "dokumentasi screenshot V2.2"` dengan `CAPTURE_SCREENSHOTS=1`. Hasilnya tersimpan di `docs/screenshots/v2.2-ui`, dan foto GSMArena diganti ilustrasi netral agar tidak ikut tersimpan.
 
 ## Akses
 

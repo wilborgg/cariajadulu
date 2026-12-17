@@ -95,3 +95,5 @@ Catatan survei: di V2, Smart Finder hanya dapat dibuka dari navigasi dan footer 
    4. Hapus HP yang tidak diperlukan
 
 Rencana 0: 1 → 2 → 3 → 4 (opsional). *Jika* salah menghapus, pilih "Urungkan" pada notifikasi. Watchlist hanya tersimpan di browser yang sama.
+
+Catatan V2.2: Watchlist dihapus atas keputusan tim (17 Desember 2026), jadi HTA 6 hanya berlaku sampai V2.1. Di V2.2, pilihan Compare (maksimal tiga HP) tetap tersimpan di browser.

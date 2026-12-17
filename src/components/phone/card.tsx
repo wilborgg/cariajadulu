@@ -11,13 +11,22 @@ import type { Locale } from "@/lib/i18n";
 import { PhoneActions } from "./actions";
 import { Button } from "@/components/ui/button";
 
+// Foto GSMArena hanya dipakai untuk HP yang belum punya model 3D, dan dihapus setelah penilaian.
+export const isPhoto = (phone: Phone) => !getModel3d(phone.slug) && phone.image.src.startsWith("https://");
+
 export const imageLabel = (phone: Phone, locale: Locale) => getModel3d(phone.slug)
   ? (locale === "id" ? "Pratinjau model 3D" : "3D model preview")
-  : (locale === "id" ? "Ilustrasi netral · 3D belum tersedia" : "Generic illustration · 3D unavailable");
+  : isPhoto(phone)
+    ? (locale === "id" ? "Foto: GSMArena" : "Photo: GSMArena")
+    : (locale === "id" ? "Ilustrasi netral · 3D belum tersedia" : "Generic illustration · 3D unavailable");
 
 export function PhoneImage({ phone }: { phone: Phone }) {
   const model = getModel3d(phone.slug);
   const locale = useLocale();
+  if (isPhoto(phone)) {
+    return <Image src={phone.image.src} alt={locale === "id" ? phone.image.alt : "Product photo of " + phone.name}
+      width={160} height={212} unoptimized data-photo="" />;
+  }
   return <Image src={model?.poster ?? "/images/phone-neutral.svg"} alt={imageLabel(phone, locale) + (model ? " · " + phone.name : "")}
     width={480} height={360} sizes="(min-width: 1024px) 400px, 85vw" />;
 }
@@ -60,7 +69,7 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
   const locale = useLocale();
   const model = getModel3d(phone.slug);
   return <article className="phone-card">
-    <Link className="phone-art" href={"/phones/" + phone.slug} tabIndex={-1} aria-hidden="true">
+    <Link className={"phone-art" + (isPhoto(phone) ? " phone-art-photo" : "")} href={"/phones/" + phone.slug} tabIndex={-1} aria-hidden="true">
       <PhoneImage phone={phone} />
       <span>{imageLabel(phone, locale)}</span>
     </Link>

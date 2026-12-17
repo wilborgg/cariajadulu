@@ -29,7 +29,7 @@ Pembaruan 10 Desember 2026 WIB. Alur ketertelusuran: **Bukti survei → User nee
 | Bukti survei | User need | Requirement | Komponen UI (V2) | Prinsip HCI | Evaluasi yang diusulkan |
 | --- | --- | --- | --- | --- | --- |
 | Tidak diukur survei. Konteks: S2 Google 13/22 (59,09%). | N01 | R01 · TEAM-DECISION | PhoneSearch di hero dan header (Ctrl/⌘ K) | Recognition, feedback | HE H6 dan H7 |
-| Tidak diukur survei | N07 | R07 · TEAM-DECISION | Watchlist dan localStorage | Reversal | HE H3 |
+| Tidak diukur survei | N07 | R07 · TEAM-DECISION · dihapus di V2.2 | Watchlist dan localStorage (V2 dan V2.1). Di V2.2, pilihan Compare (maksimal tiga HP) tetap tersimpan di browser. | Reversal | Tidak dievaluasi di V2.2 karena fiturnya dihapus. |
 | Tidak diukur survei. Arahan dosen: berjalan di PC dan HP. | N08 | R08 · TEAM-DECISION | Menu mobile, sheet filter, layout responsif | Fitts, WCAG 2.2 | TA6 evaluasi responsive dan aksesibilitas, TA7 di HP dan PC |
 | Tidak diukur survei | N09 | R09 dan R09-NF · TEAM-DECISION | Katalog JSON lokal, cache YouTube, status fallback | Error recovery | Tes otomatis, HE H9 |
 | Tidak diukur survei | N10 | R10 · TEAM-DECISION | URL Explore dan Compare, tombol Salin tautan | Efficiency | HE H7 |
@@ -50,7 +50,7 @@ Tabel ini mencatat pemeriksaan implementasi V2 oleh tim, bukan hasil usability t
 | N04 → R04 | Detail dan Gallery · progressive disclosure | Cek harga dan sumber, buka kelompok spesifikasi, ganti sudut ilustrasi. | [Detail](screenshots/v2-high-fidelity/desktop-detail.png). Rincian dilengkapi status per data. |
 | N05 → R05 | CompareView dan tray · constraints, feedback | Tambah empat kandidat, periksa batas, hapus satu, dan lihat hanya perbedaan. | [Compare](screenshots/v2-high-fidelity/mobile-compare.png). Label tabel tetap terlihat saat digeser. |
 | N06 → R06 | Finder · guided interaction, mapping | Pilih budget dan kebutuhan, kembali, baca alasan, lalu simpan satu kandidat. | [Smart Finder](screenshots/v2-high-fidelity/desktop-finder.png). Scoring deterministik menggantikan simulasi. |
-| N07 → R07 | Watchlist dan localStorage · reversal | Tambah, muat ulang browser, hapus, dan urungkan. | [Watchlist](screenshots/v2-high-fidelity/mobile-watchlist.png). Pilihan bertahan dalam browser. |
+| N07 → R07 | Watchlist dan localStorage · reversal | Tambah, muat ulang browser, hapus, dan urungkan. | [Watchlist](screenshots/v2-high-fidelity/mobile-watchlist.png). Pilihan bertahan dalam browser. Fitur dihapus di V2.2 atas keputusan tim. |
 | N08 → R08 | Menu mobile dan CSS · Fitts, WCAG | Buka menu dan filter dengan fokus keyboard. Periksa layout pada enam viewport. | [Menu](screenshots/v2-high-fidelity/mobile-menu.png). Sasaran sentuh utama tetap terlihat. |
 | N09 → R09 | Cache YouTube dan status fallback · error recovery | Bangun tanpa key dan uji feed unavailable lewat mock; lanjut Explore. | [Beranda](screenshots/v2-high-fidelity/mobile-beranda.png). Status dan kurasi menggantikan simulasi. |
 | N10 → R10 | URL Explore dan Compare · efficiency | Muat ulang filter Explore dan buka tautan clipboard Compare di tab baru. | [Compare](screenshots/v2-high-fidelity/desktop-compare.png). Pilihan menjadi dapat dibagikan. |

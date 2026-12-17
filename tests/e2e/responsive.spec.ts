@@ -77,11 +77,13 @@ async function loadAllImages() {
 
 test("dokumentasi screenshot V2.2", async ({ browser }) => {
   test.skip(process.env.CAPTURE_SCREENSHOTS !== "1", "Set CAPTURE_SCREENSHOTS=1 untuk memperbarui screenshot.");
-  const directory = "research-private/v2.2-qa";
+  const directory = "docs/screenshots/v2.2-ui";
   await mkdir(directory, { recursive: true });
   const shots = routes.filter(([name]) => ["beranda", "explore", "model-3d", "compare"].includes(name));
   for (const [prefix, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844]] as const) {
     const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+    // Foto pihak ketiga tidak ikut tersimpan di repo: di screenshot dokumentasi, foto diganti ilustrasi netral.
+    await page.route(/^https:\/\/fdn2\.gsmarena\.com\//, (route) => route.fulfill({ path: "public/images/phone-neutral.svg", contentType: "image/svg+xml" }));
     for (const [name, path] of shots) {
       await page.goto(path, { waitUntil: "networkidle" });
       await expect(page.locator("main h1")).toBeVisible();

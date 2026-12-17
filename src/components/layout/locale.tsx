@@ -54,7 +54,8 @@ export function LanguageToggle() {
   }
   return <div className="language-toggle" role="group" aria-label={localize(locale, ["Bahasa", "Language"])}>
     <Globe size={16} aria-hidden="true" />
-    <button type="button" lang="id" aria-label="Bahasa Indonesia" aria-pressed={locale === "id"} onClick={() => choose("id")}>ID</button>
-    <button type="button" lang="en" aria-label="English" aria-pressed={locale === "en"} onClick={() => choose("en")}>EN</button>
+    {/* Nama aksesibel diawali teks yang terlihat (WCAG 2.5.3) agar perintah suara "ID" atau "EN" tetap mengenai tombolnya. */}
+    <button type="button" lang="id" aria-label="ID, Bahasa Indonesia" aria-pressed={locale === "id"} onClick={() => choose("id")}>ID</button>
+    <button type="button" lang="en" aria-label="EN, English" aria-pressed={locale === "en"} onClick={() => choose("en")}>EN</button>
   </div>;
 }

@@ -22,7 +22,7 @@ describe("Katalog JSON", () => {
     expect(curated.videos.every((video) => !video.phoneSlug || getPhone(video.phoneSlug))).toBe(true);
   });
 
-  it("memvalidasi rekomendasi GadgetIn dan aset 3D berlisensi", () => {
+  it("memvalidasi rekomendasi GadgetIn, aset 3D berlisensi, dan foto GSMArena sementara", () => {
     expect(recommendationSchema.safeParse(recommendationRows).success).toBe(true);
     expect(recommendations.categories).toHaveLength(12);
     const picks = recommendations.categories.flatMap((category) => category.picks);
@@ -34,7 +34,10 @@ describe("Katalog JSON", () => {
     expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster))).toBe(true);
     expect(getModel3d("apple-iphone-18-pro-max")?.author).toBe("Ranguel");
     expect(getModel3d("poco-x7-pro-5g")).toBeUndefined();
-
+    const photos = phones.filter((phone) => phone.image.src.startsWith("https://"));
+    expect(photos.length).toBeGreaterThan(60);
+    expect(photos.every((phone) => phone.image.credit === "Foto: GSMArena" && phone.image.sourceUrl?.startsWith("https://www.gsmarena.com/"))).toBe(true);
+    expect(phones.filter((phone) => !phone.image.src.startsWith("https://")).every((phone) => phone.image.src === "/images/phone-neutral.svg")).toBe(true);
   });
 
   it("urutan default Nama A–Z menaruh HP tanpa harga di akhir", () => {

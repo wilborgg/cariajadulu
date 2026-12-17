@@ -65,7 +65,7 @@ Kolom **Label** mengikuti need terkait, kecuali disebut lain. Requirement SURVEY
 | R03 | N03 | Review kreator tampil di Detail dan Trending dengan nama kreator, tanggal unggah, sumber, dan tautan ke video asli. | SURVEY-SUPPORTED · S2 17/22 (77,27%), S5 skor 4–5 15/22 (68,18%) |
 | R05 | N05 | Compare menambah dan menghapus sampai tiga HP, menampilkan baris spesifikasi yang objektif, dan menjelaskan batas dengan feedback. | SURVEY-SUPPORTED · S6 5/22 (22,73%), S3 6/22 (27,27%) |
 | R06 | N06 | Smart Finder memandu preferensi secara bertahap, mengizinkan revisi langkah, dan menjelaskan alasan setiap hasil. | SURVEY-SUPPORTED · S6 4/22 (18,18%), S3 4/22 (18,18%) |
-| R07 | N07 | Watchlist menyimpan kandidat di perangkat, dengan hapus, Urungkan, dan akses cepat ke Compare. | TEAM-DECISION |
+| R07 | N07 | Watchlist menyimpan kandidat di perangkat, dengan hapus, Urungkan, dan akses cepat ke Compare. **Dihapus di V2.2** atas keputusan tim (17 Desember 2026). Pilihan Compare (maksimal tiga HP) tetap tersimpan di browser. | TEAM-DECISION |
 | R10 | N10 | Explore dan Compare memakai URL yang merepresentasikan pilihan. | TEAM-DECISION |
 | R11 | N11 | Bagian "Sedang Dibahas Kreator" dan Trending menampilkan video dari kreator yang dikonfigurasi beserta HP terkait, dengan penjelasan bahwa daftar ini bukan ranking pasar. | PROVISIONAL · S6 2/22 (9,09%) |
 
@@ -75,7 +75,7 @@ Kolom **Label** mengikuti need terkait, kecuali disebut lain. Requirement SURVEY
 | --- | --- | --- | --- |
 | R04 | N04 | Detail memuat varian, harga beserta sumber dan tanggal, spesifikasi yang dikelompokkan, dan status data per field. Chipset dan harga termasuk informasi ringkas yang terlihat di kartu, Detail, dan Compare. | SURVEY-SUPPORTED · S4 9/22 (40,91%) dan 5/22 (22,73%) |
 | R12 | N12 | Setiap harga, spesifikasi, dan review menampilkan sumber, tanggal pengecekan atau unggah, dan atribusi kreator. Data yang belum terverifikasi diberi label. | SURVEY-SUPPORTED · S3 5/22 (22,73%) |
-| R09 | N09 | Katalog, Detail, Explore, Compare, Smart Finder, dan Watchlist berjalan dari data JSON lokal. Data YouTube hanya diambil dari server, dengan status Connected, Not Configured, Unavailable, atau Stale. | TEAM-DECISION |
+| R09 | N09 | Katalog, Detail, Explore, Compare, Smart Finder, dan Watchlist (sampai V2.1) berjalan dari data JSON lokal. Data YouTube hanya diambil dari server, dengan status Connected, Not Configured, Unavailable, atau Stale. | TEAM-DECISION |
 
 ### Non-functional requirements
 
@@ -135,7 +135,7 @@ Prioritas di bawah adalah usulan tim. Dokumen ini tidak memindahkan prioritas da
 | Should | Penjelasan spesifikasi sederhana | N13 | PROVISIONAL · S6 3/22 (13,64%), S3 2/22 (9,09%) | **Bukti lemah.** Dua responden yang kesulitan dengan istilah teknis tidak memilih fitur ini. Rekomendasi: pertahankan sebagai Should dengan cakupan ringan, misalnya penjelasan singkat untuk chipset dan refresh rate. Tambah cakupan hanya jika TA6 atau TA7 menemukan istilah yang menghambat. |
 | Should | Integrasi review YouTube | N03 | SURVEY-SUPPORTED · S2 17/22 (77,27%), S5 skor 4–5 15/22 (68,18%) | Bukti kuat untuk review sebagai bahan pertimbangan. Prioritas Should konsisten dengan S5 × S6. Di production, status sumber YouTube saat ini Not Configured, sehingga yang tampil adalah tautan kurasi. |
 | Should | Sedang Dibahas Kreator | N11 | PROVISIONAL · S6 2/22 (9,09%) | **Ketegangan.** Fitur ini paling jarang dipilih sebagai fitur paling dibutuhkan, tetapi di V2 menjadi bagian kedua Beranda dan CTA utama hero. Rekomendasi: pertahankan fitur dan prioritasnya, lalu evaluasi ulang posisinya di Beranda ([SRV-06](../TA6-evaluation/backlog-revisi-v3.md)). Validasi lewat TA7 skenario 1. |
-| Could | Watchlist | N07 | TEAM-DECISION · tidak ditanyakan | Sudah dibuat di V2 dan dipertahankan. |
+| Could | Watchlist | N07 | TEAM-DECISION · tidak ditanyakan | Dibuat di V2 dan dipertahankan di V2.1. Dihapus di V2.2 atas keputusan tim. |
 | Could | Tautan TikTok kurasi | N03 | TEAM-DECISION · tidak ditanyakan | S2 menunjukkan TikTok dipakai 14/22 (63,64%) sebagai sumber informasi, tetapi fitur tautan kurasi tidak ditanyakan. Saat ini belum ada tautan TikTok kurasi, sehingga bagiannya disembunyikan. |
 | Won't | Akun, transaksi, sinkronisasi antarperangkat, database, analytics, skor popularitas, Tier List, TikTok API | — | TEAM-DECISION · scope lock | Di luar cakupan proyek. |
 

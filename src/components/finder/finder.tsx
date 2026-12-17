@@ -79,7 +79,7 @@ export function Finder() {
             {limits.map((value) => <Button key={value} type="button" aria-pressed={input.budget === value}
               onClick={() => setInput({ ...input, budget: value })}>{formatPrice(value, locale)}</Button>)}
           </div>
-          <label className="field">Masukkan budget maksimal (Rp)
+          <label className="field">{t("Masukkan budget maksimal (Rp)", "Enter your maximum budget (Rp)")}
             <input type="number" inputMode="numeric" min={500000} max={100000000} step={1} required
               value={input.budget || ""} onChange={(event) => setInput({ ...input, budget: Number(event.target.value) })} />
           </label>
@@ -90,12 +90,12 @@ export function Finder() {
         </div>}
         {step === 2 && <>
           <div className="finder-fields">
-            <label className="field">Merek pilihan
+            <label className="field">{t("Merek pilihan", "Preferred brand")}
               <select value={input.brand} onChange={(event) => setInput({ ...input, brand: event.target.value })}>
                 <option value="">{t("Semua merek", "Any brand")}</option>{brands.map((brand) => <option key={brand}>{brand}</option>)}
               </select>
             </label>
-            <label className="field">Penyimpanan yang diinginkan
+            <label className="field">{t("Penyimpanan yang diinginkan", "Preferred storage")}
               <select value={input.storage} onChange={(event) => setInput({ ...input, storage: Number(event.target.value) })}>
                 <option value={0}>{t("Bebas", "Any")}</option>{[64, 128, 256, 512].map((value) => <option key={value} value={value}>{t("Minimal", "At least")} {value} GB</option>)}
               </select>

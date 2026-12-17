@@ -8,14 +8,14 @@
 | --- | --- |
 | Evaluator | Tiga anggota tim dengan kode **E1**, **E2**, dan **E3**. Nama evaluator tidak dicatat di repository. |
 | Cara menilai | Setiap evaluator menilai sendiri-sendiri selama **45–60 menit**. Jangan berdiskusi sebelum ketiga lembar terkumpul. |
-| Objek | Prototype **V2.1** di https://cariajadulu.my.id setelah branch `feat/v2.1-polish` di-merge ke `main`. Catat hash commit `main` yang sedang live. |
+| Objek | Prototype **V2.2** di https://cariajadulu.my.id setelah branch `feat/v2.2-ui` di-merge ke `main` (isi V2.1 ikut masuk). Catat hash commit `main` yang sedang live. |
 | Perangkat | Setiap evaluator memeriksa **mobile** (HP fisik atau viewport 390 px) dan **desktop** (minimal 1280 px). |
 | Tugas | Lima tugas inti yang sama dengan skenario TA7 dan cognitive walkthrough C1–C5. |
 | Lembar | Salin [`he-lembar-evaluator.csv`](he-lembar-evaluator.csv) menjadi satu lembar per evaluator. |
 
 ## Persiapan (sekitar 5 menit)
 
-1. Buka situs di jendela privat agar Watchlist, Compare, dan pencarian terakhir masih kosong.
+1. Buka situs di jendela privat agar pilihan Compare, pencarian terakhir, tema, dan bahasa kembali ke keadaan awal.
 2. Catat di bagian atas catatan pribadi: kode evaluator, tanggal dan jam WIB, hash commit, perangkat dan browser, ukuran layar, tema, serta status sumber YouTube yang tampil (Connected, Stale, Unavailable, atau Not Configured).
 3. Selama sesi, jangan membuka kode, dokumen desain, atau backlog. Kerjakan tugas seperti pengguna yang baru pertama kali datang.
 
@@ -31,20 +31,20 @@ Jalankan kelima tugas di mobile dan desktop. Urutan perangkat boleh bergantian a
 | T4 | Skenario 4 · C4 | Temukan video ulasan dari GadgetIn. | Beranda | Tautan video GadgetIn ditemukan. |
 | T5 | Skenario 5 · C5 | Dengan budget tetap pilihanmu, minta saran HP, lalu jelaskan alasan salah satu hasil. | Beranda | Hasil Smart Finder dan alasannya terbaca. |
 
-Setelah kelima tugas, sisakan sekitar 10 menit untuk menjelajah bagian lain: Rekomendasi di Beranda, halaman 3D iPhone 18 Pro Max, tema gelap, Watchlist, Tentang Data, dan Privasi.
+Setelah kelima tugas, sisakan sekitar 10 menit untuk menjelajah bagian lain: Rekomendasi di Beranda, galeri 3D di Detail (misalnya iPhone 18 Pro Max), tema gelap, pilihan bahasa ID/EN, Tentang Data, dan Privasi.
 
 ## Sepuluh heuristik dan pertanyaan pemeriksaan
 
 | ID | Heuristik | Pertanyaan pemeriksaan |
 | --- | --- | --- |
-| H1 | Visibility of system status | Apakah filter aktif, jumlah hasil, dan perubahan daftar terlihat setelah memilih budget di Beranda atau Explore? Apakah status sumber YouTube, "Harga per [tanggal]*", dan progres Smart Finder mudah dibaca? Apakah Simpan dan Bandingkan memberi umpan balik yang jelas? |
+| H1 | Visibility of system status | Apakah filter aktif, jumlah hasil, dan perubahan daftar terlihat setelah memilih budget di Beranda atau Explore? Apakah status sumber YouTube, "Harga per [tanggal]*", dan progres Smart Finder mudah dibaca? Apakah ikon Bandingkan dan tray Compare memberi umpan balik yang jelas? |
 | H2 | Match between system and real world | Apakah label budget, kebutuhan, dan kategori Rekomendasi sesuai cara pembeli HP di Indonesia berbicara? Apakah istilah spesifikasi di kartu, Detail, dan Compare dapat dipahami? Apakah urutan informasi di kartu sesuai urutan pertimbangan saat membeli HP? |
-| H3 | User control and freedom | Apakah filter bisa dihapus, Compare bisa dikosongkan, Smart Finder bisa dimundurkan, dan penghapusan Watchlist bisa diurungkan? Apakah ada jalan keluar yang jelas dari pencarian, menu, filter mobile, dan halaman 3D? |
-| H4 | Consistency and standards | Apakah tombol, chip, ikon panah, dan label status seragam di semua halaman serta di tema terang dan gelap? Apakah format harga dan tanggal sama di kartu, Compare, dan Detail? |
+| H3 | User control and freedom | Apakah filter bisa dihapus, Compare bisa dikosongkan, Smart Finder bisa dimundurkan, dan pemutar 3D bisa ditutup? Apakah ada jalan keluar yang jelas dari pencarian, menu, filter mobile, dialog Compare, dan pemutar 3D? |
+| H4 | Consistency and standards | Apakah tombol, chip, ikon panah, dan label status seragam di semua halaman, di tema terang dan gelap, serta dalam bahasa ID dan EN? Apakah format harga dan tanggal sama di kartu, Compare, dan Detail? |
 | H5 | Error prevention | Apakah batas tiga HP di Compare dan validasi budget Smart Finder mencegah keadaan yang membingungkan? Adakah aksi yang mudah tertekan tanpa sengaja, misalnya Kosongkan? |
-| H6 | Recognition rather than recall | Apakah budget, kebutuhan, dan HP yang sudah dipilih tetap terlihat tanpa harus diingat? Apakah ikon Bandingkan dan Simpan di kartu dapat dikenali? |
+| H6 | Recognition rather than recall | Apakah budget, kebutuhan, dan HP yang sudah dipilih tetap terlihat tanpa harus diingat? Apakah ikon HP untuk Bandingkan di kartu dapat dikenali sebagai aksi Compare? |
 | H7 | Flexibility and efficiency of use | Apakah pencarian (termasuk Ctrl/⌘ K), pilihan budget di hero, dan tautan Compare mempercepat pengguna yang sudah punya tujuan? Apakah tautan filter dan Compare dapat dibagikan? |
-| H8 | Aesthetic and minimalist design | Apakah layar pertama Beranda menjadi terlalu padat dengan pilihan budget dan tombol Smart Finder? Apakah kartu dan bagian Rekomendasi mendahulukan informasi yang paling dibutuhkan? |
+| H8 | Aesthetic and minimalist design | Apakah layar pertama Beranda menjadi terlalu padat dengan pilihan budget dan panel Smart Finder? Apakah kartu dan bagian Rekomendasi mendahulukan informasi yang paling dibutuhkan? |
 | H9 | Help users recognize, diagnose, and recover from errors | Apakah hasil kosong, harga yang belum tersedia, dan sumber YouTube yang tidak terhubung dijelaskan bersama langkah pemulihannya? |
 | H10 | Help and documentation | Apakah sumber harga, sumber spesifikasi, sumber Rekomendasi, kredit foto, dan kredit model 3D mudah ditemukan saat dibutuhkan? Apakah Tentang Data dan Privasi menjawab pertanyaan tentang data? |
 

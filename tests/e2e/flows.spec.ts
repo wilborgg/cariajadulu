@@ -141,7 +141,7 @@ for (const width of [390, 1440]) {
     await expect(budgets.getByRole("link")).toHaveCount(6);
     await expect(budgets.getByRole("link", { name: "Rp3–5 juta" })).toBeInViewport();
     const finder = page.getByRole("link", { name: "Coba Smart Finder" });
-    await expect(finder).toBeVisible();
+    await expect(finder).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole("link", { name: "Lihat yang Sedang Dibahas" })).toBeVisible();
     await budgets.getByRole("link", { name: "Rp3–5 juta" }).click();
     await expect(page).toHaveURL(/\/explore\?budget=3-5$/);
@@ -210,8 +210,11 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await gallery.getByRole("button", { name: "Tutup model 3D" }).click();
   await expect(gallery.locator("iframe")).toHaveCount(0);
   await page.goto("/phones/poco-x7-pro-5g");
-  await expect(gallery).toContainText("Ilustrasi netral");
+  await expect(gallery.getByRole("img", { name: "Foto produk POCO X7 Pro 5G" })).toBeVisible();
+  await expect(gallery.getByRole("link", { name: /Foto: GSMArena/ })).toHaveAttribute("href", /gsmarena\.com\/xiaomi_poco_x7_pro-13582\.php$/);
   await expect(gallery.getByRole("button", { name: "Lihat 3D" })).toHaveCount(0);
+  await page.goto("/phones/samsung-galaxy-z-fold8");
+  await expect(gallery).toContainText("Ilustrasi netral");
 });
 
 test("ID dan EN tersimpan lintas halaman sementara navigasi dan beranda mengikuti revisi", async ({ page }) => {
@@ -220,13 +223,13 @@ test("ID dan EN tersimpan lintas halaman sementara navigasi dan beranda mengikut
   await expect(navigation.getByRole("link")).toHaveText(["Home", "Trending", "Phones", "Smart Finder"]);
   await expect(page.getByRole("heading", { name: "Kenali Kreatornya" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Watchlist" })).toHaveCount(0);
-  await page.getByRole("button", { name: "English", exact: true }).click();
+  await page.getByRole("button", { name: "EN, English", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("link", { name: "Try Smart Finder" })).toBeVisible();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Phones" }).click();
   await expect(page.getByRole("heading", { name: "Explore phones" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Explore phones" })).toBeVisible();
-  await page.getByRole("button", { name: "Bahasa Indonesia", exact: true }).click();
+  await page.getByRole("button", { name: "ID, Bahasa Indonesia", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
 });

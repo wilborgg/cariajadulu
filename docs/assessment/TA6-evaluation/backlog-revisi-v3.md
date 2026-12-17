@@ -99,10 +99,10 @@ Tes otomatis untuk SRV-01, SRV-02, dan SRV-04 ada di [`tests/e2e/flows.spec.ts`]
 
 Pembaruan 17 Desember 2026 WIB. Revisi ini berasal dari arahan tim dan persetujuan mockup. Status SRV-01 sampai SRV-04 tetap menunggu pengujian dengan peserta. SRV-02 kini memakai panel Coba Smart Finder pada hero. Alur Compare untuk SRV-04 kini dibuka dari ikon HP atau tray. Catatan harga tetap tersedia. SRV-05 dan SRV-06 masih menunggu evaluasi.
 
-Saat tim beralih ke V2.2 untuk evaluasi, arahkan tugas Compare ke dialog dan ganti tugas Watchlist dengan tugas yang disetujui tim. Usulan: ganti bahasa lalu muat ulang, atau buka model 3D dari Detail. Jangan gunakan catatan pengujian otomatis sebagai temuan evaluator.
+[Kit heuristic evaluation](heuristic-evaluation.md) sudah disesuaikan untuk V2.2: objek evaluasi adalah `feat/v2.2-ui` setelah di-merge, tugas Compare memakai dialog, dan pertanyaan tentang Watchlist diganti pertanyaan tentang dialog Compare, pemutar 3D, dan bahasa ID/EN. Jangan gunakan catatan pengujian otomatis sebagai temuan evaluator.
 
 ## Langkah berikutnya
 
-1. Setelah V2.1 di-merge ke `main`, evaluator E1–E3 menjalankan heuristic evaluation pada production dengan [kit evaluasi](heuristic-evaluation.md) dan mencatat temuan dengan ID `HE-`.
+1. Setelah `feat/v2.2-ui` (berisi V2.1 dan V2.2) di-merge ke `main`, evaluator E1–E3 menjalankan heuristic evaluation pada production dengan [kit evaluasi](heuristic-evaluation.md) dan mencatat temuan dengan ID `HE-`.
 2. Temuan HE dan item SRV digabungkan, lalu diprioritaskan ulang oleh tim.
 3. Implementasi V3 dimulai setelah keputusan tim. Hasilnya divalidasi dengan [cognitive walkthrough](cognitive-walkthrough.md) dan task usability testing TA7.
