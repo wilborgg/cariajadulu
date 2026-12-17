@@ -8,7 +8,7 @@
 - URL Vercel: https://cariajadulu.vercel.app
 - Repository: [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu)
 
-V2.2 tersedia di branch `feat/v2.2-ui` untuk ditinjau tim. Beranda menampilkan panel Smart Finder, pilihan budget, ulasan kreator, dan Rekomendasi GadgetIn. Katalog memuat 75 HP. Pilih ikon HP pada kartu atau Detail, lalu buka Compare untuk melihat hingga tiga HP di atas halaman aktif. Filter katalog dan pilihan Compare dapat dibagikan lewat URL. Gunakan ID/EN dan ikon tema di header untuk mengganti bahasa atau tampilan. Pencarian global tersedia dengan Ctrl/⌘ K.
+V2.2 tersedia di branch `feat/v2.2-ui` untuk ditinjau tim. Beranda menampilkan panel Smart Finder, pilihan budget, ulasan kreator, dan Rekomendasi GadgetIn. Katalog memuat 75 HP. Pilih ikon HP pada kartu atau Detail, lalu buka Compare untuk melihat hingga tiga HP di atas halaman aktif. Filter katalog dan pilihan Compare dapat dibagikan lewat URL. Gunakan ikon tema di header untuk mengganti tampilan. Pencarian global tersedia dengan Ctrl/⌘ K.
 
 Kartu, Detail, dan Compare menampilkan pratinjau 3D berlisensi dengan kredit. Tujuh dari 75 HP memiliki model 3D. HP lain memakai foto produk dari GSMArena yang dipakai sementara untuk keperluan tugas dan akan dihapus setelah penilaian. Empat HP tanpa foto memakai ilustrasi netral berlabel. Di Detail, galeri punya tombol **Tampak depan** dan **Tampak belakang**, dan **Buka viewer 3D** membuka pemutar Sketchfab di galeri. [Sumber dan lisensi per model](src/data/models-3d.json) · [Dokumentasi desain](docs/DESIGN_SYSTEM.md)
 

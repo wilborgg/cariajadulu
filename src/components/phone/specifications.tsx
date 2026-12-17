@@ -2,7 +2,7 @@
 
 import { Battery, ChevronDown, Cpu, HardDrive, Monitor } from "lucide-react";
 import { useCopy, useLocale } from "@/components/layout/locale";
-import { dataStatusLabel, formatDate, formatSpec, needLabelsFor, specGroupsFor } from "@/lib/data/labels";
+import { formatDate, formatSpec, needLabelsFor, specGroupsFor } from "@/lib/data/labels";
 import type { Phone } from "@/lib/data/schema";
 import Link from "next/link";
 
@@ -10,7 +10,7 @@ export function PhoneFacts({ phone }: { phone: Phone }) {
   const locale = useLocale();
   const t = useCopy();
   return <>
-    <div className="detail-meta"><span className="eyebrow">{phone.brand}</span><span className="status-badge status-muted">{dataStatusLabel(phone.dataStatus, locale)}</span></div>
+    <div className="detail-meta"><span className="eyebrow">{phone.brand}</span></div>
     <h1>{phone.name}</h1>
     <p className="muted">{phone.releaseDate ? t("Rilis ", "Released ") + formatDate(phone.releaseDate, locale) : t("Rilis belum terverifikasi", "Release date unverified")}</p>
     <div className="detail-needs">{phone.needs.map((need) => <Link key={need} href={"/explore?need=" + need}>{needLabelsFor(locale)[need]}</Link>)}</div>

@@ -15,7 +15,7 @@
 
 ## Persiapan (sekitar 5 menit)
 
-1. Buka situs di jendela privat agar pilihan Compare, pencarian terakhir, tema, dan bahasa kembali ke keadaan awal.
+1. Buka situs di jendela privat agar pilihan Compare, pencarian terakhir, dan tema kembali ke keadaan awal.
 2. Catat di bagian atas catatan pribadi: kode evaluator, tanggal dan jam WIB, hash commit, perangkat dan browser, ukuran layar, tema, serta status sumber YouTube yang tampil (Connected, Stale, Unavailable, atau Not Configured).
 3. Selama sesi, jangan membuka kode, dokumen desain, atau backlog. Kerjakan tugas seperti pengguna yang baru pertama kali datang.
 
@@ -31,7 +31,7 @@ Jalankan kelima tugas di mobile dan desktop. Urutan perangkat boleh bergantian a
 | T4 | Skenario 4 · C4 | Temukan video ulasan dari GadgetIn. | Beranda | Tautan video GadgetIn ditemukan. |
 | T5 | Skenario 5 · C5 | Dengan budget tetap pilihanmu, minta saran HP, lalu jelaskan alasan salah satu hasil. | Beranda | Hasil Smart Finder dan alasannya terbaca. |
 
-Setelah kelima tugas, sisakan sekitar 10 menit untuk menjelajah bagian lain: Rekomendasi di Beranda, galeri 3D di Detail (misalnya iPhone 18 Pro Max), tema gelap, pilihan bahasa ID/EN, Tentang Data, dan Privasi.
+Setelah kelima tugas, sisakan sekitar 10 menit untuk menjelajah bagian lain: Rekomendasi di Beranda, galeri 3D di Detail (misalnya iPhone 18 Pro Max), tema gelap, Tentang Data, dan Privasi.
 
 ## Sepuluh heuristik dan pertanyaan pemeriksaan
 
@@ -40,7 +40,7 @@ Setelah kelima tugas, sisakan sekitar 10 menit untuk menjelajah bagian lain: Rek
 | H1 | Visibility of system status | Apakah filter aktif, jumlah hasil, dan perubahan daftar terlihat setelah memilih budget di Beranda atau Explore? Apakah status sumber YouTube, "Harga per [tanggal]*", dan progres Smart Finder mudah dibaca? Apakah ikon Bandingkan dan tray Compare memberi umpan balik yang jelas? |
 | H2 | Match between system and real world | Apakah label budget, kebutuhan, dan kategori Rekomendasi sesuai cara pembeli HP di Indonesia berbicara? Apakah istilah spesifikasi di kartu, Detail, dan Compare dapat dipahami? Apakah urutan informasi di kartu sesuai urutan pertimbangan saat membeli HP? |
 | H3 | User control and freedom | Apakah filter bisa dihapus, Compare bisa dikosongkan, Smart Finder bisa dimundurkan, dan pemutar 3D bisa ditutup? Apakah ada jalan keluar yang jelas dari pencarian, menu, filter mobile, dialog Compare, dan pemutar 3D? |
-| H4 | Consistency and standards | Apakah tombol, chip, ikon panah, dan label status seragam di semua halaman, di tema terang dan gelap, serta dalam bahasa ID dan EN? Apakah format harga dan tanggal sama di kartu, Compare, dan Detail? |
+| H4 | Consistency and standards | Apakah tombol, chip, ikon panah, dan label status seragam di semua halaman serta di tema terang dan gelap? Apakah format harga dan tanggal sama di kartu, Compare, dan Detail? |
 | H5 | Error prevention | Apakah batas tiga HP di Compare dan validasi budget Smart Finder mencegah keadaan yang membingungkan? Adakah aksi yang mudah tertekan tanpa sengaja, misalnya Kosongkan? |
 | H6 | Recognition rather than recall | Apakah budget, kebutuhan, dan HP yang sudah dipilih tetap terlihat tanpa harus diingat? Apakah ikon HP untuk Bandingkan di kartu dapat dikenali sebagai aksi Compare? |
 | H7 | Flexibility and efficiency of use | Apakah pencarian (termasuk Ctrl/⌘ K), pilihan budget di hero, dan tautan Compare mempercepat pengguna yang sudah punya tujuan? Apakah tautan filter dan Compare dapat dibagikan? |

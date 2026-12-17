@@ -51,11 +51,6 @@ export const formatTime = (value: string, locale: Locale = "id") =>
     dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta",
   }).format(new Date(value)) + " WIB";
 
-export function dataStatusLabel(status: Phone["dataStatus"], locale: Locale) {
-  if (locale === "id") return status;
-  return ({ terverifikasi: "Verified", "perlu verifikasi": "Needs verification", contoh: "Sample" })[status] ?? status;
-}
-
 const priceNoteTerms = [
   ["Harga normal toko resmi; varian tidak dirinci pada harga tampil", "Regular official store price. The listing does not specify a variant."],
   ["Harga normal toko resmi", "Regular official store price"],

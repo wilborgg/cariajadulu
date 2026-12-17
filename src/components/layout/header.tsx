@@ -9,7 +9,7 @@ import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/
 import { PhoneSearch } from "@/components/phone/search";
 import { Brand } from "./brand";
 import { mainLinks } from "./navigation";
-import { LanguageToggle, useCopy } from "./locale";
+import { useCopy } from "./locale";
 
 function subscribeTheme(change: () => void) {
   const observer = new MutationObserver(change);
@@ -56,7 +56,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", shortcut);
   }, [searchOpen]);
 
-  return (<>
+  return (
     <header className="site-header">
       <div className="wrap header-inner">
         <Brand />
@@ -66,7 +66,6 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <LanguageToggle className="header-language" />
           <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
             <DialogTrigger asChild>
               <Button className="header-search" variant="ghost" aria-label={t("Buka pencarian global", "Open global search")} onClick={() => { returnFocus.current = null; }}>
@@ -108,9 +107,5 @@ export function Header() {
         </div>
       </div>
     </header>
-    <div className="wrap language-row">
-      <span id="language-row-label">{t("Bahasa", "Language")}</span>
-      <LanguageToggle labelledBy="language-row-label" />
-    </div>
-  </>);
+  );
 }

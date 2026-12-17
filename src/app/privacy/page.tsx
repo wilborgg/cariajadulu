@@ -8,8 +8,8 @@ export default function PrivacyPage() {
   return <article className="wrap page prose-page">
     <PageIntro title={["Privasi", "Privacy"]} description={["Pilihan yang kamu simpan tetap berada di browser ini.", "Your saved choices stay in this browser."]} />
     <h2><Text copy={["Penyimpanan di browser", "Browser storage"]} /></h2>
-    <p><Text copy={["Pilihan Compare, pencarian terakhir, tema, dan bahasa disimpan melalui localStorage. Kamu bisa menghapus data situs melalui pengaturan browser.",
-      "Compare selections, recent searches, theme, and language are kept in localStorage. You can remove them by clearing site data in your browser settings."]} /></p>
+    <p><Text copy={["Pilihan Compare, pencarian terakhir, dan tema disimpan melalui localStorage. Kamu bisa menghapus data situs melalui pengaturan browser.",
+      "Compare selections, recent searches, and theme are kept in localStorage. You can remove them by clearing site data in your browser settings."]} /></p>
     <h2><Text copy={["Data situs", "Site data"]} /></h2>
     <p><Text copy={["Cari Aja Dulu bisa digunakan tanpa akun. Pilihan dan aktivitasmu tidak disimpan di server. Tautan Compare berisi identitas model yang kamu bagikan.",
       "Use Cari Aja Dulu without an account. We keep your selections and activity off the server. A Compare link includes the model identifiers you share."]} /></p>

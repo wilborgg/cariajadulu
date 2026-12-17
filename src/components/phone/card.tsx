@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Battery, Box, Cpu, HardDrive } from "lucide-react";
 import type { Model3d, Phone } from "@/lib/data/schema";
 import { getModel3d } from "@/lib/data/catalog";
-import { dataStatusLabel, formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
+import { formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
 import { useCopy, useLocale } from "@/components/layout/locale";
 import type { Locale } from "@/lib/i18n";
 import { PhoneActions } from "./actions";
@@ -80,7 +80,7 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
       <span className="art-label">{imageLabel(phone, locale)}</span>
     </Link>
     <div className="phone-body">
-      <div className="phone-card-meta"><span>{phone.brand}</span><span>{dataStatusLabel(phone.dataStatus, locale)}</span></div>
+      <div className="phone-card-meta"><span>{phone.brand}</span></div>
       <h3><Link href={"/phones/" + phone.slug}>{phone.name}</Link></h3>
       <PhonePrice phone={phone} />
       {phone.specs.chipset && <p className="card-chipset"><Cpu size={15} aria-hidden="true" />{phone.specs.chipset}</p>}

@@ -97,9 +97,9 @@ Tes otomatis untuk SRV-01, SRV-02, dan SRV-04 ada di [`tests/e2e/flows.spec.ts`]
 
 ## Status V2.2
 
-Pembaruan 17 Desember 2026 WIB. Revisi ini berasal dari arahan tim dan persetujuan mockup. Status SRV-01 sampai SRV-04 tetap menunggu pengujian dengan peserta. SRV-02 kini memakai panel Coba Smart Finder pada hero, dan tombolnya tetap terlihat penuh di layar pertama pada 390 × 844 (775–819 px) dan 1440 × 900. Alur Compare untuk SRV-04 kini dibuka sebagai jendela dari ikon HP, tray "Bandingkan N HP", atau tombol "Bandingkan HP" di Beranda. Menu Compare dihapus dari navigasi. Tanggal harga dan catatan harga tetap tampil di tabel Compare. SRV-05 dan SRV-06 masih menunggu evaluasi.
+Pembaruan 17 Desember 2026 WIB. Revisi ini berasal dari arahan tim dan persetujuan mockup. Status SRV-01 sampai SRV-04 tetap menunggu pengujian dengan peserta. SRV-02 kini memakai panel Coba Smart Finder pada hero, dan tombolnya tetap terlihat penuh di layar pertama pada 390 × 844 (720–764 px) dan 1440 × 900 (531–575 px). Alur Compare untuk SRV-04 kini dibuka sebagai jendela dari ikon HP, tray "Bandingkan N HP", atau tombol "Bandingkan HP" di Beranda. Menu Compare dihapus dari navigasi. Tanggal harga dan catatan harga tetap tampil di tabel Compare. SRV-05 dan SRV-06 masih menunggu evaluasi.
 
-[Kit heuristic evaluation](heuristic-evaluation.md) sudah disesuaikan untuk V2.2: objek evaluasi adalah `feat/v2.2-ui` setelah di-merge, tugas Compare memakai dialog, dan pertanyaan tentang Watchlist diganti pertanyaan tentang dialog Compare, pemutar 3D, dan bahasa ID/EN. Jangan gunakan catatan pengujian otomatis sebagai temuan evaluator.
+[Kit heuristic evaluation](heuristic-evaluation.md) sudah disesuaikan untuk V2.2: objek evaluasi adalah `feat/v2.2-ui` setelah di-merge, tugas Compare memakai dialog, dan pertanyaan tentang Watchlist diganti pertanyaan tentang dialog Compare dan pemutar 3D. Jangan gunakan catatan pengujian otomatis sebagai temuan evaluator.
 
 ## Langkah berikutnya
 

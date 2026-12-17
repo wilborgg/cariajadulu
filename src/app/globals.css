@@ -414,14 +414,6 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.65rem, env(safe-area-i
 }
 
 /* Navigasi, panel Smart Finder, dan Compare */
-.language-toggle { display: inline-flex; align-items: center; flex: none; gap: .15rem; border: 1px solid var(--line); border-radius: .7rem; padding: .13rem .18rem; }
-.language-toggle button { color: var(--muted); min-width: 44px; min-height: 44px; border-radius: .48rem; font-size: .8rem; font-weight: 650; }
-.language-toggle button[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
-.language-row { display: none; }
-@media (max-width: 53rem) {
-  .header-language { display: none; }
-  .language-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .15rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .84rem; font-weight: 600; }
-}
 .hero-finder { display: grid; justify-items: start; align-content: center; gap: .85rem; min-height: clamp(18rem, 29vw, 27rem); padding: clamp(1.4rem, 4vw, 3.5rem); border: 1px solid #332b5c; border-radius: 1.25rem; background: linear-gradient(135deg, #382c6e, #22223e); }
 .hero-finder-icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: .35rem; border: 1px solid #4a3f86; border-radius: .85rem; background: #1b1732; color: var(--accent); }
 .hero-finder h2 { max-width: 17ch; font-size: clamp(1.8rem, 3.4vw, 3.3rem); letter-spacing: -.05em; }

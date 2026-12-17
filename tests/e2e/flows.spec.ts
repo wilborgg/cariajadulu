@@ -225,19 +225,16 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await expect(gallery).toContainText("Ilustrasi netral");
 });
 
-test("ID dan EN tersimpan lintas halaman sementara navigasi dan beranda mengikuti revisi", async ({ page }) => {
+test("navigasi, beranda, dan footer mengikuti revisi V2.2 tanpa pilihan bahasa dan label status data", async ({ page }) => {
   await page.goto("/");
   const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
   await expect(navigation.getByRole("link")).toHaveText(["Home", "Trending", "Phones", "Smart Finder"]);
   await expect(page.getByRole("heading", { name: "Kenali Kreatornya" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Watchlist" })).toHaveCount(0);
-  await page.getByRole("button", { name: "EN, English", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("link", { name: "Try Smart Finder" })).toBeVisible();
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Phones" }).click();
-  await expect(page.getByRole("heading", { name: "Explore phones" })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Explore phones" })).toBeVisible();
-  await page.getByRole("button", { name: "ID, Bahasa Indonesia", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Bahasa" })).toHaveCount(0);
+  await expect(page.getByRole("contentinfo")).not.toContainText("Proyek Human and Computer Interaction");
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await navigation.getByRole("link", { name: "Phones" }).click();
   await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
+  await expect(page.getByText("perlu verifikasi")).toHaveCount(0);
 });
