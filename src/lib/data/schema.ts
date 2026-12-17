@@ -38,15 +38,6 @@ export const phoneSchema = z.object({
   }),
   specSource: sourceSchema,
   needs: z.array(z.enum(needKeys)),
-  image: z.object({
-    src: z.union([
-      z.string().regex(/^\/images\/[a-z0-9/-]+\.(svg|webp)$/),
-      z.string().regex(/^https:\/\/fdn2\.gsmarena\.com\/vv\/bigpic\/[a-z0-9._-]+\.jpg$/),
-    ]),
-    alt: z.string().min(1),
-    credit: z.string().min(1),
-    sourceUrl: z.url({ protocol: /^https$/, hostname: /^www\.gsmarena\.com$/ }).optional(),
-  }),
   dataStatus: z.enum(["terverifikasi", "perlu verifikasi", "contoh"]),
 }).refine(({ priceIdr, priceSource }) => (priceIdr === null) === (priceSource === null), {
   message: "Harga terisi harus disertai sumber.",
@@ -82,13 +73,14 @@ export const curatedSchema = z.object({
 });
 
 export const model3dSchema = z.object({
+  poster: z.string().regex(/^\/images\/models\/[a-z0-9-]+\.webp$/),
   slug: slugSchema,
   uid: z.string().regex(/^[a-f0-9]{32}$/),
   title: z.string().min(1),
   author: z.string().min(1),
   authorUrl: z.url({ protocol: /^https$/, hostname: /^sketchfab\.com$/ }),
   modelUrl: z.url({ protocol: /^https$/, hostname: /^sketchfab\.com$/ }),
-  license: z.string().min(1),
+  license: z.literal("CC BY 4.0"),
   licenseUrl: z.url({ protocol: /^https$/, hostname: /^creativecommons\.org$/ }),
   checkedAt: z.iso.date(),
 });
@@ -106,8 +98,11 @@ export const recommendationSchema = z.object({
   categories: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     label: z.string().min(1),
+    labelEn: z.string().min(1),
     note: z.string().min(1).optional(),
-    picks: z.array(z.object({ slug: slugSchema, role: z.enum(recommendationRoles), note: z.string().min(1) })),
+    noteEn: z.string().min(1).optional(),
+    picks: z.array(z.object({ slug: slugSchema, role: z.enum(recommendationRoles),
+      noteEn: z.string().min(1), note: z.string().min(1) })),
   })).length(12),
 }).refine((data) => data.categories.some((category) => category.id === data.defaultCategory))
   .refine((data) => new URL(data.source.url).searchParams.get("v") === data.source.videoId);

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { creators, curated, getModel3d, getPhone, matchVideoPhone, models3d, phones, recommendations, searchPhones } from "@/lib/data/catalog";
 import { filterPhones, parseFilters } from "@/lib/data/filters";
@@ -21,7 +22,7 @@ describe("Katalog JSON", () => {
     expect(curated.videos.every((video) => !video.phoneSlug || getPhone(video.phoneSlug))).toBe(true);
   });
 
-  it("memvalidasi rekomendasi GadgetIn, model 3D, dan foto GSMArena", () => {
+  it("memvalidasi rekomendasi GadgetIn dan aset 3D berlisensi", () => {
     expect(recommendationSchema.safeParse(recommendationRows).success).toBe(true);
     expect(recommendations.categories).toHaveLength(12);
     const picks = recommendations.categories.flatMap((category) => category.picks);
@@ -29,13 +30,11 @@ describe("Katalog JSON", () => {
     expect(new Set(picks.map((pick) => pick.slug)).size).toBe(48);
     expect(picks.every((pick) => getPhone(pick.slug))).toBe(true);
     expect(recommendations.categories[0].picks).toEqual([]);
-    expect(models3d.map((model) => model.slug)).toEqual(["apple-iphone-18-pro-max"]);
+    expect(new Set(models3d.map((model) => model.slug)).size).toBe(models3d.length);
+    expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster))).toBe(true);
     expect(getModel3d("apple-iphone-18-pro-max")?.author).toBe("Ranguel");
     expect(getModel3d("poco-x7-pro-5g")).toBeUndefined();
-    const photos = phones.filter((phone) => phone.image.src.startsWith("https://"));
-    expect(photos.length).toBeGreaterThan(60);
-    expect(photos.every((phone) => phone.image.credit === "Foto: GSMArena" && phone.image.sourceUrl?.startsWith("https://www.gsmarena.com/"))).toBe(true);
-    expect(phones.filter((phone) => !phone.image.src.startsWith("https://")).every((phone) => phone.image.src === "/images/phone-neutral.svg")).toBe(true);
+
   });
 
   it("urutan default Nama A–Z menaruh HP tanpa harga di akhir", () => {

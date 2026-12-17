@@ -1,4 +1,5 @@
-import { formatNumber, formatPrice, needLabels } from "@/lib/data/labels";
+import { formatNumber, formatPrice, needLabelsFor } from "@/lib/data/labels";
+import { localize, type Locale } from "@/lib/i18n";
 import type { Need, Phone } from "@/lib/data/schema";
 
 export type Preferences = {
@@ -9,10 +10,11 @@ export type Preferences = {
   storage: number;
 };
 
-export function recommend(phones: Phone[], input: Preferences) {
+export function recommend(phones: Phone[], input: Preferences, locale: Locale = "id") {
+  const t = (id: string, en: string) => localize(locale, [id, en]);
   return phones.flatMap((phone) => {
     if (phone.priceIdr === null || phone.priceIdr > input.budget || phone.dataStatus === "contoh") return [];
-    const reasons = ["Sesuai anggaran maksimal " + formatPrice(input.budget)];
+    const reasons = [t("Sesuai anggaran maksimal ", "Within your maximum budget of ") + formatPrice(input.budget, locale)];
     let score = 0;
     const add = (condition: boolean, weight: number, reason: string) => {
       if (!condition) return;
@@ -20,18 +22,18 @@ export function recommend(phones: Phone[], input: Preferences) {
       reasons.push(reason);
     };
     const specs = phone.specs;
-    add(phone.needs.includes(input.need), 6, "Masuk kurasi kebutuhan " + needLabels[input.need].toLowerCase());
-    add(Boolean(input.brand) && phone.brand === input.brand, 3, "Sesuai merek pilihanmu");
+    add(phone.needs.includes(input.need), 6, t("Masuk kurasi kebutuhan ", "Included in picks for ") + needLabelsFor(locale)[input.need].toLowerCase());
+    add(Boolean(input.brand) && phone.brand === input.brand, 3, t("Sesuai merek pilihanmu", "Matches your preferred brand"));
     add(input.priorities.includes("gaming") && specs.chipset !== null && phone.needs.includes("gaming"), 4,
-      "Chipset " + specs.chipset + " pada perangkat berlabel gaming");
+      "Chipset " + specs.chipset + t(" pada perangkat berlabel gaming", " on a phone listed for gaming"));
     add(input.priorities.includes("camera") && specs.rearCamera !== null && phone.needs.includes("photography"), 4,
-      "Punya konfigurasi kamera terdata dan masuk kurasi fotografi");
+      t("Punya konfigurasi kamera terdata dan masuk kurasi fotografi", "Camera specifications are available and this phone is listed for photography"));
     add(input.priorities.includes("battery") && specs.batteryMah !== null && specs.batteryMah >= 5_000, 3,
-      "Kapasitas baterai " + formatNumber(specs.batteryMah ?? 0) + " mAh");
+      t("Kapasitas baterai ", "Battery capacity of ") + formatNumber(specs.batteryMah ?? 0, locale) + " mAh");
     add(input.priorities.includes("display") && specs.refreshHz !== null && specs.refreshHz >= 120, 3,
-      "Refresh rate sampai " + specs.refreshHz + " Hz");
+      t("Refresh rate sampai ", "Refresh rate up to ") + specs.refreshHz + " Hz");
     add(input.storage > 0 && specs.storageGb !== null && specs.storageGb >= input.storage, 4,
-      "Penyimpanan " + specs.storageGb + " GB memenuhi preferensimu");
+      t("Penyimpanan ", "Storage of ") + specs.storageGb + t(" GB memenuhi preferensimu", " GB meets your preference"));
     return [{ phone, score, reasons }];
   }).sort((a, b) =>
     b.score - a.score || (a.phone.priceIdr ?? 0) - (b.phone.priceIdr ?? 0) || a.phone.slug.localeCompare(b.phone.slug),

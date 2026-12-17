@@ -12,13 +12,14 @@ export const curated = curatedSchema.parse(curatedRows);
 export const recommendations = recommendationSchema.parse(recommendationRows);
 export const models3d = z.array(model3dSchema).parse(modelRows);
 const bySlug = new Map(phones.map((phone) => [phone.slug, phone]));
+const modelsBySlug = new Map(models3d.map((model) => [model.slug, model]));
 
 export function getPhone(slug: string) {
   return slugSchema.safeParse(slug).success ? bySlug.get(slug) : undefined;
 }
 
 export function getModel3d(slug: string) {
-  return models3d.find((model) => model.slug === slug);
+  return modelsBySlug.get(slug);
 }
 
 export const normalize = (value: string) =>

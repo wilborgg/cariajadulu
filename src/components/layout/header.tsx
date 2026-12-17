@@ -9,6 +9,7 @@ import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/
 import { PhoneSearch } from "@/components/phone/search";
 import { Brand } from "./brand";
 import { mainLinks } from "./navigation";
+import { LanguageToggle, useCopy } from "./locale";
 
 function subscribeTheme(change: () => void) {
   const observer = new MutationObserver(change);
@@ -19,9 +20,10 @@ const readTheme = () => document.documentElement.dataset.theme === "light";
 const defaultTheme = () => true;
 
 function ThemeToggle() {
+  const t = useCopy();
   const light = useSyncExternalStore(subscribeTheme, readTheme, defaultTheme);
   return (
-    <Button size="icon" variant="ghost" aria-label={light ? "Aktifkan tema gelap" : "Aktifkan tema terang"} onClick={() => {
+    <Button size="icon" variant="ghost" aria-label={light ? t("Aktifkan tema gelap", "Switch to dark theme") : t("Aktifkan tema terang", "Switch to light theme")} onClick={() => {
       const theme = light ? "dark" : "light";
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f7fb" : "#0b0b0f");
@@ -33,6 +35,7 @@ function ThemeToggle() {
 }
 
 export function Header() {
+  const t = useCopy();
   const path = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -57,7 +60,7 @@ export function Header() {
     <header className="site-header">
       <div className="wrap header-inner">
         <Brand />
-        <nav className="desktop-navigation" aria-label="Navigasi utama">
+        <nav className="desktop-navigation" aria-label={t("Navigasi utama", "Main navigation")}>
           {links.map(({ href, label, active }) => (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>
           ))}
@@ -65,13 +68,13 @@ export function Header() {
         <div className="header-actions">
           <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
             <DialogTrigger asChild>
-              <Button className="header-search" variant="ghost" aria-label="Buka pencarian global" onClick={() => { returnFocus.current = null; }}>
-                <Search size={19} aria-hidden="true" /><span>Cari HP</span><kbd>Ctrl/⌘ K</kbd>
+              <Button className="header-search" variant="ghost" aria-label={t("Buka pencarian global", "Open global search")} onClick={() => { returnFocus.current = null; }}>
+                <Search size={19} aria-hidden="true" /><span>{t("Cari HP", "Search")}</span><kbd>Ctrl/⌘ K</kbd>
               </Button>
             </DialogTrigger>
             <DialogContent
-              title="Cari smartphone"
-              description="Masukkan nama model atau pilih pencarian terakhir."
+              title={t("Cari smartphone", "Search phones")}
+              description={t("Masukkan nama model atau pilih pencarian terakhir.", "Enter a model name or choose a recent search.")}
               onOpenAutoFocus={(event) => {
                 event.preventDefault();
                 document.querySelector<HTMLInputElement>("[data-dialog-search]")?.focus();
@@ -87,11 +90,12 @@ export function Header() {
             </DialogContent>
           </Dialog>
           <ThemeToggle />
+          <LanguageToggle />
           <div className="mobile-menu">
             <Dialog>
-              <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label="Buka menu"><Menu size={21} /></Button></DialogTrigger>
-              <DialogContent title="Menu" description="Pilih halaman yang ingin kamu buka." sheet>
-                <nav className="mobile-navigation" aria-label="Navigasi mobile">
+              <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label={t("Buka menu", "Open menu")}><Menu size={21} /></Button></DialogTrigger>
+              <DialogContent title="Menu" description={t("Pilih halaman yang ingin kamu buka.", "Choose a page to open.")} sheet>
+                <nav className="mobile-navigation" aria-label={t("Navigasi mobile", "Mobile navigation")}>
                   {links.map(({ href, label, active }) => (
                     <DialogClose key={href} asChild>
                       <Link href={href} aria-current={active ? "page" : undefined}>{label}<ArrowRight size={17} aria-hidden="true" /></Link>

@@ -2,13 +2,15 @@
 
 **Sebelum Beli HP, Cari Aja Dulu.** Proyek kelompok BINUS University untuk COMP6800001 Human and Computer Interaction, 2026–2027 Semester 1. Tujuannya membantu pembeli HP di Indonesia menelusuri ulasan, memahami spesifikasi, dan mempersempit pilihan.
 
-## Coba Prototype V2.1
+## Coba Cari Aja Dulu
 
 - Production: https://cariajadulu.my.id
 - URL Vercel: https://cariajadulu.vercel.app
 - Repository: [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu)
 
-Prototype V2.1 menyediakan Beranda dengan pilihan budget, jalan pintas Smart Finder, dan Rekomendasi GadgetIn, serta Trending, Explore, 75 halaman detail HP, halaman model 3D iPhone 18 Pro Max, Compare, Smart Finder, dan Watchlist. Tema terang menjadi default dan tema gelap tetap tersedia. Coba pencarian dengan Ctrl/⌘ K. Filter Explore dan pilihan Compare bisa dibagikan lewat URL. Foto produk dari GSMArena dipakai sementara untuk keperluan tugas dan akan dihapus setelah penilaian. [TA5 dan screenshot desktop serta mobile](docs/assessment/TA5-high-fidelity/README.md)
+V2.2 tersedia untuk ditinjau secara lokal di branch `codex/v2.2-ui`. Beranda menampilkan panel Smart Finder, pilihan budget, ulasan kreator, dan Rekomendasi GadgetIn. Katalog memuat 75 HP. Pilih ikon HP pada kartu atau Detail, lalu buka Compare untuk melihat hingga tiga HP di atas halaman aktif. Filter katalog dan pilihan Compare dapat dibagikan lewat URL. Gunakan ID/EN dan ikon tema di header untuk mengganti bahasa atau tampilan. Pencarian global tersedia dengan Ctrl/⌘ K.
+
+Kartu, Detail, dan Compare menampilkan pratinjau 3D berlisensi dengan kredit. Tujuh dari 75 HP memiliki model yang terverifikasi. Sisanya memakai ilustrasi netral berlabel. Di Detail, tombol **Lihat 3D** membuka pemutar di galeri. [Sumber dan lisensi per model](src/data/models-3d.json) · [Dokumentasi desain](docs/DESIGN_SYSTEM.md)
 
 ## Jalankan di Windows
 

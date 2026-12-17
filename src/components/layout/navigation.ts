@@ -1,8 +1,6 @@
 export const mainLinks = [
-  { href: "/", label: "Beranda" },
+  { href: "/", label: "Home" },
   { href: "/trending", label: "Trending" },
-  { href: "/explore", label: "Explore" },
-  { href: "/compare", label: "Compare" },
+  { href: "/explore", label: "Phones" },
   { href: "/smart-finder", label: "Smart Finder" },
-  { href: "/watchlist", label: "Watchlist" },
 ] as const;

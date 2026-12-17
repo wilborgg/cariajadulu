@@ -1,15 +1,16 @@
+import { Text } from "@/components/layout/locale";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Battery, Box, ChevronDown, Cpu, HardDrive, Monitor } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PhoneCard, PhonePrice } from "@/components/phone/card";
 import { Gallery } from "@/components/phone/gallery";
 import { ComparisonTray, PhoneActions } from "@/components/phone/actions";
 import { SectionHeader } from "@/components/ui/sections";
-import { Button } from "@/components/ui/button";
+import { Highlights, PhoneFacts, Specifications } from "@/components/phone/specifications";
 import { VideoCard } from "@/components/home/reviews";
-import { curated, getModel3d, getPhone, phones } from "@/lib/data/catalog";
-import { formatDate, formatSpec, needLabels, specGroups } from "@/lib/data/labels";
+import { curated, getPhone, phones } from "@/lib/data/catalog";
+import { formatDate } from "@/lib/data/labels";
 import { pageMetadata } from "@/lib/site";
 import { curatedReviews, getFeed } from "@/lib/youtube/server";
 
@@ -34,53 +35,34 @@ export default async function DetailPage({ params }: Props) {
     phone: p,
     overlap: p.needs.filter((need) => phone.needs.includes(need)).length + Number(p.brand === phone.brand),
   })).filter((p) => p.overlap > 0).sort((a, b) => b.overlap - a.overlap).slice(0, 3);
-  const highlights = [
-    [Cpu, "Chipset", phone.specs.chipset ?? "Data belum tersedia"],
-    [Monitor, "Layar", phone.specs.display ?? "Data belum tersedia"],
-    [Battery, "Baterai", formatSpec(phone.specs.batteryMah, "mAh")],
-    [HardDrive, "Penyimpanan", formatSpec(phone.specs.storageGb, "GB")],
-  ] as const;
 
   return <div className="wrap page detail-page">
-    <Link className="back-link" href="/explore"><ArrowLeft size={17} /> Kembali ke Explore</Link>
+    <Link className="back-link" href="/explore"><ArrowLeft size={17} /> <Text copy={["Kembali ke katalog", "Back to the catalog"]} /></Link>
     <div className="detail-hero">
       <Gallery phone={phone} />
       <div className="detail-copy">
-        <div className="detail-meta"><span className="eyebrow">{phone.brand}</span><span className="status-badge status-muted">{phone.dataStatus}</span></div>
-        <h1>{phone.name}</h1>
-        <p className="muted">Rilis {phone.releaseDate ? formatDate(phone.releaseDate) : "belum terverifikasi"}</p>
-        <div className="detail-needs">{phone.needs.map((need) => <Link key={need} href={"/explore?need=" + need}>{needLabels[need]}</Link>)}</div>
+        <PhoneFacts phone={phone} />
         <PhonePrice phone={phone} source />
         <PhoneActions phone={phone} labeled />
-        {getModel3d(phone.slug) && <Button asChild variant="secondary" className="view-3d">
-          <Link href={"/phones/" + phone.slug + "/3d"}><Box size={17} aria-hidden="true" /> Lihat 3D <ArrowRight size={16} aria-hidden="true" /></Link>
-        </Button>}
-        <dl className="highlight-grid">{highlights.map(([Icon, label, value]) => <div key={label}>
-          <dt><Icon size={17} aria-hidden="true" />{label}</dt><dd>{value}</dd>
-        </div>)}</dl>
+        <Highlights specs={phone.specs} />
       </div>
     </div>
     <section className="section">
-      <SectionHeader title="Spesifikasi lengkap" text="Buka kelompok yang ingin kamu lihat." />
-      <div className="spec-details">{specGroups.map(({ title, fields }, index) =>
-        <details key={title} open={index === 0 || undefined}><summary>{title}<ChevronDown size={17} aria-hidden="true" /></summary>
-          <dl>{fields.map(([key, label, unit]) => <div key={key}>
-            <dt>{label}</dt><dd>{formatSpec(phone.specs[key], unit)}</dd>
-          </div>)}</dl>
-        </details>)}</div>
-      <p className="attribution">Sumber spesifikasi <a className="text-link" href={phone.specSource.url} target="_blank" rel="noopener noreferrer">
-        {phone.specSource.name} <ArrowUpRight size={14} /></a> · Dicek {formatDate(phone.specSource.checkedAt)}.</p>
+      <SectionHeader title={["Spesifikasi lengkap", "Full specifications"]} text={["Buka kelompok yang ingin kamu lihat.", "Open a group to see its details."]} />
+      <Specifications specs={phone.specs} />
+      <p className="attribution"><Text copy={["Sumber spesifikasi", "Specification source"]} /> <a className="text-link" href={phone.specSource.url} target="_blank" rel="noopener noreferrer">
+        {phone.specSource.name} <ArrowUpRight size={14} /></a> · <Text copy={["Dicek", "Checked"]} /> <Text copy={[formatDate(phone.specSource.checkedAt), formatDate(phone.specSource.checkedAt, "en")]} />.</p>
     </section>
     <section className="section">
-      <SectionHeader title="Review terkait" text={"Sumber YouTube · " + feed.state} />
+      <SectionHeader title={["Review terkait", "Related reviews"]} text={["Sumber YouTube · " + feed.state, "YouTube source · " + feed.state]} />
       {related.length ? <div className="video-grid">{related.map((review) => <VideoCard review={review} key={review.id} />)}</div> :
-        <p className="muted">Belum ada ulasan yang cocok untuk varian ini.</p>}
+        <p className="muted"><Text copy={["Belum ada ulasan yang cocok untuk varian ini.", "No matching reviews for this variant."]} /></p>}
       {tiktok.map((video) => <p key={video.url} className="link-list">
         <a className="text-link" href={video.url} target="_blank" rel="noopener noreferrer">{video.title} <ArrowUpRight size={14} /></a>
-        <span className="muted"> · Kurasi tim {formatDate(video.curatedAt)} · TikTok</span>
+        <span className="muted"> · <Text copy={["Kurasi tim", "Team picks"]} /> <Text copy={[formatDate(video.curatedAt), formatDate(video.curatedAt, "en")]} /> · TikTok</span>
       </p>)}
     </section>
-    {!!similar.length && <section className="section"><SectionHeader title="Smartphone serupa" text="Memiliki merek atau kategori penggunaan yang sama." />
+    {!!similar.length && <section className="section"><SectionHeader title={["Smartphone serupa", "Similar phones"]} text={["Memiliki merek atau kategori penggunaan yang sama.", "These phones share a brand or a common use case."]} />
       <div className="product-grid home-products">{similar.map(({ phone }) => <PhoneCard phone={phone} key={phone.slug} />)}</div>
     </section>}
     <ComparisonTray />

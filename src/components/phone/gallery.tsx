@@ -1,33 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { isPhoto, PhoneImage } from "./card";
-import { Button } from "@/components/ui/button";
+import { getModel3d } from "@/lib/data/catalog";
+import { useCopy } from "@/components/layout/locale";
+import { ModelCredit, PhoneImage } from "./card";
+import { Viewer3d } from "./viewer-3d";
 import type { Phone } from "@/lib/data/schema";
 
 export function Gallery({ phone }: { phone: Phone }) {
-  const [back, setBack] = useState(false);
-  if (isPhoto(phone)) {
-    return (
-      <figure className="gallery">
-        <div className="gallery-art gallery-photo"><PhoneImage phone={phone} /></div>
-        <figcaption>
-          {phone.image.sourceUrl ? <a className="text-link" href={phone.image.sourceUrl} target="_blank" rel="noopener noreferrer">
-            {phone.image.credit} <ArrowUpRight size={13} aria-hidden="true" /></a> : phone.image.credit}
-          <span className="block mt-1">Foto dipakai sementara untuk keperluan tugas kuliah.</span>
-        </figcaption>
-      </figure>
-    );
-  }
-  return (
-    <figure className="gallery">
-      <div className="gallery-art"><PhoneImage phone={phone} back={back} /></div>
-      <div className="gallery-controls" role="group" aria-label="Sudut ilustrasi smartphone">
-        <Button aria-pressed={!back} onClick={() => setBack(false)}>Tampak depan</Button>
-        <Button aria-pressed={back} onClick={() => setBack(true)}>Tampak belakang</Button>
-      </div>
-      <figcaption>Ilustrasi netral · {phone.image.credit}</figcaption>
-    </figure>
-  );
+  const model = getModel3d(phone.slug);
+  const t = useCopy();
+  return <figure id="model-3d" className="gallery">
+    {model ? <Viewer3d model={model}><PhoneImage phone={phone} /></Viewer3d> :
+      <div className="gallery-art"><PhoneImage phone={phone} /></div>}
+    <figcaption>
+      {model ? <>
+        <ModelCredit model={model} />
+        <span className="block mt-1">{t("Model komunitas. Warna dan dimensi dapat berbeda dari produk.", "Community model. Color and dimensions may differ from the product.")}</span>
+      </> : t("Ilustrasi netral · Model 3D belum tersedia", "Generic illustration · 3D model unavailable")}
+    </figcaption>
+  </figure>;
 }

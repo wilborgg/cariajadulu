@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, X } from "lucide-react";
 import { emptySelections, parseSelections, storageSchema, type Selections } from "@/lib/storage/selections";
 import { Button } from "@/components/ui/button";
+import { useCopy } from "./locale";
 
 const storageKey = "cari-aja-dulu:selections:v2";
 let cache = emptySelections;
@@ -50,15 +51,16 @@ export function updateSelections(update: (current: Selections) => Selections) {
 
 export const useSelections = () => useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 
-type Notice = { text: string; undo?: () => void };
+type Notice = { text: string };
 const Alerts = createContext<(notice: Notice) => void>(() => undefined);
 export const useNotice = () => useContext(Alerts);
 
 export function Providers({ children }: { children: ReactNode }) {
+  const t = useCopy();
   const [notice, setNotice] = useState<Notice>();
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (!notice || notice.undo) return;
+    if (!notice) return;
     const timer = window.setTimeout(() => setNotice(undefined), 4500);
     return () => window.clearTimeout(timer);
   }, [notice]);
@@ -78,8 +80,7 @@ export function Providers({ children }: { children: ReactNode }) {
             >
               <CheckCircle2 size={19} aria-hidden="true" />
               <span>{notice.text}</span>
-              {notice.undo && <Button variant="ghost" onClick={() => { notice.undo?.(); setNotice({ text: "Watchlist dipulihkan." }); }}>Urungkan</Button>}
-              <Button variant="ghost" size="icon" aria-label="Tutup pemberitahuan" onClick={() => setNotice(undefined)}><X size={17} /></Button>
+              <Button variant="ghost" size="icon" aria-label={t("Tutup pemberitahuan", "Dismiss notification")} onClick={() => setNotice(undefined)}><X size={17} /></Button>
             </motion.div>
           )}
         </AnimatePresence>

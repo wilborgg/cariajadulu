@@ -2,11 +2,11 @@ import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const comparePath = "/compare?phones=poco-x7-pro-5g,samsung-galaxy-s25-ultra,apple-iphone-16e";
+const comparePath = "/explore?compare=1&phones=poco-x7-pro-5g,samsung-galaxy-s25-ultra,apple-iphone-16e";
 const routes = [
   ["beranda", "/"], ["trending", "/trending"], ["explore", "/explore"],
   ["detail", "/phones/poco-x7-pro-5g"], ["compare", comparePath],
-  ["finder", "/smart-finder"], ["watchlist", "/watchlist"], ["model-3d", "/phones/apple-iphone-18-pro-max/3d"],
+  ["finder", "/smart-finder"], ["privacy", "/privacy"], ["model-3d", "/phones/apple-iphone-18-pro-max"],
 ] as const;
 
 for (const width of [360, 390, 768, 1024, 1440, 1920]) {
@@ -15,6 +15,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     for (const [name, path] of routes) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
+      if (name === "compare") await expect(page.getByRole("dialog")).toBeVisible();
       const geometry = await page.evaluate(() => ({
         width: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
@@ -36,6 +37,7 @@ for (const theme of ["dark", "light"]) {
     for (const [name, path] of routes) {
       await page.goto(path);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      if (name === "compare") await expect(page.getByRole("dialog")).toBeVisible();
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })), name).toEqual([]);
     }
@@ -73,27 +75,26 @@ async function loadAllImages() {
     : new Promise((resolve) => { image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true }); })));
 }
 
-test("dokumentasi screenshot V2.1", async ({ browser }) => {
+test("dokumentasi screenshot V2.2", async ({ browser }) => {
   test.skip(process.env.CAPTURE_SCREENSHOTS !== "1", "Set CAPTURE_SCREENSHOTS=1 untuk memperbarui screenshot.");
-  const directory = "docs/screenshots/v2.1-polish";
+  const directory = "research-private/v2.2-qa";
   await mkdir(directory, { recursive: true });
-  const shots = routes.filter(([name]) => ["beranda", "explore", "detail", "compare"].includes(name));
+  const shots = routes.filter(([name]) => ["beranda", "explore", "model-3d", "compare"].includes(name));
   for (const [prefix, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844]] as const) {
     const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
-    // Foto pihak ketiga tidak ikut tersimpan di repo: di screenshot dokumentasi, foto diganti ilustrasi netral.
-    await page.route(/^https:\/\/fdn2\.gsmarena\.com\//, (route) => route.fulfill({ path: "public/images/phone-neutral.svg", contentType: "image/svg+xml" }));
     for (const [name, path] of shots) {
       await page.goto(path, { waitUntil: "networkidle" });
       await expect(page.locator("main h1")).toBeVisible();
       if (name === "compare") await expect(page.getByText("3 dari 3 HP dipilih")).toBeVisible();
       await page.evaluate(loadAllImages);
-      await page.screenshot({ path: directory + "/" + prefix + "-" + name + ".png", fullPage: true, animations: "disabled" });
+      if (name === "model-3d" && width < 800) await page.locator("#model-3d").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: directory + "/" + prefix + "-" + name + ".png", fullPage: false, animations: "disabled" });
     }
     await page.goto("/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Aktifkan tema gelap" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.evaluate(loadAllImages);
-    await page.screenshot({ path: directory + "/" + prefix + "-beranda-gelap.png", fullPage: true, animations: "disabled" });
+    await page.screenshot({ path: directory + "/" + prefix + "-beranda-gelap.png", fullPage: false, animations: "disabled" });
     await page.close();
   }
 });

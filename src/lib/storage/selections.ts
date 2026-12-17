@@ -12,18 +12,12 @@ export function toggleCompared(current: string[], slug: string): { selected: str
   return { selected: [...selected, slug], status: "added" } as const;
 }
 
-export function toggleSaved(current: string[], slug: string) {
-  const unique = uniqueSlugs(current);
-  return unique.includes(slug) ? unique.filter((item) => item !== slug) : uniqueSlugs([...unique, slug]);
-}
-
 export const storageSchema = z.object({
   compared: z.array(z.string()).catch([]).transform(compareSlugs),
-  saved: z.array(z.string()).catch([]).transform(uniqueSlugs),
   recent: z.array(z.string().min(1).max(100)).catch([]).transform((values) => [...new Set(values)].slice(0, 6)),
 });
 export type Selections = z.infer<typeof storageSchema>;
-export const emptySelections: Selections = { compared: [], saved: [], recent: [] };
+export const emptySelections: Selections = { compared: [], recent: [] };
 
 export function parseSelections(raw: string | null): Selections {
   if (!raw) return emptySelections;

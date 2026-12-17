@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopy } from "@/components/layout/locale";
 import { ArrowRight, Clock3, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useId, useState, type KeyboardEvent } from "react";
@@ -10,6 +11,7 @@ import { rememberSearch } from "@/lib/storage/selections";
 
 export function PhoneSearch({ mode = "inline", initial = "", onNavigate, onQuery }:
   { mode?: "inline" | "dialog" | "hero"; initial?: string; onNavigate?: () => void; onQuery?: (query: string) => void }) {
+  const t = useCopy();
   const [query, setQuery] = useState(initial);
   const [focused, setFocused] = useState(false);
   const [active, setActive] = useState(-1);
@@ -47,24 +49,24 @@ export function PhoneSearch({ mode = "inline", initial = "", onNavigate, onQuery
   }
 
   return (
-    <form className={"phone-search phone-search-" + mode} role="search" aria-label={mode === "hero" ? "Pencarian Beranda" : "Cari model smartphone"} onSubmit={(event) => {
+    <form className={"phone-search phone-search-" + mode} role="search" aria-label={mode === "hero" ? t("Pencarian Beranda", "Homepage search") : t("Cari model smartphone", "Search for a phone")} onSubmit={(event) => {
       event.preventDefault();
       const option = expanded && active >= 0 ? options[active] : undefined;
       submit(option?.text ?? query, option?.slug);
     }}>
       <div className="search-box">
         <Search size={20} aria-hidden="true" />
-        <label htmlFor={id} className="sr-only">Nama HP</label>
+        <label htmlFor={id} className="sr-only">{t("Nama HP", "Phone name")}</label>
         <input id={id} role="combobox" aria-expanded={expanded} aria-controls={expanded ? id + "-options" : undefined}
           aria-autocomplete="list" aria-activedescendant={expanded && active >= 0 ? id + "-" + active : undefined}
-          placeholder="Mau cari HP apa hari ini?" autoComplete="off" maxLength={100} enterKeyHint="search"
+          placeholder={t("Mau cari HP apa hari ini?", "What phone are you looking for?")} autoComplete="off" maxLength={100} enterKeyHint="search"
           data-dialog-search={mode === "dialog" || undefined} value={query}
           onChange={(event) => { setQuery(event.target.value); setFocused(true); setActive(-1); }}
           onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); setActive(-1); }} onKeyDown={onKeys} />
-        <Button size="icon" variant="primary" aria-label="Cari HP" type="submit"><ArrowRight size={19} /></Button>
+        <Button size="icon" variant="primary" aria-label={t("Cari HP", "Search phones")} type="submit"><ArrowRight size={19} /></Button>
       </div>
       {expanded && (
-        <ul className="suggestions" id={id + "-options"} role="listbox" aria-label={query ? "Saran smartphone" : "Pencarian terakhir"}>
+        <ul className="suggestions" id={id + "-options"} role="listbox" aria-label={query ? t("Saran smartphone", "Phone suggestions") : t("Pencarian terakhir", "Recent searches")}>
           {options.map((option, index) => (
             <li id={id + "-" + index} role="option" aria-selected={active === index} key={option.slug ?? option.text}
               onMouseDown={(event) => event.preventDefault()} onClick={() => submit(option.text, option.slug)}>
