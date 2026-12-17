@@ -31,7 +31,7 @@ describe("Katalog JSON", () => {
     expect(picks.every((pick) => getPhone(pick.slug))).toBe(true);
     expect(recommendations.categories[0].picks).toEqual([]);
     expect(new Set(models3d.map((model) => model.slug)).size).toBe(models3d.length);
-    expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster))).toBe(true);
+    expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster) && (!model.front || existsSync("public" + model.front)))).toBe(true);
     expect(getModel3d("apple-iphone-18-pro-max")?.author).toBe("Ranguel");
     expect(getModel3d("poco-x7-pro-5g")).toBeUndefined();
     const photos = phones.filter((phone) => phone.image.src.startsWith("https://"));

@@ -24,8 +24,8 @@ export default function PrivacyPage() {
     <p><Text copy={["Foto HP yang belum punya model 3D dimuat langsung dari server GSMArena dan tidak disimpan di Cari Aja Dulu. Saat halaman berisi foto dibuka, browser kamu meminta gambar ke GSMArena sehingga GSMArena dapat menerima alamat IP dan alamat situs ini sebagai perujuk. Foto dipakai sementara untuk keperluan tugas kuliah dan akan dihapus setelah penilaian.",
       "Photos of phones without a 3D model load directly from GSMArena’s servers and are not stored by Cari Aja Dulu. When a page with a photo opens, your browser requests the image from GSMArena, so GSMArena can receive your IP address and this site’s address as the referrer. The photos are used temporarily for coursework and will be removed after grading."]} /></p>
     <h2><Text copy={["Model 3D dari Sketchfab", "3D models from Sketchfab"]} /></h2>
-    <p><Text copy={["Pratinjau model tersimpan di situs ini. Browser menghubungi Sketchfab setelah kamu memilih Lihat 3D. Kebijakan privasi Sketchfab berlaku saat pemutar dibuka.",
-      "Model previews are hosted on this site. Your browser connects to Sketchfab when you select View in 3D. Sketchfab’s privacy policy applies while the viewer is open."]} /></p>
+    <p><Text copy={["Pratinjau model tersimpan di situs ini. Browser menghubungi Sketchfab setelah kamu memilih Buka viewer 3D. Kebijakan privasi Sketchfab berlaku saat pemutar dibuka.",
+      "Model previews are hosted on this site. Your browser connects to Sketchfab when you select Open 3D viewer. Sketchfab’s privacy policy applies while the viewer is open."]} /></p>
     <div className="actions mt-4">
       <a className="text-link" href="https://sketchfab.com/privacy" target="_blank" rel="noopener noreferrer"><Text copy={["Kebijakan Privasi Sketchfab", "Sketchfab Privacy Policy"]} /></a>
     </div>

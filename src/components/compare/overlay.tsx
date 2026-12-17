@@ -45,6 +45,7 @@ export function CompareOverlay({ children }: { children: ReactNode }) {
     <Dialog open={session !== null} onOpenChange={(visible) => { if (!visible) close(); }}>
       <DialogContent
         className="compare-dialog"
+        hideDescription
         title={t("Bandingkan HP", "Compare phones")}
         description={t("Bandingkan spesifikasi hingga tiga HP.", "Compare specifications for up to three phones.")}
         onCloseAutoFocus={(event) => {

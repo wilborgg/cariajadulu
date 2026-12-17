@@ -10,5 +10,5 @@ try {
 }
 document.querySelector('meta[name="theme-color"]')?.setAttribute(
   "content",
-  document.documentElement.dataset.theme === "light" ? "#f7f7fb" : "#0b0b0f",
+  document.documentElement.dataset.theme === "light" ? "#f1f0fe" : "#111020",
 );

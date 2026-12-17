@@ -6,23 +6,23 @@ Pembaruan 17 Desember 2026 WIB. **V2.2 tersedia di branch `feat/v2.2-ui` untuk p
 
 ## V2.2 · branch feat/v2.2-ui
 
-Pembaruan 17 Desember 2026 WIB. Revisi dari `feat/v2.1-polish` (`f6c217f`) setelah persetujuan mockup, lalu diperbaiki berdasarkan tinjauan tim. Branch ini belum di-merge dan tidak diberi tag. [Riwayat revisi](docs/REVISION_HISTORY.md) · [Desain V2.2](docs/DESIGN_SYSTEM.md)
+Pembaruan 17 Desember 2026 WIB. Revisi dari `feat/v2.1-polish` (`f6c217f`) yang mengikuti mockup pilihan tim (3A, 4A, 5B, 8A, dan 9B), lalu dirapikan berdasarkan tinjauan tim. Branch ini belum di-merge dan tidak diberi tag. [Riwayat revisi](docs/REVISION_HISTORY.md) · [Desain V2.2](docs/DESIGN_SYSTEM.md) · [Screenshot V2.2](docs/screenshots/v2.2-ui/)
 
-- Navbar berisi Home, Trending, Phones, dan Smart Finder. Pilihan ID/EN di header tersimpan di browser.
-- Compare memakai ikon HP dan dialog yang dapat dibuka dari halaman aktif. Pemilihan maksimal tiga dan tautan bagikan dipertahankan.
-- Galeri Detail menampilkan model komunitas berlisensi CC BY 4.0 secara inline setelah diklik. Kartu dan tabel memakai pratinjau lokal. Dari 75 HP, tujuh memiliki model 3D. Lisensi dan nama pembuat ketujuh model dicek pada 17 Desember 2026. [Sumber aset](src/data/models-3d.json)
-- Pratinjau Galaxy S25 FE dan S25 Ultra dirender ulang oleh tim dari model yang sama, dengan sudut belakang agar kamera terlihat.
+- Navbar berisi Home, Trending, Phones, dan Smart Finder. Pilihan ID/EN berada sebelum tombol cari di desktop, dan di baris "Bahasa" di bawah header pada mobile (5B). Pilihan tersimpan di browser.
+- Beranda memakai arah visual 9B: latar lavender, hero dalam kartu, dan panel Smart Finder bergradasi biru ke lavender, termasuk versi tema gelap. Isi panel mengikuti 8A.
+- Compare dibuka sebagai jendela di atas halaman aktif (3A). Footer berisi "Kembali ke hasil" dan "Salin tautan". Tray berisi "N dari 3 HP dipilih" dan tombol "Bandingkan N HP". Menu Compare dihapus dari navigasi.
+- Tujuh HP punya render tampak depan dan belakang yang dibuat tim dari model Sketchfab CC BY 4.0 (4A). Kartu memakai tampak belakang dan lencana 3D. Galeri Detail punya tombol Tampak depan, Tampak belakang, dan Buka viewer 3D. Lisensi dan nama pembuat ketujuh model dicek pada 17 Desember 2026. [Sumber aset](src/data/models-3d.json)
 - HP tanpa model 3D memakai foto produk GSMArena sementara (64 HP). Empat HP tanpa foto memakai ilustrasi netral. Foto GSMArena wajib dihapus setelah penilaian.
-- Panel Coba Smart Finder di hero mengikuti mockup 8A dan palet 9B. Watchlist dan bagian Kenali Kreatornya dihapus.
+- Watchlist dan bagian Kenali Kreatornya dihapus.
 - Validasi pengguna TA6 dan TA7 menunggu tim.
 
 ### Pemeriksaan V2.2
 
-- Commit `946b668` diperiksa ulang pada 17 Desember 2026: lint, typecheck, Vitest 11 tes, dan build produksi dengan kunci YouTube kosong lulus. Playwright di Microsoft Edge: 23 tes lulus dan 1 dilewati (screenshot). Pemeriksaan mencakup 360, 390, 768, 1.024, 1.440, dan 1.920 px, dua tema, peralihan bahasa, Compare, dan penempatan pemutar 3D setelah klik. Axe tidak melaporkan pelanggaran pada delapan keadaan halaman di kedua tema.
-- Pada 390 × 844, tombol Coba Smart Finder masih berada di layar pertama, tetapi hanya 13 px dari tepi bawah. Tes SRV-02 kembali memeriksa bahwa tombol terlihat penuh di layar pertama.
-- Perubahan setelah `946b668` (foto GSMArena, pratinjau S25 FE dan S25 Ultra, teks EN, tombol bahasa, tes, dan dokumen) baru diperiksa dengan lint dan typecheck. Tes otomatis ditunda sampai UI final atas keputusan tim.
+- Kode akhir V2.2 diperiksa pada 17 Desember 2026: lint, typecheck, Vitest 11 tes, dan build produksi dengan kunci YouTube kosong lulus. Playwright di Microsoft Edge: 23 tes lulus dan 1 dilewati (tes screenshot, dijalankan terpisah). Pemeriksaan mencakup 360, 390, 768, 1.024, 1.440, dan 1.920 px, dua tema, peralihan bahasa, Compare, galeri 3D, dan sasaran sentuh 44 px. Axe tidak melaporkan pelanggaran pada delapan halaman di kedua tema.
+- SRV-02: tombol Coba Smart Finder terlihat penuh di layar pertama pada 390 × 844 (775–819 px) dan 1440 × 900 (531–575 px).
 - Uji pemutar Sketchfab asli di Edge headless mengonfirmasi kanvas iPhone 18 Pro Max tampil dan merespons drag. Pengujian gerak untuk seluruh model masih terbuka.
-- Screenshot V2.2 belum diambil. Setelah UI final, jalankan `npm run test:e2e -- -g "dokumentasi screenshot V2.2"` dengan `CAPTURE_SCREENSHOTS=1`. Hasilnya tersimpan di `docs/screenshots/v2.2-ui`, dan foto GSMArena diganti ilustrasi netral agar tidak ikut tersimpan.
+- Screenshot tersimpan di [`docs/screenshots/v2.2-ui`](docs/screenshots/v2.2-ui/). Di screenshot, foto GSMArena diganti ilustrasi netral agar foto pihak ketiga tidak ikut tersimpan. Perbarui dengan `npm run test:e2e -- -g "dokumentasi screenshot V2.2"` dan `CAPTURE_SCREENSHOTS=1`.
+- Keterbatasan yang diketahui: dalam mode EN, teks bahasa Indonesia sempat tampil sekejap sebelum berganti, karena halaman dibuat statis dan pilihan bahasa hanya tersimpan di browser.
 
 ## Akses
 

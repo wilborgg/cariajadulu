@@ -13,7 +13,7 @@ export function Gallery({ phone }: { phone: Phone }) {
   const t = useCopy();
   const credit = t("Foto: GSMArena", "Photo: GSMArena");
   return <figure id="model-3d" className="gallery">
-    {model ? <Viewer3d model={model}><PhoneImage phone={phone} /></Viewer3d> :
+    {model ? <Viewer3d model={model} phone={phone} /> :
       <div className={"gallery-art" + (photo ? " gallery-photo" : "")}><PhoneImage phone={phone} /></div>}
     <figcaption>
       {model ? <>

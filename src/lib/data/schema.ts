@@ -83,6 +83,7 @@ export const curatedSchema = z.object({
 
 export const model3dSchema = z.object({
   poster: z.string().regex(/^\/images\/models\/[a-z0-9-]+\.webp$/),
+  front: z.string().regex(/^\/images\/models\/[a-z0-9-]+-front\.webp$/).optional(),
   slug: slugSchema,
   uid: z.string().regex(/^[a-f0-9]{32}$/),
   title: z.string().min(1),

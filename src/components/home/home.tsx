@@ -18,9 +18,9 @@ const needIcons = {
 export function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy">
-      <h1 id="hero-title"><Text copy={["Sebelum Beli HP,", "Before You Buy,"]} /><br /><span>Cari Aja Dulu.</span></h1>
+      <h1 id="hero-title"><Text copy={["Sebelum Beli HP,", "Find the right phone."]} /><br /><span>Cari Aja Dulu.</span></h1>
       <p><Text copy={["Temukan HP yang sedang dibahas, lihat review dari kreator favoritmu, dan pilih smartphone yang paling sesuai dengan kebutuhanmu.",
-        "Discover the phones people are talking about, watch reviews from your favorite creators, and choose one that fits your needs."]} /></p>
+        "Discover phones, read creator reviews, and choose what fits your needs."]} /></p>
       <PhoneSearch mode="hero" />
       <div className="hero-start">
         <p className="hero-start-label" id="hero-budget-label"><Text copy={["Atau mulai dari budget", "Or start with a budget"]} /></p>
@@ -31,14 +31,14 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-actions">
-        <Button asChild variant="primary"><Link href="#sedang-dibahas"><Text copy={["Lihat yang Sedang Dibahas", "See What’s Trending"]} /> <ArrowDown size={17} aria-hidden="true" /></Link></Button>
+        <Button asChild variant="primary"><Link href="#sedang-dibahas"><Text copy={["Lihat yang Sedang Dibahas", "See what’s trending"]} /> <ArrowDown size={17} aria-hidden="true" /></Link></Button>
         <OpenComparisonButton />
       </div>
     </div>
     <aside className="hero-finder" aria-labelledby="hero-finder-title">
       <span className="hero-finder-icon"><Sparkles size={25} aria-hidden="true" /></span>
-      <h2 id="hero-finder-title"><Text copy={["Belum tahu mau beli apa?", "Unsure which phone to buy?"]} /></h2>
-      <p><Text copy={["Pilih budget dan kebutuhanmu untuk menemukan HP yang cocok.", "Choose your budget and how you use your phone to find a match."]} /></p>
+      <h2 id="hero-finder-title"><Text copy={["Belum tahu mau beli HP apa?", "Not sure which phone to buy?"]} /></h2>
+      <p><Text copy={["Temukan HP sesuai budget dan kebutuhan sehari-harimu.", "Find a phone that fits your budget and everyday needs."]} /></p>
       <Button asChild variant="primary"><Link href="/smart-finder"><Text copy={["Coba Smart Finder", "Try Smart Finder"]} /><ArrowRight size={17} aria-hidden="true" /></Link></Button>
     </aside>
   </section>;

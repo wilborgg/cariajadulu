@@ -26,7 +26,7 @@ function ThemeToggle() {
     <Button size="icon" variant="ghost" aria-label={light ? t("Aktifkan tema gelap", "Switch to dark theme") : t("Aktifkan tema terang", "Switch to light theme")} onClick={() => {
       const theme = light ? "dark" : "light";
       document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f7fb" : "#0b0b0f");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f1f0fe" : "#111020");
       try { window.localStorage.setItem("cari-aja-dulu:theme", theme); } catch { /* tema berlaku pada halaman aktif */ }
     }}>
       {light ? <Moon size={19} /> : <Sun size={19} />}
@@ -56,7 +56,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", shortcut);
   }, [searchOpen]);
 
-  return (
+  return (<>
     <header className="site-header">
       <div className="wrap header-inner">
         <Brand />
@@ -66,10 +66,11 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
+          <LanguageToggle className="header-language" />
           <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
             <DialogTrigger asChild>
               <Button className="header-search" variant="ghost" aria-label={t("Buka pencarian global", "Open global search")} onClick={() => { returnFocus.current = null; }}>
-                <Search size={19} aria-hidden="true" /><span>{t("Cari HP", "Search")}</span><kbd>Ctrl/⌘ K</kbd>
+                <Search size={19} aria-hidden="true" /><span>{t("Cari HP", "Search phones")}</span><kbd>Ctrl/⌘ K</kbd>
               </Button>
             </DialogTrigger>
             <DialogContent
@@ -90,7 +91,6 @@ export function Header() {
             </DialogContent>
           </Dialog>
           <ThemeToggle />
-          <LanguageToggle />
           <div className="mobile-menu">
             <Dialog>
               <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label={t("Buka menu", "Open menu")}><Menu size={21} /></Button></DialogTrigger>
@@ -108,5 +108,9 @@ export function Header() {
         </div>
       </div>
     </header>
-  );
+    <div className="wrap language-row">
+      <span id="language-row-label">{t("Bahasa", "Language")}</span>
+      <LanguageToggle labelledBy="language-row-label" />
+    </div>
+  </>);
 }

@@ -72,6 +72,8 @@ Rencana 0: 1 → 2 → 3 → 4. *Jika* Detail tidak memiliki review, buka Trendi
 
 Rencana 0: 1 → 2 → 3 → 4 (opsional) → 5 (bila perlu) → 6 (opsional). *Jika* sudah ada tiga kandidat, hapus satu sebelum menambah. Sistem memberi feedback batas tiga HP.
 
+Catatan V2.2: Compare tidak lagi punya halaman dan menu sendiri. Compare dibuka sebagai jendela dari tombol "Bandingkan N HP" di tray, tombol "Bandingkan HP" di Beranda, atau tautan bagikan. Form "Tambah smartphone" ada di dalam jendela selama pilihan belum tiga.
+
 ## HTA 5 · Mendapat rekomendasi
 
 0. Mendapat rekomendasi dari Smart Finder

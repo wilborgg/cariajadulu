@@ -9,7 +9,8 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/apple-iphone-18-pro-max.webp"
+    "poster": "/images/models/apple-iphone-18-pro-max-preview.webp",
+    "front": "/images/models/apple-iphone-18-pro-max-front.webp"
   },
   {
     "slug": "apple-iphone-16",
@@ -21,7 +22,8 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/apple-iphone-16.webp"
+    "poster": "/images/models/apple-iphone-16-preview.webp",
+    "front": "/images/models/apple-iphone-16-front.webp"
   },
   {
     "slug": "apple-iphone-17-pro",
@@ -33,7 +35,8 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/apple-iphone-17-pro.webp"
+    "poster": "/images/models/apple-iphone-17-pro-preview.webp",
+    "front": "/images/models/apple-iphone-17-pro-front.webp"
   },
   {
     "slug": "samsung-galaxy-s25",
@@ -45,7 +48,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/samsung-galaxy-s25.webp"
+    "poster": "/images/models/samsung-galaxy-s25-preview.webp"
   },
   {
     "slug": "samsung-galaxy-s25-fe",
@@ -57,7 +60,8 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/samsung-galaxy-s25-fe.webp"
+    "poster": "/images/models/samsung-galaxy-s25-fe-preview.webp",
+    "front": "/images/models/samsung-galaxy-s25-fe-front.webp"
   },
   {
     "slug": "samsung-galaxy-s25-ultra",
@@ -69,7 +73,8 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/samsung-galaxy-s25-ultra.webp"
+    "poster": "/images/models/samsung-galaxy-s25-ultra-preview.webp",
+    "front": "/images/models/samsung-galaxy-s25-ultra-front.webp"
   },
   {
     "slug": "samsung-galaxy-s26-ultra",
@@ -81,6 +86,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "checkedAt": "2026-12-17",
-    "poster": "/images/models/samsung-galaxy-s26-ultra.webp"
+    "poster": "/images/models/samsung-galaxy-s26-ultra-preview.webp",
+    "front": "/images/models/samsung-galaxy-s26-ultra-front.webp"
   }
 ]

@@ -13,7 +13,7 @@ export default function Home() {
   return <div className="wrap home">
     <Hero />
     <section className="section review-section" id="sedang-dibahas">
-      <SectionHeader title={["Sedang Dibahas Kreator", "Trending with Creators"]} href="/trending" action={["Lihat semua ulasan", "See all reviews"]} />
+      <SectionHeader title={["Sedang Dibahas Kreator", "What creators are discussing"]} href="/trending" action={["Lihat semua ulasan", "See all reviews"]} />
       <Suspense fallback={<div className="skeleton review-skeleton" role="status"><Text copy={["Memuat ulasan kreator…", "Loading creator reviews…"]} /></div>}><HomeReviews /></Suspense>
     </section>
     <RecommendationShelf />
