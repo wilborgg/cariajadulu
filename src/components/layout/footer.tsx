@@ -23,7 +23,7 @@ export function Footer() {
           </div>
         </nav>
       </div>
-      <div className="wrap footer-bottom"><span>Cari Aja Dulu</span><span><Text copy={["Proyek Human and Computer Interaction · BINUS University", "Human and Computer Interaction project · BINUS University"]} /></span></div>
+      <div className="wrap footer-bottom"><span>Cari Aja Dulu</span></div>
     </footer>
   );
 }

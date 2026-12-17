@@ -71,28 +71,31 @@ test("Compare menegakkan batas tiga, dapat dibagikan, dan membuang pilihan", asy
   const dialog = page.getByRole("dialog", { name: "Bandingkan HP" });
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(/\/explore$/);
-  const add = page.getByRole("button", { name: "Tambah", exact: true });
-  for (const slug of ["poco-x7-pro-5g", "apple-iphone-16e", "samsung-galaxy-a26-5g", "tecno-pova-7"]) {
-    await page.getByLabel("Tambah smartphone").selectOption(slug);
-    await add.click();
+  for (const slug of ["poco-x7-pro-5g", "apple-iphone-16e", "samsung-galaxy-a26-5g"]) {
+    await dialog.getByLabel("Tambah smartphone").selectOption(slug);
+    await dialog.getByRole("button", { name: "Tambah", exact: true }).click();
   }
-  await expect(dialog.getByRole("status")).toContainText("maksimal tiga HP");
-  await expect(page.getByText("3 dari 3 HP dipilih")).toBeVisible();
-  await page.getByLabel("Tampilkan perbedaan saja").check();
-  await expect(page.getByRole("table")).toBeVisible();
-  await page.getByRole("button", { name: "Salin tautan" }).click();
+  await expect(dialog.getByText("3 dari 3 HP dipilih")).toBeVisible();
+  await expect(dialog.getByLabel("Tambah smartphone")).toHaveCount(0);
+  await dialog.getByLabel("Tampilkan perbedaan saja").check();
+  await expect(dialog.getByRole("table")).toBeVisible();
+  await dialog.getByRole("button", { name: "Salin tautan" }).click();
   const shared = await page.evaluate(() => navigator.clipboard.readText());
   expect(shared).toContain("phones=poco-x7-pro-5g,apple-iphone-16e,samsung-galaxy-a26-5g");
-  await page.keyboard.press("Escape");
+  await dialog.getByRole("button", { name: "Kembali ke hasil" }).click();
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
+  await expect(page.locator(".compare-tray")).toContainText("3 dari 3 HP dipilih");
+  await page.locator('.phone-actions button[aria-pressed="false"]').first().click();
+  await expect(page.locator(".toast")).toContainText("Compare memuat maksimal tiga HP. Hapus satu pilihan untuk melanjutkan.");
   const tab = await context.newPage();
   await tab.goto(shared);
-  await expect(tab.getByText("3 dari 3 HP dipilih")).toBeVisible();
-  await tab.getByRole("button", { name: "Hapus Apple iPhone 16e" }).click();
-  await expect(tab.getByText("2 dari 3 HP dipilih")).toBeVisible();
-  await tab.getByRole("button", { name: "Kosongkan", exact: true }).click();
-  await expect(tab.getByRole("heading", { name: "Belum ada HP yang dipilih" })).toBeVisible();
+  const sharedDialog = tab.getByRole("dialog", { name: "Bandingkan HP" });
+  await expect(sharedDialog.getByText("3 dari 3 HP dipilih")).toBeVisible();
+  await sharedDialog.getByRole("button", { name: "Hapus Apple iPhone 16e" }).click();
+  await expect(sharedDialog.getByText("2 dari 3 HP dipilih")).toBeVisible();
+  for (const name of ["Hapus POCO X7 Pro 5G", "Hapus Samsung Galaxy A26 5G"]) await sharedDialog.getByRole("button", { name }).click();
+  await expect(sharedDialog.getByRole("heading", { name: "Belum ada HP yang dipilih" })).toBeVisible();
 });
 
 test("Smart Finder dapat dibalik, memberi alasan, lalu kandidat dapat dibandingkan", async ({ page }) => {
@@ -109,7 +112,7 @@ test("Smart Finder dapat dibalik, memberi alasan, lalu kandidat dapat dibandingk
   await expect(page.getByRole("heading", { name: "Rekomendasi untukmu" })).toBeVisible();
   await expect(page.getByText("Sesuai merek pilihanmu").first()).toBeVisible();
   await page.getByRole("button", { name: "Bandingkan POCO M7 Pro 5G" }).click();
-  await page.getByRole("button", { name: "Buka Compare" }).click();
+  await page.getByRole("button", { name: "Bandingkan 1 HP" }).click();
   await expect(page.getByRole("dialog")).toContainText("POCO M7 Pro 5G");
   await expect(page).toHaveURL(/smart-finder$/);
 });
@@ -212,22 +215,23 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await expect(gallery.locator("iframe")).toHaveCount(0);
   await expect(gallery.getByRole("link", { name: "Ranguel" })).toHaveAttribute("href", "https://sketchfab.com/Ranguel");
   await expect(gallery.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
-  await gallery.getByRole("button", { name: "Lihat 3D" }).click();
+  await gallery.getByRole("button", { name: "Buka viewer 3D" }).click();
   await expect(gallery.locator("iframe")).toHaveAttribute("src", /sketchfab.com.*dnt=1/);
   await expect(page).toHaveURL(/iphone-18-pro-max$/);
-  await gallery.getByRole("button", { name: "Tutup model 3D" }).click();
+  await gallery.getByRole("button", { name: "Tutup viewer 3D" }).click();
   await expect(gallery.locator("iframe")).toHaveCount(0);
   await page.goto("/phones/poco-x7-pro-5g");
+  await expect(gallery.getByRole("img", { name: "Foto produk POCO X7 Pro 5G" })).toBeVisible();
+  await expect(gallery.getByRole("button", { name: "Buka viewer 3D" })).toHaveCount(0);
+  await page.goto("/phones/samsung-galaxy-z-fold8");
   await expect(gallery).toContainText("Ilustrasi netral");
-  await expect(gallery.getByRole("button", { name: "Lihat 3D" })).toHaveCount(0);
 });
 
-test("ID dan EN tersimpan lintas halaman, termasuk Beranda", async ({ page }) => {
-  await page.goto("/explore");
-  await page.getByRole("button", { name: "English", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Home" }).click();
-  await expect(page.getByRole("link", { name: "Find the right phone" })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("link", { name: "Find the right phone" })).toBeVisible();
+test("navigasi Beranda dan halaman utama tetap tersedia", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Website utama" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await page.getByRole("link", { name: "Website utama", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Bahasa" })).toHaveCount(0);
 });

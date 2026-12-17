@@ -38,6 +38,15 @@ export const phoneSchema = z.object({
   }),
   specSource: sourceSchema,
   needs: z.array(z.enum(needKeys)),
+  image: z.object({
+    src: z.union([
+      z.string().regex(/^\/images\/[a-z0-9/-]+\.(svg|webp)$/),
+      z.string().regex(/^https:\/\/fdn2\.gsmarena\.com\/vv\/bigpic\/[a-z0-9._-]+\.jpg$/),
+    ]),
+    alt: z.string().min(1),
+    credit: z.string().min(1),
+    sourceUrl: z.url({ protocol: /^https$/, hostname: /^www\.gsmarena\.com$/ }).optional(),
+  }),
   dataStatus: z.enum(["terverifikasi", "perlu verifikasi", "contoh"]),
 }).refine(({ priceIdr, priceSource }) => (priceIdr === null) === (priceSource === null), {
   message: "Harga terisi harus disertai sumber.",
@@ -74,6 +83,7 @@ export const curatedSchema = z.object({
 
 export const model3dSchema = z.object({
   poster: z.string().regex(/^\/images\/models\/[a-z0-9-]+\.webp$/),
+  front: z.string().regex(/^\/images\/models\/[a-z0-9-]+-front\.webp$/).optional(),
   slug: slugSchema,
   uid: z.string().regex(/^[a-f0-9]{32}$/),
   title: z.string().min(1),

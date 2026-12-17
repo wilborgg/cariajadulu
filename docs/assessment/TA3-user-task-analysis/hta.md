@@ -72,6 +72,8 @@ Rencana 0: 1 → 2 → 3 → 4. *Jika* Detail tidak memiliki review, buka Trendi
 
 Rencana 0: 1 → 2 → 3 → 4 (opsional) → 5 (bila perlu) → 6 (opsional). *Jika* sudah ada tiga kandidat, hapus satu sebelum menambah. Sistem memberi feedback batas tiga HP.
 
+Catatan V2.2: Compare tidak lagi punya halaman dan menu sendiri. Compare dibuka sebagai jendela dari tombol "Bandingkan N HP" di tray, tombol "Bandingkan HP" di Beranda, atau tautan bagikan. Form "Tambah smartphone" ada di dalam jendela selama pilihan belum tiga.
+
 ## HTA 5 · Mendapat rekomendasi
 
 0. Mendapat rekomendasi dari Smart Finder
@@ -95,3 +97,5 @@ Catatan survei: di V2, Smart Finder hanya dapat dibuka dari navigasi dan footer 
    4. Hapus HP yang tidak diperlukan
 
 Rencana 0: 1 → 2 → 3 → 4 (opsional). *Jika* salah menghapus, pilih "Urungkan" pada notifikasi. Watchlist hanya tersimpan di browser yang sama.
+
+Catatan V2.2: Watchlist dihapus atas keputusan tim (17 Desember 2026), jadi HTA 6 hanya berlaku sampai V2.1. Di V2.2, pilihan Compare (maksimal tiga HP) tetap tersimpan di browser.

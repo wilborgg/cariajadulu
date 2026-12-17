@@ -36,7 +36,7 @@ export const englishBudgets: Record<Budget, string> = {
   "5-8": "Rp5–8 million", "8-12": "Rp8–12 million", "over-12": "Over Rp12 million",
 };
 export const englishShortBudgets: Record<Budget, string> = {
-  "under-2": "< Rp2m", "2-3": "Rp2–3m", "3-5": "Rp3–5m", "5-8": "Rp5–8m", "8-12": "Rp8–12m", "over-12": "> Rp12m",
+  "under-2": "< Rp2 million", "2-3": "Rp2–3 million", "3-5": "Rp3–5 million", "5-8": "Rp5–8 million", "8-12": "Rp8–12 million", "over-12": "> Rp12 million",
 };
 
 const intlLocale = (locale: Locale) => locale === "id" ? "id-ID" : "en-GB";
@@ -50,11 +50,6 @@ export const formatTime = (value: string, locale: Locale = "id") =>
   new Intl.DateTimeFormat(intlLocale(locale), {
     dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta",
   }).format(new Date(value)) + " WIB";
-
-export function dataStatusLabel(status: Phone["dataStatus"], locale: Locale) {
-  if (locale === "id") return status;
-  return ({ terverifikasi: "Verified", "perlu verifikasi": "Needs verification", contoh: "Sample" })[status] ?? status;
-}
 
 const priceNoteTerms = [
   ["Harga normal toko resmi; varian tidak dirinci pada harga tampil", "Regular official store price. The listing does not specify a variant."],

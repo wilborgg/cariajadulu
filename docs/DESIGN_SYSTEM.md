@@ -1,15 +1,21 @@
 # Design system Cari Aja Dulu
 
+## Rilis Beranda Motion Nav · 17 Desember 2026 WIB
+
+Beranda memakai referensi HTML Motion Nav yang diberikan tim sebagai sumber visual: logo, komposisi hero, latar diagonal, warna gelap `#171329` dan aksen `#a9a9ff`, studio model 3D, kartu koleksi, dan indikator navigasi bergerak. Gaya diterapkan lewat `reference-home.css` yang dibatasi pada Beranda. Halaman aplikasi lain menggunakan `motion-theme.css` di atas sistem komponen yang ada. Tema gelap menjadi default pada rilis ini; preferensi tersimpan di browser. Efek gerak menghormati reduced motion. Model 3D memakai tujuh model komunitas yang lisensinya tercatat di `src/data/models-3d.json`; pratinjau kartu dimuat ketika dipilih.
+
+Bagian berikut mendokumentasikan V2 dan V2.2 secara historis.
+
 Prototype V2 memakai hierarki editorial untuk discovery dan komponen yang lebih padat untuk katalog, filter, dan tabel. Satu warna aksen menandai kontrol utama, tautan, dan keadaan terpilih. Label dan bentuk tetap memberi petunjuk saat warna sulit dibedakan.
 
-Tema terang menjadi default sejak V2.1. Pilihan tema dan bahasa disimpan di browser. V2.2 memakai panel Smart Finder bernuansa biru-lavender, navigasi ringkas, dan dialog Compare. Airform menjadi referensi ruang dan komposisi bersih. Panel fitur Nexbit menjadi referensi aksen lembut dan tombol utama. Mockup disetujui dengan opsi 3A, 4A, 5B, 8A, dan 9B. [Airform](https://airform.space/) · [Nexbit](https://nexbit-temlis.webflow.io/)
+Tema terang menjadi default sejak V2.1. Pilihan tema disimpan di browser. V2.2 mengikuti mockup yang disetujui tim dengan opsi 3A, 4A, 5B, 8A, dan 9B. Pilihan bahasa dari 5B kemudian dihapus atas keputusan tim, sehingga situs hanya berbahasa Indonesia. Arah visual 9B mengambil bidang warna dan kartu bersudut besar dari Nexbit: latar halaman lavender, hero dibungkus kartu, dan panel Smart Finder bergradasi biru ke lavender. Airform menjadi referensi ruang yang lapang dan render produk yang bersih. [Airform](https://airform.space/) · [Nexbit](https://nexbit-temlis.webflow.io/)
 
 ## Identitas dan warna
 
 | Token | Gelap | Terang · default sejak V2.1 | Penggunaan |
 | --- | --- | --- | --- |
-| Background | `#0b0b0f` | `#f7f7fb` | Kanvas halaman |
-| Surface | `#131319` | `#ffffff` | Kartu, dialog, field |
+| Background (V2.2) | `#111020` | `#f1f0fe` | Kanvas halaman dan header |
+| Surface (V2.2) | `#1a162d` | `#ffffff` | Kartu, dialog, field, kartu hero |
 | Raised | `#1b1b24` | `#eeedf8` | Header tabel, toast, tampilan hover |
 | Border | `#2d2e3c` | `#d8d7e5` | Pembatas dan kelompok |
 | Control edge | `#747487` | `#77758e` | Batas kontrol yang perlu terlihat |
@@ -25,8 +31,9 @@ Mark menggabungkan outline smartphone dan lensa pencarian. Aset mencakup [logo u
 - Geist Sans disajikan lokal lewat paket Geist. Heading memakai tracking rapat dan skala cair. Teks isi menggunakan 16 px, dan input menggunakan 16 px agar tetap mudah dibaca pada perangkat sentuh.
 - Sejak V2.1, judul halaman alat (Explore, Smart Finder, dan lainnya) memakai skala `clamp(2.25rem, 4.2vw, 3.6rem)` sehingga tidak lebih besar dari headline Beranda.
 - Ritme menggunakan interval 4–8 px untuk jarak kontrol, 12–16 px untuk isi kartu, dan jarak antarbagian yang menyesuaikan viewport. Lebar maksimum konten sekitar 1.408 px termasuk gutter. Fokus dan safe-area inset mengikuti konteks kontrol.
-- Panel Smart Finder mengambil ruang yang sebelumnya diisi ilustrasi di hero. Latar panel `#e9eaff` pada tema terang dan `#1c1c38` pada tema gelap. Thumbnail ulasan berasal dari YouTube.
-- Kartu HP, galeri Detail, dan Compare menggunakan pratinjau model komunitas CC BY 4.0 atau ilustrasi netral yang berlabel. Kredit berisi judul, pembuat, sumber dan lisensi. Pratinjau dikonversi ke WebP. Model diputar di galeri Detail setelah pengguna memilih Lihat 3D.
+- Panel Smart Finder mengambil ruang yang sebelumnya diisi ilustrasi di hero. Panel bergradasi `#cedcff` ke `#efe6ff` pada tema terang dan `#382c6e` ke `#22223e` pada tema gelap. Hero dibungkus kartu Surface bersudut 1,5 rem. Thumbnail ulasan berasal dari YouTube.
+- Kartu HP, galeri Detail, dan Compare menggunakan render model komunitas CC BY 4.0 untuk tujuh HP. Tim merender tampak depan dan belakang dari model Sketchfab dengan latar transparan, sehingga gambar menyatu dengan tema terang dan gelap. Kartu memakai tampak belakang, label "Pratinjau model 3D", dan lencana 3D. Galaxy S25 memakai satu render karena modelnya sudah menampilkan depan dan belakang. Kredit berisi judul, pembuat, sumber, dan lisensi.
+- HP tanpa model 3D memakai foto produk dari GSMArena di atas latar putih dengan label "Foto: GSMArena". Foto dimuat langsung dari server GSMArena, dipakai sementara untuk keperluan tugas, dan tidak disimpan di repository. HP yang belum punya model 3D maupun foto memakai ilustrasi netral berlabel.
 - Lucide memberi ikon pencarian, compare, filter, menu, dan kebutuhan. Kontrol ikon mendapat nama aksesibel, sementara ikon pendamping mengikuti label teks. Sejak V2.1, panah kanan menandai navigasi di dalam situs dan panah serong ke kanan atas hanya dipakai untuk tautan eksternal.
 
 ## Komponen dan interaction states
@@ -35,13 +42,12 @@ Mark menggabungkan outline smartphone dan lensa pencarian. Aset mencakup [logo u
 | --- | --- | --- |
 | Button dan dialog shadcn/ui | Primary, secondary, ghost, hover, pressed, disabled, focus-visible. Radix Dialog mengelola fokus dan Escape untuk pencarian, menu, filter, dan Compare. | [Button](../src/components/ui/button.tsx), [Dialog](../src/components/ui/dialog.tsx) |
 | Pencarian | Saran desktop/mobile, Arrow Up/Down dan Enter, pencarian terakhir, shortcut Ctrl/⌘ K dan filter kosong. | [PhoneSearch](../src/components/phone/search.tsx) |
-| Kartu HP | Brand, harga referensi, status data, key specs, tombol Detail, dan ikon HP untuk Compare. Ikon punya nama aksesibel serta status `aria-pressed`. Tanggal harga tampil di bawah harga, chipset punya baris sendiri. | [PhoneCard](../src/components/phone/card.tsx), [PhoneActions](../src/components/phone/actions.tsx) |
+| Kartu HP | Brand, harga referensi, key specs, tombol Detail, dan ikon HP untuk Compare. Ikon punya nama aksesibel serta status `aria-pressed`. Tanggal harga tampil di bawah harga, chipset punya baris sendiri. | [PhoneCard](../src/components/phone/card.tsx), [PhoneActions](../src/components/phone/actions.tsx) |
 | Budget dan Smart Finder di hero | Grid 3 × 2 tautan budget tetap dekat pencarian. Panel Smart Finder berisi satu ajakan dengan judul, teks singkat, dan tombol. Panel menempati kolom kedua pada desktop dan tampil di bawah pencarian serta aksi pada mobile. | [Hero](../src/components/home/home.tsx) |
-| Bahasa | Pilihan ID/EN selalu tersedia di header. Saat dipilih, bahasa tampilan dan atribut `lang` berubah. Pilihan bertahan setelah muat ulang. Sumber eksternal dan istilah teknis dari produsen mempertahankan teks sumber. | [Pemilih bahasa](../src/components/layout/locale.tsx) |
 | Rekomendasi (V2.1) | Menggantikan Sorotan Tim di posisi ketiga Beranda. Dua belas tombol kategori harga dengan `aria-pressed`, digeser horizontal di mobile. Pilihan utama tampil sebagai kartu HP, sedangkan alternatif dan HP yang disinggung tampil sebagai daftar ringkas berlabel peran. | [RecommendationShelf](../src/components/home/recommendations.tsx) |
-| Model 3D | Pemutar Sketchfab dibuat setelah tombol Lihat 3D ditekan. Tombol tutup mengembalikan pratinjau. Kredit aset, lisensi, dan label model komunitas mengikuti galeri. | [Galeri](../src/components/phone/gallery.tsx), [Viewer 3D](../src/components/phone/viewer-3d.tsx), [Sumber model](../src/data/models-3d.json) |
+| Model 3D | Galeri menampilkan render tampak depan lebih dulu, dengan tombol Tampak depan dan Tampak belakang (`aria-pressed`). Pemutar Sketchfab baru dibuat setelah Buka viewer 3D ditekan, dan Tutup viewer 3D mengembalikan render. Kredit aset, lisensi, dan label model komunitas mengikuti galeri. | [Galeri](../src/components/phone/gallery.tsx), [Viewer 3D](../src/components/phone/viewer-3d.tsx), [Sumber model](../src/data/models-3d.json) |
 | Review | Featured, compact, status sumber, tanggal, filter, dan empty state. Data kurasi diberi label dan tanggal. | [ReviewShelf](../src/components/home/reviews.tsx) |
-| Compare | Dialog desktop dan sheet bawah pada mobile. Batas tiga HP. Tabel punya scroll horizontal terisolasi dan label baris melekat. Escape menutup dialog dan fokus kembali ke pemicu. Tautan membuka pilihan yang dibagikan di atas katalog. | [Dialog Compare](../src/components/compare/overlay.tsx), [Tabel Compare](../src/components/compare/compare.tsx) |
+| Compare | Dialog desktop dan sheet bawah pada mobile (3A). Baris atas berisi jumlah terpilih dan "Tampilkan perbedaan saja". Footer melekat berisi "Kembali ke hasil" dan "Salin tautan". Form "Tambah smartphone" hanya muncul selama pilihan belum tiga. Tiap kolom punya tombol hapus. Escape menutup dialog dan fokus kembali ke pemicu. Tray berisi "N dari 3 HP dipilih" dan tombol "Bandingkan N HP". | [Dialog Compare](../src/components/compare/overlay.tsx), [Tabel Compare](../src/components/compare/compare.tsx) |
 | Finder | Progres, pilihan yang tetap ada ketika kembali, kontrol yang mendapat fokus setelah berpindah langkah, dan alasan rekomendasi. V2.1: bilah progres memakai token tema dengan `role="progressbar"`, lebarnya beranimasi, dan judul serta isi langkah masuk dengan geser-pudar sesuai arah. | [Finder](../src/components/finder/finder.tsx) |
 | Feedback | Toast konfirmasi untuk perubahan pilihan kartu. Dialog Compare menampilkan pesan yang dapat dibaca pembaca layar di dalam dialog. Tray Compare masuk dan keluar dengan geser-pudar. | [Providers](../src/components/layout/providers.tsx), [Compare](../src/components/compare/compare.tsx) |
 | Explore (V2.1) | Urutan filter: Rentang budget, Budget maksimal, Merek, Kebutuhan, lalu filter spesifikasi. Urutan default "Nama A–Z" menaruh HP tanpa harga di akhir. Setelah filter berubah, kartu masuk bertahap dan chip filter aktif muncul atau hilang dengan animasi. | [Explore](../src/components/phone/explore.tsx), [filter](../src/lib/data/filters.ts) |

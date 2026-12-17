@@ -59,7 +59,7 @@ export function PhoneSearch({ mode = "inline", initial = "", onNavigate, onQuery
         <label htmlFor={id} className="sr-only">{t("Nama HP", "Phone name")}</label>
         <input id={id} role="combobox" aria-expanded={expanded} aria-controls={expanded ? id + "-options" : undefined}
           aria-autocomplete="list" aria-activedescendant={expanded && active >= 0 ? id + "-" + active : undefined}
-          placeholder={t("Mau cari HP apa hari ini?", "What phone are you looking for?")} autoComplete="off" maxLength={100} enterKeyHint="search"
+          placeholder={t("Mau cari HP apa hari ini?", "Search for a phone")} autoComplete="off" maxLength={100} enterKeyHint="search"
           data-dialog-search={mode === "dialog" || undefined} value={query}
           onChange={(event) => { setQuery(event.target.value); setFocused(true); setActive(-1); }}
           onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); setActive(-1); }} onKeyDown={onKeys} />

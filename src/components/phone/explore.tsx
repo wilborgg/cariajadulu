@@ -47,7 +47,7 @@ function FilterForm({ filters, onApply, onReset }: { filters: Filters; onApply: 
   return (
     <form className="filter-form" onSubmit={submit}>
       {renderFilter(options[0])}
-      <label className="field">Budget maksimal (Rp)
+      <label className="field">{t("Budget maksimal (Rp)", "Maximum budget (Rp)")}
         <input name="maxPrice" type="number" min={1} max={100000000} step={1} inputMode="numeric" placeholder={t("Mis. 3000000", "e.g. 3000000")} defaultValue={filters.maxPrice ?? ""} />
       </label>
       {options.slice(1, 3).map(renderFilter)}
@@ -113,7 +113,7 @@ export function ExploreCatalog() {
         <h2 className="sr-only">{t("Hasil katalog", "Catalog results")}</h2>
         <div className="catalog-toolbar">
           <PhoneSearch key={filters.q ?? ""} initial={filters.q} onQuery={(q) => replace({ q })} />
-          <label className="field">Urutkan
+          <label className="field">{t("Urutkan", "Sort by")}
             <select value={filters.sort} onChange={(event) => replace({ sort: parseFilters({ get: () => event.target.value }).sort })}>
               <option value="name">{t("Nama A–Z", "Name A–Z")}</option><option value="price-asc">{t("Harga terendah", "Lowest price")}</option>
               <option value="price-desc">{t("Harga tertinggi", "Highest price")}</option><option value="newest">{t("Rilis terbaru", "Newest release")}</option>

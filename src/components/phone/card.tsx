@@ -2,24 +2,38 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Battery, Cpu, HardDrive } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Battery, Box, Cpu, HardDrive } from "lucide-react";
 import type { Model3d, Phone } from "@/lib/data/schema";
 import { getModel3d } from "@/lib/data/catalog";
-import { dataStatusLabel, formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
+import { formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
 import { useCopy, useLocale } from "@/components/layout/locale";
 import type { Locale } from "@/lib/i18n";
 import { PhoneActions } from "./actions";
 import { Button } from "@/components/ui/button";
 
+// Foto GSMArena hanya dipakai untuk HP yang belum punya model 3D, dan dihapus setelah penilaian.
+export const isPhoto = (phone: Phone) => !getModel3d(phone.slug) && phone.image.src.startsWith("https://");
+
 export const imageLabel = (phone: Phone, locale: Locale) => getModel3d(phone.slug)
   ? (locale === "id" ? "Pratinjau model 3D" : "3D model preview")
-  : (locale === "id" ? "Ilustrasi netral · 3D belum tersedia" : "Generic illustration · 3D unavailable");
+  : isPhoto(phone)
+    ? (locale === "id" ? "Foto: GSMArena" : "Photo: GSMArena")
+    : (locale === "id" ? "Ilustrasi netral · 3D belum tersedia" : "Generic illustration · 3D unavailable");
 
-export function PhoneImage({ phone }: { phone: Phone }) {
+export function PhoneImage({ phone, view = "back" }: { phone: Phone; view?: "front" | "back" }) {
   const model = getModel3d(phone.slug);
   const locale = useLocale();
-  return <Image src={model?.poster ?? "/images/phone-neutral.svg"} alt={imageLabel(phone, locale) + (model ? " · " + phone.name : "")}
-    width={480} height={360} sizes="(min-width: 1024px) 400px, 85vw" />;
+  if (isPhoto(phone)) {
+    return <Image src={phone.image.src} alt={locale === "id" ? phone.image.alt : "Product photo of " + phone.name}
+      width={160} height={212} unoptimized data-photo="" />;
+  }
+  if (model) {
+    const front = view === "front" && model.front;
+    const side = !model.front ? "" : front ? (locale === "id" ? " · tampak depan" : " · front view") : (locale === "id" ? " · tampak belakang" : " · back view");
+    return <Image src={front ? model.front! : model.poster} alt={imageLabel(phone, locale) + " · " + phone.name + side}
+      width={480} height={640} sizes="(min-width: 1024px) 400px, 85vw" data-render="" />;
+  }
+  return <Image src="/images/phone-neutral.svg" alt={imageLabel(phone, locale)} width={480} height={360} sizes="(min-width: 1024px) 400px, 85vw" />;
 }
 
 export function ModelCredit({ model }: { model: Model3d }) {
@@ -60,12 +74,13 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
   const locale = useLocale();
   const model = getModel3d(phone.slug);
   return <article className="phone-card">
-    <Link className="phone-art" href={"/phones/" + phone.slug} tabIndex={-1} aria-hidden="true">
+    <Link className={"phone-art" + (isPhoto(phone) ? " phone-art-photo" : "")} href={"/phones/" + phone.slug} tabIndex={-1} aria-hidden="true">
       <PhoneImage phone={phone} />
-      <span>{imageLabel(phone, locale)}</span>
+      {model && <span className="art-badge"><Box size={14} aria-hidden="true" />3D</span>}
+      <span className="art-label">{imageLabel(phone, locale)}</span>
     </Link>
     <div className="phone-body">
-      <div className="phone-card-meta"><span>{phone.brand}</span><span>{dataStatusLabel(phone.dataStatus, locale)}</span></div>
+      <div className="phone-card-meta"><span>{phone.brand}</span></div>
       <h3><Link href={"/phones/" + phone.slug}>{phone.name}</Link></h3>
       <PhonePrice phone={phone} />
       {phone.specs.chipset && <p className="card-chipset"><Cpu size={15} aria-hidden="true" />{phone.specs.chipset}</p>}

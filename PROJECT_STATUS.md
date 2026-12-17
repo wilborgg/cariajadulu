@@ -1,25 +1,33 @@
 # Status proyek Cari Aja Dulu
 
-Pembaruan 17 Desember 2026 WIB. **V2.2 tersedia lokal untuk peninjauan tim.**
+Pembaruan 17 Desember 2026 WIB. **Beranda bergaya Motion Nav dirilis dari branch `codex/reference-home-production` ke `main`.** Bagian V2.1, V2.2, dan Fase 2 di bawah mencatat bukti historis masing-masing versi.
 
-**V2.1 · polesan dan SRV-01 sampai SRV-04** selesai di branch `feat/v2.1-polish` dan menunggu merge ke `main`. Production masih menjalankan Prototype V2 sampai branch tersebut di-merge. V2.1 tidak diberi tag. Bagian V2.1 dan Fase 2 mencatat bukti historis masing-masing versi.
+## Beranda Motion Nav · rilis terbaru
 
-## V2.2 · branch codex/v2.2-ui
+- Beranda mengikuti referensi HTML yang diberikan tim: identitas visual, tema gelap, navigasi dengan indikator bergerak, hero, studio Sketchfab, koleksi 3D, dan tata letak responsif. Tujuh model berlisensi yang sudah tercatat digunakan; katalog utama tetap memuat 75 HP.
+- Tautan **Website utama** membuka Explore. Trending, Smart Finder, Compare, pencarian global, serta halaman detail tetap tersedia dalam aplikasi Next.js. Perbaikan katalog dan galeri dari `main` sebelum rilis ikut digabung.
+- Pemeriksaan pada 17 Desember 2026 WIB: lint, typecheck, 11 tes unit, dan build produksi tanpa kunci YouTube lulus. Playwright Edge: 24 skenario lulus dan satu skenario screenshot dilewati; mencakup enam lebar viewport, dua tema, aksesibilitas, dan alur utama.
 
-Pembaruan 17 Desember 2026 WIB. Revisi lokal dari `feat/v2.1-polish` (`f6c217f`) setelah persetujuan mockup. [Riwayat revisi](docs/REVISION_HISTORY.md) · [Desain V2.2](docs/DESIGN_SYSTEM.md)
+## V2.2 · branch feat/v2.2-ui
 
-- Navbar berisi Home, Trending, Phones, dan Smart Finder. Pilihan ID/EN di header tersimpan di browser.
-- Compare memakai ikon HP dan dialog yang dapat dibuka dari halaman aktif. Pemilihan maksimal tiga dan tautan bagikan dipertahankan.
-- Galeri Detail menampilkan model komunitas berlisensi CC BY 4.0 secara inline setelah diklik. Kartu dan tabel memakai pratinjau lokal. Dari 75 HP, tujuh memiliki model terverifikasi dan 68 memakai ilustrasi netral. [Sumber aset](src/data/models-3d.json)
-- Panel Coba Smart Finder di hero mengikuti mockup 8A dan palet 9B. Watchlist dan bagian Kenali Kreatornya dihapus.
+Pembaruan 17 Desember 2026 WIB. Revisi dari `feat/v2.1-polish` (`f6c217f`) yang mengikuti mockup pilihan tim (3A, 4A, 5B, 8A, dan 9B), lalu dirapikan berdasarkan tinjauan tim. Branch ini belum di-merge dan tidak diberi tag. [Riwayat revisi](docs/REVISION_HISTORY.md) · [Desain V2.2](docs/DESIGN_SYSTEM.md) · [Screenshot V2.2](docs/screenshots/v2.2-ui/)
+
+- Navbar berisi Home, Trending, Phones, dan Smart Finder. Pilihan bahasa Inggris dari mockup 5B sempat dibuat, lalu dihapus atas keputusan tim, sehingga situs hanya berbahasa Indonesia.
+- Label status data "perlu verifikasi" disembunyikan sementara dari kartu dan Detail atas keputusan tim. Nilai `dataStatus` di katalog tetap tersimpan.
+- Teks "Proyek Human and Computer Interaction · BINUS University" di footer dihapus atas keputusan tim. Konteks proyek tetap ada di halaman Tentang Kami.
+- Beranda memakai arah visual 9B: latar lavender, hero dalam kartu, dan panel Smart Finder bergradasi biru ke lavender, termasuk versi tema gelap. Isi panel mengikuti 8A.
+- Compare dibuka sebagai jendela di atas halaman aktif (3A). Footer berisi "Kembali ke hasil" dan "Salin tautan". Tray berisi "N dari 3 HP dipilih" dan tombol "Bandingkan N HP". Menu Compare dihapus dari navigasi.
+- Tujuh HP punya render tampak depan dan belakang yang dibuat tim dari model Sketchfab CC BY 4.0 (4A). Kartu memakai tampak belakang dan lencana 3D. Galeri Detail punya tombol Tampak depan, Tampak belakang, dan Buka viewer 3D. Lisensi dan nama pembuat ketujuh model dicek pada 17 Desember 2026. [Sumber aset](src/data/models-3d.json)
+- HP tanpa model 3D memakai foto produk GSMArena sementara (64 HP). Empat HP tanpa foto memakai ilustrasi netral. Foto GSMArena wajib dihapus setelah penilaian.
+- Watchlist dan bagian Kenali Kreatornya dihapus.
 - Validasi pengguna TA6 dan TA7 menunggu tim.
 
 ### Pemeriksaan V2.2
 
-- Lint dan typecheck lulus. Vitest lulus 11 tes. Build produksi lokal lulus dengan kunci YouTube kosong.
-- Playwright lulus 24 tes di Microsoft Edge. Pemeriksaan mencakup 360, 390, 768, 1.024, 1.440, dan 1.920 px, dua tema, peralihan bahasa, Compare, dan penempatan pemutar 3D setelah klik. Axe tidak melaporkan pelanggaran pada delapan keadaan halaman yang diuji di kedua tema.
+- Kode akhir V2.2 diperiksa pada 17 Desember 2026, setelah pilihan bahasa, label status, dan teks footer dihapus. Lint, typecheck, Vitest 11 tes, dan build produksi dengan kunci YouTube kosong lulus. Playwright di Microsoft Edge: 23 tes lulus dan 1 dilewati (tes screenshot, dijalankan terpisah). Pemeriksaan mencakup 360, 390, 768, 1.024, 1.440, dan 1.920 px, dua tema, Compare, galeri 3D, dan sasaran sentuh 44 px. Axe tidak melaporkan pelanggaran pada delapan halaman di kedua tema.
+- SRV-02: tombol Coba Smart Finder terlihat penuh di layar pertama pada 390 × 844 (720–764 px) dan 1440 × 900 (531–575 px).
 - Uji pemutar Sketchfab asli di Edge headless mengonfirmasi kanvas iPhone 18 Pro Max tampil dan merespons drag. Pengujian gerak untuk seluruh model masih terbuka.
-- Bukti layar tersimpan di `research-private/v2.2-qa`. Jalankan `npm run test:e2e -- -g "dokumentasi screenshot V2.2"` dengan `CAPTURE_SCREENSHOTS=1` untuk memperbaruinya.
+- Screenshot tersimpan di [`docs/screenshots/v2.2-ui`](docs/screenshots/v2.2-ui/). Di screenshot, foto GSMArena diganti ilustrasi netral agar foto pihak ketiga tidak ikut tersimpan. Perbarui dengan `npm run test:e2e -- -g "dokumentasi screenshot V2.2"` dan `CAPTURE_SCREENSHOTS=1`.
 
 ## Akses
 

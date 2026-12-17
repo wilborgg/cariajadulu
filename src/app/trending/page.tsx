@@ -13,7 +13,7 @@ export const metadata = pageMetadata("Trending", "/trending");
 export default async function TrendingPage() {
   const tiktok = curated.videos.filter((video) => video.platform === "TikTok");
   return <div className="wrap page">
-    <PageIntro title={["Sedang Dibahas Kreator", "Trending with Creators"]} label="Trending"
+    <PageIntro title={["Sedang Dibahas Kreator", "What creators are discussing"]} label="Trending"
       description={["Ikuti ulasan dari kreator yang dipilih. Cakupan video mengikuti kanal yang dikonfigurasi dan periode unggahan.", "Browse reviews from selected creators and filter by upload date."]} />
     <ReviewShelf feed={await getFeed()} curated={curatedReviews} mode="trending" />
     <RecommendationShelf />

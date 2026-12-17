@@ -1,6 +1,6 @@
 "use client";
 
-import { Smartphone, X } from "lucide-react";
+import { Smartphone } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useOpenCompare } from "@/components/compare/context";
 import { useNotice, useSelections, updateSelections } from "@/components/layout/providers";
@@ -48,13 +48,13 @@ export function OpenComparisonButton({ count }: { count?: number }) {
   const t = useCopy();
   return <Button variant={count ? "primary" : "secondary"} onClick={open}>
     <Smartphone size={17} aria-hidden="true" />
-    {count ? t("Buka Compare", "Open Compare") : t("Bandingkan HP", "Compare phones")}
+    {count ? t("Bandingkan " + count + " HP", "Compare " + count + (count === 1 ? " phone" : " phones")) : t("Bandingkan HP", "Compare phones")}
   </Button>;
 }
 
 export function ComparisonTray() {
   const t = useCopy();
-  const { compared, changeCompare } = usePhoneActions();
+  const { compared } = usePhoneActions();
   const reduced = useReducedMotion();
   const selected = compared.flatMap((slug) => {
     const phone = getPhone(slug);
@@ -66,13 +66,7 @@ export function ComparisonTray() {
       animate={{ opacity: 1, transform: "translateY(0)" }}
       exit={reduced ? { opacity: 0 } : { opacity: 0, transform: "translateY(12px)" }}
       transition={{ duration: reduced ? 0 : .18, ease: [0.23, 1, 0.32, 1] }}>
-      <div className="tray-items">
-        <strong>{selected.length}/3 {t("HP dipilih", "phones selected")}</strong>
-        <div className="tray-chips">{selected.map((phone) =>
-          <Button key={phone.slug} variant="ghost" className="tray-chip" aria-label={t("Hapus " + phone.name + " dari Compare", "Remove " + phone.name + " from Compare")}
-            onClick={() => changeCompare(phone)}>{phone.name}<X size={14} aria-hidden="true" /></Button>)}
-        </div>
-      </div>
+      <strong>{selected.length} {t("dari", "of")} 3 {t("HP dipilih", "phones selected")}</strong>
       <OpenComparisonButton count={selected.length} />
     </motion.aside>}
   </AnimatePresence>;

@@ -10,8 +10,8 @@ export const Dialog = Base.Root;
 export const DialogTrigger = Base.Trigger;
 export const DialogClose = Base.Close;
 
-export function DialogContent({ title, description, children, sheet, className, ...props }:
-  Omit<ComponentProps<typeof Base.Content>, "title"> & { title: string; description: string; children: ReactNode; sheet?: boolean }) {
+export function DialogContent({ title, description, children, sheet, className, hideDescription = false, ...props }:
+  Omit<ComponentProps<typeof Base.Content>, "title"> & { title: string; description: string; children: ReactNode; sheet?: boolean; hideDescription?: boolean }) {
   const t = useCopy();
   return (
     <Base.Portal>
@@ -21,7 +21,7 @@ export function DialogContent({ title, description, children, sheet, className, 
           <Base.Title>{title}</Base.Title>
           <Base.Close asChild><Button type="button" size="icon" variant="ghost" aria-label={t("Tutup", "Close")}><X size={20} /></Button></Base.Close>
         </div>
-        <Base.Description className="dialog-description">{description}</Base.Description>
+        <Base.Description className={hideDescription ? "sr-only" : "dialog-description"}>{description}</Base.Description>
         {children}
       </Base.Content>
     </Base.Portal>

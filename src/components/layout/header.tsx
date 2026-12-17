@@ -9,7 +9,7 @@ import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/
 import { PhoneSearch } from "@/components/phone/search";
 import { Brand } from "./brand";
 import { mainLinks } from "./navigation";
-import { LanguageToggle, useCopy } from "./locale";
+import { useCopy } from "./locale";
 
 function subscribeTheme(change: () => void) {
   const observer = new MutationObserver(change);
@@ -110,7 +110,6 @@ export function Header() {
             </DialogContent>
           </Dialog>
           <ThemeToggle />
-          <LanguageToggle />
           <div className="mobile-menu">
             <Dialog>
               <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label={t("Buka menu", "Open menu")}><Menu size={21} /></Button></DialogTrigger>
