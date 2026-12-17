@@ -33,11 +33,17 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
 
 for (const theme of ["dark", "light"]) {
   test("axe-core pada halaman utama · " + theme, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({
+      contentType: "text/html",
+      body: "<title>Sketchfab viewer</title>",
+    }));
     await page.addInitScript((mode) => localStorage.setItem("cari-aja-dulu:theme", mode), theme);
     for (const [name, path] of routes) {
       await page.goto(path);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       if (name === "compare") await expect(page.getByRole("dialog")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })), name).toEqual([]);
     }
@@ -47,6 +53,10 @@ for (const theme of ["dark", "light"]) {
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test("tanpa error console dan fokus Smart Finder tetap terjaga · motion " + reducedMotion, async ({ browser }) => {
     const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", reducedMotion });
+    await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({
+      contentType: "text/html",
+      body: "<title>Sketchfab viewer</title>",
+    }));
     const errors: string[] = [];
     page.on("console", (message) => { if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) errors.push(message.text()); });
     page.on("pageerror", (error) => errors.push(error.message));
@@ -75,11 +85,11 @@ async function loadAllImages() {
     : new Promise((resolve) => { image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true }); })));
 }
 
-test("dokumentasi screenshot V2.2", async ({ browser }) => {
+test("dokumentasi screenshot Referensi", async ({ browser }) => {
   test.skip(process.env.CAPTURE_SCREENSHOTS !== "1", "Set CAPTURE_SCREENSHOTS=1 untuk memperbarui screenshot.");
-  const directory = "research-private/v2.2-qa";
+  const directory = "research-private/reference-qa";
   await mkdir(directory, { recursive: true });
-  const shots = routes.filter(([name]) => ["beranda", "explore", "model-3d", "compare"].includes(name));
+  const shots = routes;
   for (const [prefix, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844]] as const) {
     const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
     for (const [name, path] of shots) {
@@ -91,10 +101,14 @@ test("dokumentasi screenshot V2.2", async ({ browser }) => {
       await page.screenshot({ path: directory + "/" + prefix + "-" + name + ".png", fullPage: false, animations: "disabled" });
     }
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Aktifkan tema gelap" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const studio = page.locator(".showcase");
+    await studio.scrollIntoViewIfNeeded();
+    await studio.screenshot({ path: directory + "/" + prefix + "-studio.png", animations: "disabled" });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.evaluate(loadAllImages);
-    await page.screenshot({ path: directory + "/" + prefix + "-beranda-gelap.png", fullPage: false, animations: "disabled" });
+    await page.screenshot({ path: directory + "/" + prefix + "-beranda-terang.png", fullPage: false, animations: "disabled" });
     await page.close();
   }
 });

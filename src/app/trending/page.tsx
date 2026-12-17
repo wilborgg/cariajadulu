@@ -1,5 +1,6 @@
 import { Text } from "@/components/layout/locale";
 import { ArrowUpRight } from "lucide-react";
+import { RecommendationShelf } from "@/components/home/recommendations";
 import { ReviewShelf } from "@/components/home/reviews";
 import { PageIntro } from "@/components/ui/sections";
 import { curated } from "@/lib/data/catalog";
@@ -15,6 +16,7 @@ export default async function TrendingPage() {
     <PageIntro title={["Sedang Dibahas Kreator", "Trending with Creators"]} label="Trending"
       description={["Ikuti ulasan dari kreator yang dipilih. Cakupan video mengikuti kanal yang dikonfigurasi dan periode unggahan.", "Browse reviews from selected creators and filter by upload date."]} />
     <ReviewShelf feed={await getFeed()} curated={curatedReviews} mode="trending" />
+    <RecommendationShelf />
     {tiktok.length > 0 && <section className="section">
       <h2><Text copy={["Video pilihan dari TikTok", "Selected TikTok videos"]} /></h2>
       <ul className="link-list">{tiktok.map((video) => <li key={video.url}>

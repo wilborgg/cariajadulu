@@ -21,8 +21,8 @@ export default function PrivacyPage() {
       <a className="text-link" href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer"><Text copy={["Persyaratan Layanan YouTube", "YouTube Terms of Service"]} /></a>
     </div>
     <h2><Text copy={["Model 3D dari Sketchfab", "3D models from Sketchfab"]} /></h2>
-    <p><Text copy={["Pratinjau model tersimpan di situs ini. Browser menghubungi Sketchfab setelah kamu memilih Lihat 3D. Kebijakan privasi Sketchfab berlaku saat pemutar dibuka.",
-      "Model previews are hosted on this site. Your browser connects to Sketchfab when you select View in 3D. Sketchfab’s privacy policy applies while the viewer is open."]} /></p>
+    <p><Text copy={["Pratinjau model tersimpan di situs ini. Galeri utama di Beranda menghubungi Sketchfab saat dibuka. Pratinjau lain memuat pemutar setelah kamu memilih Lihat 3D. Kebijakan privasi Sketchfab berlaku saat pemutar dibuka.",
+      "Model previews are hosted on this site. The featured viewer on Home connects to Sketchfab on page load. Other previews load the viewer when you select View in 3D. Sketchfab’s privacy policy applies while the viewer is open."]} /></p>
     <div className="actions mt-4">
       <a className="text-link" href="https://sketchfab.com/privacy" target="_blank" rel="noopener noreferrer"><Text copy={["Kebijakan Privasi Sketchfab", "Sketchfab Privacy Policy"]} /></a>
     </div>

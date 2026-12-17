@@ -4,7 +4,7 @@ import Link from "next/link";
 export function Brand() {
   return (
     <Link href="/" className="brand">
-      <Image src="/branding/compact.svg" alt="" width={38} height={38} />
+      <span className="brand-mark"><Image src="/branding/motion-mark.webp" alt="" width={44} height={44} unoptimized /></span>
       <span>Cari Aja Dulu<span className="brand-dot" aria-hidden="true">.</span></span>
     </Link>
   );

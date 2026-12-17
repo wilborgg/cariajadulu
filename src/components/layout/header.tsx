@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Menu, Moon, Search, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -17,7 +17,7 @@ function subscribeTheme(change: () => void) {
   return () => observer.disconnect();
 }
 const readTheme = () => document.documentElement.dataset.theme === "light";
-const defaultTheme = () => true;
+const defaultTheme = () => false;
 
 function ThemeToggle() {
   const t = useCopy();
@@ -26,7 +26,7 @@ function ThemeToggle() {
     <Button size="icon" variant="ghost" aria-label={light ? t("Aktifkan tema gelap", "Switch to dark theme") : t("Aktifkan tema terang", "Switch to light theme")} onClick={() => {
       const theme = light ? "dark" : "light";
       document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f7fb" : "#0b0b0f");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f6ff" : "#171329");
       try { window.localStorage.setItem("cari-aja-dulu:theme", theme); } catch { /* tema berlaku pada halaman aktif */ }
     }}>
       {light ? <Moon size={19} /> : <Sun size={19} />}
@@ -38,11 +38,30 @@ export function Header() {
   const t = useCopy();
   const path = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
+  const navigation = useRef<HTMLElement>(null);
+  const indicator = useRef<HTMLSpanElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const links = mainLinks.map((item) => ({
     ...item,
     active: item.href === path || (item.href === "/explore" && path.startsWith("/phones/")),
   }));
+  useLayoutEffect(() => {
+    const nav = navigation.current;
+    const pill = indicator.current;
+    if (!nav || !pill) return;
+    const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    const position = () => {
+      pill.style.width = (active?.offsetWidth ?? 0) + "px";
+      pill.style.opacity = active ? "1" : "0";
+      pill.style.transform = "translateX(" + (active?.offsetLeft ?? 0) + "px)";
+    };
+    position();
+    const resize = new ResizeObserver(position);
+    resize.observe(nav);
+    nav.querySelectorAll("a").forEach((link) => resize.observe(link));
+    return () => resize.disconnect();
+  }, [path]);
+
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -60,7 +79,8 @@ export function Header() {
     <header className="site-header">
       <div className="wrap header-inner">
         <Brand />
-        <nav className="desktop-navigation" aria-label={t("Navigasi utama", "Main navigation")}>
+        <nav ref={navigation} className="desktop-navigation" aria-label={t("Navigasi utama", "Main navigation")}>
+          <span className="nav-indicator" ref={indicator} aria-hidden="true" />
           {links.map(({ href, label, active }) => (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>
           ))}

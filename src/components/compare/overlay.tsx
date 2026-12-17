@@ -41,7 +41,7 @@ export function CompareOverlay({ children }: { children: ReactNode }) {
 
   return <CompareAction.Provider value={openFromButton}>
     <Suspense><CompareLink open={open} /></Suspense>
-    {children}
+    <div inert={session !== null}>{children}</div>
     <Dialog open={session !== null} onOpenChange={(visible) => { if (!visible) close(); }}>
       <DialogContent
         className="compare-dialog"

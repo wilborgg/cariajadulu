@@ -1,8 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("beranda memuat tanpa key, pencarian global, autocomplete dan riwayat", async ({ page }) => {
+test("Beranda mengikuti referensi dan koleksi 3D dapat ditelusuri", async ({ page }) => {
+  await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({ body: "<h1>Sketchfab</h1>", contentType: "text/html" }));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Sebelum Beli HP, Cari Aja Dulu." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Lebih dari layar.*Lihat lebih dekat/ })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Navigasi utama" });
+  await expect(nav.locator(".links").getByRole("link")).toHaveText(["Home", "Phones 3D", /Website utama/]);
+  await expect(page.locator(".stage iframe")).toHaveAttribute("src", /autospin=0/);
+  await page.getByRole("button", { name: "Model berikutnya" }).click();
+  await expect(page.locator(".viewer-head h2")).toHaveText("iPhone 16");
+  await nav.getByRole("link", { name: "Phones 3D" }).click();
+  await expect(nav.getByRole("link", { name: "Phones 3D" })).toHaveAttribute("aria-current", "location");
+  await page.getByRole("textbox", { name: "Cari model HP" }).fill("Samsung");
+  await expect(page.locator(".cards .card")).toHaveCount(4);
+  await nav.getByRole("link", { name: "Website utama" }).click();
+  await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
+});
+
+test("Trending memuat tanpa key, pencarian global, autocomplete dan riwayat", async ({ page }) => {
+  await page.goto("/trending");
   await expect(page.getByText("Not Configured", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Tonton iPhone 16e Review: Who Are You? di YouTube" })).toHaveAttribute("href", /youtube\.com\/watch/);
 
@@ -49,12 +65,12 @@ test("filter Explore tersimpan di URL dan mendukung reset serta hasil kosong", a
 
 test("Compare menegakkan batas tiga, dapat dibagikan, dan membuang pilihan", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/explore");
   const opener = page.getByRole("button", { name: "Bandingkan HP", exact: true });
   await opener.click();
   const dialog = page.getByRole("dialog", { name: "Bandingkan HP" });
   await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/explore$/);
   const add = page.getByRole("button", { name: "Tambah", exact: true });
   for (const slug of ["poco-x7-pro-5g", "apple-iphone-16e", "samsung-galaxy-a26-5g", "tecno-pova-7"]) {
     await page.getByLabel("Tambah smartphone").selectOption(slug);
@@ -98,14 +114,14 @@ test("Smart Finder dapat dibalik, memberi alasan, lalu kandidat dapat dibandingk
   await expect(page).toHaveURL(/smart-finder$/);
 });
 
-test("tema terang menjadi default, tema gelap tersimpan, dan navigasi serta filter sheet berfungsi pada mobile", async ({ page }) => {
+test("tema gelap menjadi default, tema terang tersimpan, dan navigasi serta filter sheet berfungsi pada mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/explore");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: "Aktifkan tema gelap" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Buka menu" }).click();
   const nav = page.getByRole("navigation", { name: "Navigasi mobile" });
   await expect(nav).toBeVisible();
@@ -134,23 +150,15 @@ test("Trending memberikan filter kreator dan konteks ketika API belum disiapkan"
 });
 
 for (const width of [390, 1440]) {
-  test("SRV-01 dan SRV-02 · pilihan budget dan Smart Finder di Beranda pada " + width + " px", async ({ page }) => {
-    await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
-    await page.goto("/");
-    const budgets = page.getByRole("group", { name: "Atau mulai dari budget" });
-    await expect(budgets.getByRole("link")).toHaveCount(6);
-    await expect(budgets.getByRole("link", { name: "Rp3–5 juta" })).toBeInViewport();
-    const finder = page.getByRole("link", { name: "Coba Smart Finder" });
-    await expect(finder).toBeVisible();
-    await expect(page.getByRole("link", { name: "Lihat yang Sedang Dibahas" })).toBeVisible();
-    await budgets.getByRole("link", { name: "Rp3–5 juta" }).click();
-    await expect(page).toHaveURL(/\/explore\?budget=3-5$/);
+  test("akses budget dan Smart Finder pada " + width + " px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/explore");
+    await page.getByRole("link", { name: "Rp3–5 juta", exact: true }).click();
+    await expect(page).toHaveURL(/budget=3-5/);
     await expect(page.getByRole("button", { name: "Hapus filter Rp3–5 juta" })).toBeVisible();
-    await expect(page.getByRole("status").filter({ hasText: "smartphone" })).toContainText(/^\d+ smartphone/);
-    await expect(page.locator(".product-grid .phone-price strong").first()).toHaveAttribute("data-known", "true");
-    await page.goBack();
-    await page.getByRole("link", { name: "Coba Smart Finder" }).click();
-    await expect(page).toHaveURL(/\/smart-finder$/);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Cari HP yang cocok" }).click();
+    await expect(page).toHaveURL(/smart-finder$/);
   });
 }
 
@@ -183,7 +191,7 @@ test("urutan default Explore menaruh HP tanpa harga di akhir", async ({ page }) 
 });
 
 test("Rekomendasi GadgetIn mengganti kategori harga dan menautkan video sumber", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/trending");
   const section = page.getByRole("region", { name: "Rekomendasi" }).first();
   await expect(page.getByRole("heading", { name: "Rekomendasi", level: 2 })).toBeVisible();
   await expect(page.getByText("Rekomendasi GadgetIn · Oktober 2026")).toBeVisible();
@@ -214,19 +222,12 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await expect(gallery.getByRole("button", { name: "Lihat 3D" })).toHaveCount(0);
 });
 
-test("ID dan EN tersimpan lintas halaman sementara navigasi dan beranda mengikuti revisi", async ({ page }) => {
-  await page.goto("/");
-  const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
-  await expect(navigation.getByRole("link")).toHaveText(["Home", "Trending", "Phones", "Smart Finder"]);
-  await expect(page.getByRole("heading", { name: "Kenali Kreatornya" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Watchlist" })).toHaveCount(0);
+test("ID dan EN tersimpan lintas halaman, termasuk Beranda", async ({ page }) => {
+  await page.goto("/explore");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("link", { name: "Try Smart Finder" })).toBeVisible();
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Phones" }).click();
-  await expect(page.getByRole("heading", { name: "Explore phones" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Home" }).click();
+  await expect(page.getByRole("link", { name: "Find the right phone" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Explore phones" })).toBeVisible();
-  await page.getByRole("button", { name: "Bahasa Indonesia", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Find the right phone" })).toBeVisible();
 });
