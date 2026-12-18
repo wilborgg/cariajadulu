@@ -1,8 +1,9 @@
-import { ReferenceHome } from "@/components/home/reference-home";
+import { HomePage } from "@/components/home/landing";
 import { homeTitle, pageMetadata } from "@/lib/site";
+import { curatedReviews, getFeed } from "@/lib/youtube/server";
 
 export const metadata = { ...pageMetadata(homeTitle, "/"), title: { absolute: homeTitle } };
 
-export default function Home() {
-  return <ReferenceHome />;
+export default async function Home() {
+  return <HomePage feed={await getFeed()} curated={curatedReviews} />;
 }

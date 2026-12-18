@@ -6,7 +6,7 @@ import { ExploreCatalog } from "@/components/phone/explore";
 import { PageIntro } from "@/components/ui/sections";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Phones", "/explore");
+export const metadata = pageMetadata("Katalog", "/explore");
 
 export default function ExplorePage() {
   return <div className="wrap page">

@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { z } from "zod";
 import { creators, curated } from "@/lib/data/catalog";
 import { feedFromBatch, fetchVideoBatch, type Feed, type Review } from "./adapter";
@@ -19,8 +20,9 @@ export const curatedReviews: Review[] = curated.videos.filter((video) => video.p
   thumbnail: video.videoId ? "https://i.ytimg.com/vi/" + video.videoId + "/hqdefault.jpg" : null,
 }));
 
-export async function getFeed(): Promise<Feed> {
+// cache() membuat layout dan halaman Trending memakai satu hasil yang sama dalam satu render.
+export const getFeed = cache(async (): Promise<Feed> => {
   if (!key.success) return feedFromBatch(null, false, seconds);
   const batch = await cachedBatch().catch(() => null);
   return feedFromBatch(batch, true, seconds);
-}
+});

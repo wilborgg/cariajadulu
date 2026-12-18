@@ -1,5 +1,26 @@
 # Design system Cari Aja Dulu
 
+## Redesign V3 · Tahap 1 dan 2 · 18 Desember 2026 WIB
+
+Redesign V3 mengikuti canvas Claude Design yang disetujui tim: struktur Nexbit, aksen ungu, dan judul tipis berjarak rapat ala Visuo. Situs hanya memakai tema terang. Tombol tema dihapus, dan `theme-init.js`, `motion-theme.css`, serta `reference-home.css` tidak lagi dimuat. Beranda Motion Nav diganti Beranda baru. Komponen `reference-home.tsx` masih disimpan sampai tim memutuskan nasib tampilan 3D. Tahap 1 mengganti token, tombol, header, dan footer di semua halaman. Tahap 2 membangun ulang Beranda dan Trending. Trending kini punya dua tab: Video (`/trending`) dan Rekomendasi (`/trending/rekomendasi`). Tab Video menyembunyikan video di luar topik HP dan menyediakan filter merek. Aturannya ada di `src/lib/youtube/topics.ts`. Bagian Rilis Beranda Motion Nav dan seterusnya kini bersifat historis.
+
+| Token | Nilai | Penggunaan |
+| --- | --- | --- |
+| Background | `#f6f5fa` | Kanvas halaman |
+| Surface | `#ffffff` | Kartu, dialog, field |
+| Raised | `#f1eefa` | Hover dan chip |
+| Line | `#e6e3ef` | Pembatas dan tepi kartu |
+| Control edge | `#8f8aa3` | Batas field dan select, kontras 3,3:1 |
+| Ink, Ink 2, Ink 3 | `#16131f`, `#4a4658`, `#6b667a` | Teks utama, sekunder, dan meta |
+| Accent text | `#4b32c7` | Tautan |
+| Accent button | `#5b3fd9` | Aksi utama dan cincin fokus |
+| Accent deep | `#2f1c8f` | Teks di atas tint |
+| Tint | `#eeebff` | Keadaan terpilih |
+| Hero | `#5a3ee0` | Panel hero dan CTA penutup |
+| Status | `#dcfce7`/`#166534`, `#fef3c7`/`#92400e`, `#fee2e2`/`#991b1b` | Berhasil, perhatian, gagal |
+
+Tombol berbentuk pill. Kartu bersudut 24 px dengan bayangan lembut. Judul memakai Geist berat 500 dengan letter-spacing negatif. Target sentuh utama minimal 44 px. Ikon Bandingkan memakai dua HP berdampingan (`src/components/ui/icons.tsx`).
+
 ## Rilis Beranda Motion Nav · 17 Desember 2026 WIB
 
 Beranda memakai referensi HTML Motion Nav yang diberikan tim sebagai sumber visual: logo, komposisi hero, latar diagonal, warna gelap `#171329` dan aksen `#a9a9ff`, studio model 3D, kartu koleksi, dan indikator navigasi bergerak. Gaya diterapkan lewat `reference-home.css` yang dibatasi pada Beranda. Halaman aplikasi lain menggunakan `motion-theme.css` di atas sistem komponen yang ada. Tema gelap menjadi default pada rilis ini; preferensi tersimpan di browser. Efek gerak menghormati reduced motion. Model 3D memakai tujuh model komunitas yang lisensinya tercatat di `src/data/models-3d.json`; pratinjau kartu dimuat ketika dipilih.

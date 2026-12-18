@@ -1,14 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, BatteryCharging, Camera, Gamepad2, Scan, Smartphone, Sparkles, Video, WalletCards } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Text } from "@/components/layout/locale";
 import { SectionHeader } from "@/components/ui/sections";
 import { budgets, englishBudgets, englishNeeds, needLabels, type Budget } from "@/lib/data/labels";
 import { needKeys } from "@/lib/data/schema";
-
-const needIcons = {
-  gaming: Gamepad2, photography: Camera, "content-creator": Video, "daily-driver": Smartphone,
-  "battery-life": BatteryCharging, flagship: Sparkles, "best-value": WalletCards, compact: Scan,
-};
+import { needIcons } from "./need-icons";
 
 export function BrowseOptions() {
   return <div className="section browse-layout">

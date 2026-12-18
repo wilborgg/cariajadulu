@@ -2,49 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Menu, Moon, Search, Sun } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowRight, Menu, Search } from "lucide-react";
+import { useOpenCompare } from "@/components/compare/context";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { PhoneSearch } from "@/components/phone/search";
+import { CompareIcon } from "@/components/ui/icons";
+import { compareLimit } from "@/lib/storage/selections";
 import { Brand } from "./brand";
 import { mainLinks } from "./navigation";
-import { useCopy } from "./locale";
+import { useSelections } from "./providers";
 
-function subscribeTheme(change: () => void) {
-  const observer = new MutationObserver(change);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-}
-const readTheme = () => document.documentElement.dataset.theme === "light";
-const defaultTheme = () => false;
-
-function ThemeToggle() {
-  const t = useCopy();
-  const light = useSyncExternalStore(subscribeTheme, readTheme, defaultTheme);
-  return (
-    <Button size="icon" variant="ghost" aria-label={light ? t("Aktifkan tema gelap", "Switch to dark theme") : t("Aktifkan tema terang", "Switch to light theme")} onClick={() => {
-      const theme = light ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f6ff" : "#171329");
-      try { window.localStorage.setItem("cari-aja-dulu:theme", theme); } catch { /* tema berlaku pada halaman aktif */ }
-    }}>
-      {light ? <Moon size={19} /> : <Sun size={19} />}
-    </Button>
-  );
-}
+const isActive = (href: string, path: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/") || (href === "/explore" && path.startsWith("/phones/"));
 
 export function Header() {
-  const t = useCopy();
   const path = usePathname();
+  const openCompare = useOpenCompare();
+  const { compared } = useSelections();
   const [searchOpen, setSearchOpen] = useState(false);
   const navigation = useRef<HTMLElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const links = mainLinks.map((item) => ({
-    ...item,
-    active: item.href === path || (item.href === "/explore" && path.startsWith("/phones/")),
-  }));
+  const links = mainLinks.map((item) => ({ ...item, active: isActive(item.href, path) }));
+  const count = compared.length;
+
   useLayoutEffect(() => {
     const nav = navigation.current;
     const pill = indicator.current;
@@ -79,7 +62,7 @@ export function Header() {
     <header className="site-header">
       <div className="wrap header-inner">
         <Brand />
-        <nav ref={navigation} className="desktop-navigation" aria-label={t("Navigasi utama", "Main navigation")}>
+        <nav ref={navigation} className="desktop-navigation" aria-label="Navigasi utama">
           <span className="nav-indicator" ref={indicator} aria-hidden="true" />
           {links.map(({ href, label, active }) => (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>
@@ -88,13 +71,14 @@ export function Header() {
         <div className="header-actions">
           <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
             <DialogTrigger asChild>
-              <Button className="header-search" variant="ghost" aria-label={t("Buka pencarian global", "Open global search")} onClick={() => { returnFocus.current = null; }}>
-                <Search size={19} aria-hidden="true" /><span>{t("Cari HP", "Search")}</span><kbd>Ctrl/⌘ K</kbd>
+              <Button className="header-search" variant="secondary" aria-label="Cari HP, buka pencarian global"
+                aria-keyshortcuts="Control+K Meta+K" onClick={() => { returnFocus.current = null; }}>
+                <Search size={18} aria-hidden="true" /><span>Cari HP…</span><kbd aria-hidden="true">Ctrl K</kbd>
               </Button>
             </DialogTrigger>
             <DialogContent
-              title={t("Cari smartphone", "Search phones")}
-              description={t("Masukkan nama model atau pilih pencarian terakhir.", "Enter a model name or choose a recent search.")}
+              title="Cari smartphone"
+              description="Masukkan nama model atau pilih pencarian terakhir."
               onOpenAutoFocus={(event) => {
                 event.preventDefault();
                 document.querySelector<HTMLInputElement>("[data-dialog-search]")?.focus();
@@ -109,12 +93,17 @@ export function Header() {
               <PhoneSearch mode="dialog" onNavigate={() => setSearchOpen(false)} />
             </DialogContent>
           </Dialog>
-          <ThemeToggle />
+          <Button className="header-compare" variant="primary" onClick={openCompare}
+            aria-label={"Bandingkan, " + count + " dari " + compareLimit + " HP dipilih"}>
+            <CompareIcon size={18} />
+            <span>Bandingkan</span>
+            <span className="compare-count" data-empty={count === 0 || undefined} aria-hidden="true">{count}</span>
+          </Button>
           <div className="mobile-menu">
             <Dialog>
-              <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label={t("Buka menu", "Open menu")}><Menu size={21} /></Button></DialogTrigger>
-              <DialogContent title="Menu" description={t("Pilih halaman yang ingin kamu buka.", "Choose a page to open.")} sheet>
-                <nav className="mobile-navigation" aria-label={t("Navigasi mobile", "Mobile navigation")}>
+              <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label="Buka menu"><Menu size={22} /></Button></DialogTrigger>
+              <DialogContent title="Menu" description="Pilih halaman yang ingin kamu buka." sheet>
+                <nav className="mobile-navigation" aria-label="Navigasi mobile">
                   {links.map(({ href, label, active }) => (
                     <DialogClose key={href} asChild>
                       <Link href={href} aria-current={active ? "page" : undefined}>{label}<ArrowRight size={17} aria-hidden="true" /></Link>

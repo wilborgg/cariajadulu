@@ -1,11 +1,11 @@
 "use client";
 
-import { Smartphone } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useOpenCompare } from "@/components/compare/context";
 import { useNotice, useSelections, updateSelections } from "@/components/layout/providers";
 import { useCopy } from "@/components/layout/locale";
 import { Button } from "@/components/ui/button";
+import { CompareIcon } from "@/components/ui/icons";
 import { getPhone } from "@/lib/data/catalog";
 import { toggleCompared } from "@/lib/storage/selections";
 import type { Phone } from "@/lib/data/schema";
@@ -19,9 +19,9 @@ function usePhoneActions() {
     updateSelections((state) => {
       const result = toggleCompared(state.compared, phone.slug);
       const messages = {
-        added: t(phone.name + " ditambahkan ke Compare.", phone.name + " added to Compare."),
-        removed: t(phone.name + " dikeluarkan dari Compare.", phone.name + " removed from Compare."),
-        limited: t("Compare memuat maksimal tiga HP. Hapus satu pilihan untuk melanjutkan.", "You can compare up to three phones. Remove one to continue."),
+        added: t(phone.name + " ditambahkan ke Bandingkan.", phone.name + " added to Compare."),
+        removed: t(phone.name + " dikeluarkan dari Bandingkan.", phone.name + " removed from Compare."),
+        limited: t("Maksimal 3 HP. Hapus salah satu dulu untuk menambah yang lain.", "You can compare up to three phones. Remove one to continue."),
       };
       notify({ text: messages[result.status] });
       return { ...state, compared: result.selected };
@@ -37,7 +37,7 @@ export function PhoneActions({ phone, labeled = false }: { phone: Phone; labeled
   return <div className="actions phone-actions">
     <Button size={labeled ? "default" : "icon"} aria-label={t("Bandingkan ", "Compare ") + phone.name}
       aria-pressed={selected} onClick={() => changeCompare(phone)}>
-      <Smartphone size={18} aria-hidden="true" />
+      <CompareIcon size={17} />
       {labeled && (selected ? t("Dipilih", "Selected") : t("Bandingkan", "Compare"))}
     </Button>
   </div>;
@@ -47,7 +47,7 @@ export function OpenComparisonButton({ count }: { count?: number }) {
   const open = useOpenCompare();
   const t = useCopy();
   return <Button variant={count ? "primary" : "secondary"} onClick={open}>
-    <Smartphone size={17} aria-hidden="true" />
+    <CompareIcon size={17} />
     {count ? t("Bandingkan " + count + " HP", "Compare " + count + (count === 1 ? " phone" : " phones")) : t("Bandingkan HP", "Compare phones")}
   </Button>;
 }
@@ -61,12 +61,13 @@ export function ComparisonTray() {
     return phone ? [phone] : [];
   });
   return <AnimatePresence initial={false}>
-    {selected.length > 0 && <motion.aside className="compare-tray" aria-label={t("Pilihan Compare", "Selected phones")}
+    {selected.length > 0 && <motion.aside className="compare-tray" aria-label={t("Pilihan Bandingkan", "Selected phones")}
       initial={reduced ? false : { opacity: 0, transform: "translateY(12px)" }}
       animate={{ opacity: 1, transform: "translateY(0)" }}
       exit={reduced ? { opacity: 0 } : { opacity: 0, transform: "translateY(12px)" }}
       transition={{ duration: reduced ? 0 : .18, ease: [0.23, 1, 0.32, 1] }}>
       <strong>{selected.length} {t("dari", "of")} 3 {t("HP dipilih", "phones selected")}</strong>
+      <ul className="tray-names" aria-label="HP yang dipilih">{selected.map((phone) => <li key={phone.slug}>{phone.name}</li>)}</ul>
       <OpenComparisonButton count={selected.length} />
     </motion.aside>}
   </AnimatePresence>;

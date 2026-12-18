@@ -63,7 +63,9 @@ export function PhoneSearch({ mode = "inline", initial = "", onNavigate, onQuery
           data-dialog-search={mode === "dialog" || undefined} value={query}
           onChange={(event) => { setQuery(event.target.value); setFocused(true); setActive(-1); }}
           onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); setActive(-1); }} onKeyDown={onKeys} />
-        <Button size="icon" variant="primary" aria-label={t("Cari HP", "Search phones")} type="submit"><ArrowRight size={19} /></Button>
+        {mode === "hero"
+          ? <Button variant="primary" aria-label="Cari HP" type="submit">Cari</Button>
+          : <Button size="icon" variant="primary" aria-label={t("Cari HP", "Search phones")} type="submit"><ArrowRight size={19} /></Button>}
       </div>
       {expanded && (
         <ul className="suggestions" id={id + "-options"} role="listbox" aria-label={query ? t("Saran smartphone", "Phone suggestions") : t("Pencarian terakhir", "Recent searches")}>

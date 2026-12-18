@@ -43,11 +43,11 @@ export function CompareView({ shared, onClose }: { shared?: string[]; onClose: (
   function toggle(slug: string) {
     const result = toggleCompared(slugs, slug);
     if (result.status === "limited") {
-      setFeedback(t("Compare memuat maksimal tiga HP. Hapus satu pilihan untuk melanjutkan.", "You can compare up to three phones. Remove one to continue."));
+      setFeedback(t("Maksimal 3 HP. Hapus salah satu dulu untuk menambah yang lain.", "You can compare up to three phones. Remove one to continue."));
       return;
     }
     save(result.selected);
-    setFeedback(result.status === "added" ? t("HP ditambahkan ke Compare.", "Phone added to Compare.") : t("HP dikeluarkan dari Compare.", "Phone removed from Compare."));
+    setFeedback(result.status === "added" ? t("HP ditambahkan ke Bandingkan.", "Phone added to Compare.") : t("HP dikeluarkan dari Bandingkan.", "Phone removed from Compare."));
     setChoice("");
   }
 

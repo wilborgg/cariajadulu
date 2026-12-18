@@ -4,13 +4,13 @@ import AxeBuilder from "@axe-core/playwright";
 
 const comparePath = "/explore?compare=1&phones=poco-x7-pro-5g,samsung-galaxy-s25-ultra,apple-iphone-16e";
 const routes = [
-  ["beranda", "/"], ["trending", "/trending"], ["explore", "/explore"],
+  ["beranda", "/"], ["trending", "/trending"], ["rekomendasi", "/trending/rekomendasi"], ["explore", "/explore"],
   ["detail", "/phones/poco-x7-pro-5g"], ["compare", comparePath],
   ["finder", "/smart-finder"], ["privacy", "/privacy"], ["model-3d", "/phones/apple-iphone-18-pro-max"],
 ] as const;
 
 for (const width of [360, 390, 768, 1024, 1440, 1920]) {
-  test("layout delapan halaman pada " + width + " px", async ({ page }) => {
+  test("layout halaman utama pada " + width + " px", async ({ page }) => {
     await page.setViewportSize({ width, height: width < 800 ? 844 : 1000 });
     for (const [name, path] of routes) {
       await page.goto(path);
@@ -19,7 +19,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       const geometry = await page.evaluate(() => ({
         width: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
-        allTargets: [...document.querySelectorAll(".header-actions button, .hero-actions .button, .hero-start .button, .recommendation-tabs .button, .phone-actions button")]
+        allTargets: [...document.querySelectorAll(".header-actions button, .hero-actions a, .choice-chip, .segmented button, .rail-nav, .trending-tabs a, .brand-chip, .range-chip, .phone-actions button")]
           .map((element) => element.getBoundingClientRect()).filter((rect) => rect.width),
       }));
       expect(geometry.content, name + " overflow").toBe(geometry.width);
@@ -31,24 +31,21 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
   });
 }
 
-for (const theme of ["dark", "light"]) {
-  test("axe-core pada halaman utama · " + theme, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({
-      contentType: "text/html",
-      body: "<title>Sketchfab viewer</title>",
-    }));
-    await page.addInitScript((mode) => localStorage.setItem("cari-aja-dulu:theme", mode), theme);
-    for (const [name, path] of routes) {
-      await page.goto(path);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      if (name === "compare") await expect(page.getByRole("dialog")).toBeVisible();
-      await page.evaluate(() => document.fonts.ready.then(() => undefined));
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-      expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })), name).toEqual([]);
-    }
-  });
-}
+test("axe-core pada halaman utama", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({
+    contentType: "text/html",
+    body: "<title>Sketchfab viewer</title>",
+  }));
+  for (const [name, path] of routes) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    if (name === "compare") await expect(page.getByRole("dialog")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })), name).toEqual([]);
+  }
+});
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test("tanpa error console dan fokus Smart Finder tetap terjaga · motion " + reducedMotion, async ({ browser }) => {
@@ -100,15 +97,6 @@ test("dokumentasi screenshot Referensi", async ({ browser }) => {
       if (name === "model-3d" && width < 800) await page.locator("#model-3d").scrollIntoViewIfNeeded();
       await page.screenshot({ path: directory + "/" + prefix + "-" + name + ".png", fullPage: false, animations: "disabled" });
     }
-    await page.goto("/", { waitUntil: "networkidle" });
-    const studio = page.locator(".showcase");
-    await studio.scrollIntoViewIfNeeded();
-    await studio.screenshot({ path: directory + "/" + prefix + "-studio.png", animations: "disabled" });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.evaluate(loadAllImages);
-    await page.screenshot({ path: directory + "/" + prefix + "-beranda-terang.png", fullPage: false, animations: "disabled" });
     await page.close();
   }
 });

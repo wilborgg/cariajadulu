@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Review } from "./adapter";
+import type { Feed, Review } from "./adapter";
 
 export const videoFilters = z.object({
   period: z.enum(["7", "30"]).catch("7"),
@@ -7,7 +7,7 @@ export const videoFilters = z.object({
   creator: z.string().max(100).catch(""),
 });
 
-export function filterVideos(videos: Review[], input: z.infer<typeof videoFilters>, now = Date.now()) {
+export function filterVideos<T extends Review>(videos: T[], input: z.infer<typeof videoFilters>, now = Date.now()): T[] {
   return videos.filter((video) => {
     const elapsed = now - Date.parse(video.publishedAt);
     return elapsed >= 0 && elapsed <= Number(input.period) * 86_400_000 &&
@@ -18,3 +18,9 @@ export function filterVideos(videos: Review[], input: z.infer<typeof videoFilter
     return (b.views ?? -1) - (a.views ?? -1) || byDate;
   });
 }
+
+// Periode dihitung dari waktu data terakhir diambil, sehingga hasil di server dan browser sama.
+export const feedReference = (updatedAt: string | null) => updatedAt ? Date.parse(updatedAt) : Date.now();
+
+// Saat YouTube belum terhubung atau gagal, halaman memakai video pilihan tim.
+export const isFallback = (feed: Feed) => feed.state === "Unavailable" || feed.state === "Not Configured";

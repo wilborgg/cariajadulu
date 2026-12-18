@@ -1,26 +1,27 @@
 import { expect, test } from "@playwright/test";
 
-test("Beranda mengikuti referensi dan koleksi 3D dapat ditelusuri", async ({ page }) => {
-  await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({ body: "<h1>Sketchfab</h1>", contentType: "text/html" }));
+test("Beranda menyaring katalog dari pilihan budget dan kebutuhan", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Lebih dari layar.*Lihat lebih dekat/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "HP viral belum tentu paling cocok.", level: 1 })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Navigasi utama" });
-  await expect(nav.locator(".links").getByRole("link")).toHaveText(["Home", "Phones 3D", /Website utama/]);
-  await expect(page.locator(".stage iframe")).toHaveAttribute("src", /autospin=0/);
-  await page.getByRole("button", { name: "Model berikutnya" }).click();
-  await expect(page.locator(".viewer-head h2")).toHaveText("iPhone 16");
-  await nav.getByRole("link", { name: "Phones 3D" }).click();
-  await expect(nav.getByRole("link", { name: "Phones 3D" })).toHaveAttribute("aria-current", "location");
-  await page.getByRole("textbox", { name: "Cari model HP" }).fill("Samsung");
-  await expect(page.locator(".cards .card")).toHaveCount(4);
-  await nav.getByRole("link", { name: "Website utama" }).click();
+  await expect(nav.getByRole("link")).toHaveText(["Beranda", "Trending", "Katalog", "Smart Finder"]);
+  await expect(nav.getByRole("link", { name: "Beranda" })).toHaveAttribute("aria-current", "page");
+  const budget = page.getByRole("group", { name: "Cari sesuai budget" });
+  await budget.getByRole("button", { name: "Rp2–3 juta" }).click();
+  await expect(budget.getByRole("button", { name: "Rp2–3 juta" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("group", { name: "Cari sesuai kebutuhan" }).getByRole("button", { name: "Gaming" }).click();
+  await expect(page.locator(".summary-text")).toContainText("Rp2–3 juta · Gaming");
+  await page.getByRole("link", { name: "Lihat HP yang cocok" }).click();
+  await expect(page).toHaveURL(/budget=2-3/);
+  await expect(page).toHaveURL(/need=gaming/);
   await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hapus filter Gaming" })).toBeVisible();
 });
 
 test("Trending memuat tanpa key, pencarian global, autocomplete dan riwayat", async ({ page }) => {
   await page.goto("/trending");
-  await expect(page.getByText("Not Configured", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Tonton iPhone 16e Review: Who Are You? di YouTube" })).toHaveAttribute("href", /youtube\.com\/watch/);
+  await expect(page.getByText("Belum terhubung", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "iPhone 16e Review: Who Are You? (buka di YouTube)" })).toHaveAttribute("href", /youtube\.com\/watch/);
 
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Cari smartphone" });
@@ -87,7 +88,7 @@ test("Compare menegakkan batas tiga, dapat dibagikan, dan membuang pilihan", asy
   await expect(opener).toBeFocused();
   await expect(page.locator(".compare-tray")).toContainText("3 dari 3 HP dipilih");
   await page.locator('.phone-actions button[aria-pressed="false"]').first().click();
-  await expect(page.locator(".toast")).toContainText("Compare memuat maksimal tiga HP. Hapus satu pilihan untuk melanjutkan.");
+  await expect(page.locator(".toast")).toContainText("Maksimal 3 HP. Hapus salah satu dulu untuk menambah yang lain.");
   const tab = await context.newPage();
   await tab.goto(shared);
   const sharedDialog = tab.getByRole("dialog", { name: "Bandingkan HP" });
@@ -117,21 +118,19 @@ test("Smart Finder dapat dibalik, memberi alasan, lalu kandidat dapat dibandingk
   await expect(page).toHaveURL(/smart-finder$/);
 });
 
-test("tema gelap menjadi default, tema terang tersimpan, dan navigasi serta filter sheet berfungsi pada mobile", async ({ page }) => {
+test("tema terang selalu dipakai, navigasi mobile dan filter sheet berfungsi pada mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem("cari-aja-dulu:theme", "dark"));
   await page.goto("/explore");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("button", { name: /tema/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Buka menu" }).click();
   const nav = page.getByRole("navigation", { name: "Navigasi mobile" });
   await expect(nav).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(nav).not.toBeVisible();
   await page.getByRole("button", { name: "Buka menu" }).click();
-  await nav.getByRole("link", { name: "Phones" }).click();
+  await nav.getByRole("link", { name: "Katalog" }).click();
   await expect(page).toHaveURL(/\/explore$/);
   await page.getByRole("button", { name: "Filter", exact: true }).click();
   const filter = page.getByRole("dialog", { name: "Filter smartphone" });
@@ -143,13 +142,17 @@ test("tema gelap menjadi default, tema terang tersimpan, dan navigasi serta filt
 
 test("Trending memberikan filter kreator dan konteks ketika API belum disiapkan", async ({ page }) => {
   await page.goto("/trending");
-  await expect(page.getByRole("heading", { name: "Sedang Dibahas Kreator", level: 1 })).toBeVisible();
-  await expect(page.getByText("Not Configured", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lagi dibahas kreator", level: 1 })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Bagian Trending" }).getByRole("link", { name: "Video" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByText("Belum terhubung", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "30 hari" })).toHaveCount(0);
   await expect(page.getByText("Periode dan urutan tayangan tersedia saat YouTube terhubung.")).toBeVisible();
   await page.getByLabel("Kreator", { exact: true }).selectOption("GadgetIn");
-  await expect(page.getByRole("link", { name: "Tonton iPhone 16e Review: Who Are You? di YouTube" })).not.toBeVisible();
-  await expect(page.getByRole("heading", { name: "HP dalam ulasan ini" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /iPhone 16e Review: Who Are You\?/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "HP di katalog yang ikut dibahas" })).toBeVisible();
+  await page.getByRole("group", { name: "Saring menurut merek" }).getByRole("button", { name: /^POCO/ }).click();
+  await expect(page.getByText("1 video membahas POCO")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Review Samsung S25 ULTRA/ })).toHaveCount(0);
 });
 
 for (const width of [390, 1440]) {
@@ -160,7 +163,7 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(/budget=3-5/);
     await expect(page.getByRole("button", { name: "Hapus filter Rp3–5 juta" })).toBeVisible();
     await page.goto("/");
-    await page.getByRole("link", { name: "Cari HP yang cocok" }).click();
+    await page.getByRole("link", { name: "Coba Smart Finder" }).click();
     await expect(page).toHaveURL(/smart-finder$/);
   });
 }
@@ -193,16 +196,17 @@ test("urutan default Explore menaruh HP tanpa harga di akhir", async ({ page }) 
   expect(known.slice(known.indexOf("false")).every((value) => value === "false")).toBe(true);
 });
 
-test("Rekomendasi GadgetIn mengganti kategori harga dan menautkan video sumber", async ({ page }) => {
-  await page.goto("/trending");
-  const section = page.getByRole("region", { name: "Rekomendasi" }).first();
-  await expect(page.getByRole("heading", { name: "Rekomendasi", level: 2 })).toBeVisible();
-  await expect(page.getByText("Rekomendasi GadgetIn · Oktober 2026")).toBeVisible();
-  await expect(section.getByRole("link", { name: /Rekomendasi HP TERBAIK buat OKTOBER 2026/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=QxUnueSg1Rs");
+test("Rekomendasi GadgetIn mengganti rentang harga, menyimpan rentang di URL, dan menautkan video sumber", async ({ page }) => {
+  await page.goto("/trending/rekomendasi");
+  await expect(page.getByRole("heading", { name: "Rekomendasi GadgetIn · Oktober 2026", level: 2 })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Rekomendasi HP TERBAIK buat OKTOBER 2026/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=QxUnueSg1Rs");
   await expect(page.getByRole("button", { name: "Rp2–2,5 juta" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Rp20 juta ke atas" }).click();
-  await expect(page.getByRole("heading", { name: "Apple iPhone 18 Pro Max", level: 3 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Apple iPhone 17 Pro" })).toBeVisible();
+  await expect(page).toHaveURL(/#rentang-20-plus$/);
+  await expect(page.getByRole("heading", { name: "Apple iPhone 18 Pro Max", level: 4 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Detail Apple iPhone 17 Pro" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Rp20 juta ke atas" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Rp1–1,5 juta" }).click();
   await expect(page.getByText(/Tidak ada rekomendasi/)).toBeVisible();
 });
@@ -227,11 +231,16 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await expect(gallery).toContainText("Ilustrasi netral");
 });
 
-test("navigasi Beranda dan halaman utama tetap tersedia", async ({ page }) => {
+test("navigasi utama tersedia dan Trending tetap aktif di tab Rekomendasi", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Website utama" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
-  await page.getByRole("link", { name: "Website utama", exact: true }).click();
+  const nav = page.getByRole("navigation", { name: "Navigasi utama" });
+  await nav.getByRole("link", { name: "Trending" }).click();
+  await expect(page).toHaveURL(/\/trending$/);
+  await page.getByRole("navigation", { name: "Bagian Trending" }).getByRole("link", { name: "Rekomendasi" }).click();
+  await expect(page).toHaveURL(/\/trending\/rekomendasi$/);
+  await expect(nav.getByRole("link", { name: "Trending" })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Katalog" }).click();
   await expect(page.getByRole("heading", { name: "Jelajahi smartphone" })).toBeVisible();
   await expect(page.getByRole("group", { name: "Bahasa" })).toHaveCount(0);
 });
