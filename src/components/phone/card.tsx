@@ -81,7 +81,6 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
         {model && <span className="art-badge"><Box size={14} aria-hidden="true" />3D</span>}
         <span className="art-label">{imageLabel(phone, locale)}</span>
       </Link>
-      <PhoneActions phone={phone} />
     </div>
     <div className="phone-body">
       <div>
@@ -96,9 +95,12 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
       </ul>
       {model ? <ModelCredit model={model} /> : <p className="sr-only">{imageLabel(phone, locale)}</p>}
       {reason && <p className="card-reason">{reason}{meta && <span className="muted block text-xs mt-2">{meta}</span>}</p>}
+    </div>
+    <div className="phone-card-actions">
       <Button asChild variant="secondary" className="phone-detail">
         <Link href={"/phones/" + phone.slug} aria-label={t("Lihat detail ", "Details for ") + phone.name}>{t("Lihat detail", "View details")}</Link>
       </Button>
+      <PhoneActions phone={phone} labeled />
     </div>
   </article>;
 }

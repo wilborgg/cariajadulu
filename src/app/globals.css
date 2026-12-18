@@ -169,8 +169,6 @@ kbd { border: 1px solid var(--line); border-radius: .375rem; color: var(--ink-3)
 .spec-snippets li { display: inline-flex; align-items: center; gap: .3rem; }
 .spec-snippets svg { color: var(--accent); }
 .card-reason { font-size: .88rem; padding-top: .55rem; border-top: 1px solid var(--line); }
-.phone-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem; margin-top: auto; padding-top: .4rem; }
-.phone-card-actions > .button { color: var(--accent); padding-left: .25rem; }
 .phone-actions { gap: .32rem; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .phone-card, .video-card, .pick-card { transition: transform 250ms ease, box-shadow 250ms ease; }
@@ -220,7 +218,10 @@ input:not([type="checkbox"]), select { min-width: 0; }
 .compare-tray { position: sticky; z-index: 8; bottom: max(.75rem, env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; width: fit-content; max-width: 100%; margin: 1.5rem auto 0; padding: .5rem .5rem .5rem 1.375rem; border-radius: 999px; background: var(--dark); color: #d9d5e6; box-shadow: 0 18px 40px rgb(22 19 31 / .28); }
 .compare-tray strong { color: #fff; font-size: .9rem; font-weight: 600; }
 .compare-tray .tray-names { display: flex; flex-wrap: wrap; gap: .375rem; }
-.compare-tray .tray-names li { padding: .375rem .75rem; border-radius: 999px; background: rgb(255 255 255 / .1); color: #fff; font-size: .8125rem; }
+.compare-tray .tray-names li { display: inline-flex; align-items: center; gap: .125rem; padding: .1875rem .1875rem .1875rem .75rem; border-radius: 999px; background: rgb(255 255 255 / .1); color: #fff; font-size: .8125rem; white-space: nowrap; }
+.tray-remove { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; color: #d9d5e6; transition: background-color 150ms ease, color 150ms ease; }
+.tray-remove:hover { background: rgb(255 255 255 / .16); color: #fff; }
+.compare-tray :focus-visible { outline-color: #fff; }
 .compare-tray .button-primary, .compare-tray .button-secondary { background: #fff; border-color: #fff; color: var(--ink); font-weight: 600; }
 .swap-icon { display: inline-grid; place-items: center; }
 .compare-toolbar { display: flex; align-items: end; gap: .55rem; flex-wrap: wrap; margin-block: 1rem; }
@@ -558,12 +559,6 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
 .brand-chip span { color: var(--ink-3); font-size: .75rem; font-weight: 600; }
 .brand-chip[aria-pressed="true"] { border-color: var(--accent-button); background: var(--tint); color: var(--accent-deep); }
 .brand-chip[aria-pressed="true"] span { color: var(--accent-deep); }
-.hidden-note { margin-top: 1rem; color: var(--ink-2); font-size: .875rem; line-height: 1.5; }
-.hidden-note strong { color: var(--ink); font-weight: 600; }
-.hidden-note button { min-height: 32px; padding: 0 .125rem; color: var(--accent); font-weight: 600; }
-.hidden-list { display: grid; gap: .5rem; margin-top: .75rem; padding: 1rem 1.125rem; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); font-size: .8125rem; line-height: 1.5; color: var(--ink-2); }
-.hidden-list li { display: grid; gap: .125rem; }
-.hidden-list b { color: var(--ink); font-weight: 600; }
 .status-note { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: 1rem; padding: .875rem 1.125rem; border-radius: 1.125rem; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); font-size: .875rem; }
 .state-badge { display: inline-flex; align-items: center; gap: .375rem; padding: .25rem .625rem; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: .75rem; font-weight: 600; }
 .state-badge[data-state="Connected"] { background: var(--good-bg); color: var(--good); }
@@ -634,16 +629,17 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
 .filter-form details[open] summary svg { transform: rotate(180deg); }
 .filter-extra { gap: 1.125rem; margin-top: .75rem; }
 .filter-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-.filter-actions .button { min-height: 48px; }
+.filter-actions .button { min-height: 48px; padding-inline: .5rem; }
 .filter-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent-button); color: #fff; font-size: .6875rem; font-weight: 600; }
 .catalog-toolbar { grid-template-columns: minmax(0, 1fr) 13.75rem; }
 .catalog-toolbar .search-box { min-height: 52px; border-color: var(--line); }
 .results-count { margin-block: 1.125rem; color: var(--ink); font-weight: 600; font-size: .9375rem; }
 .results-count span { color: var(--ink-2); }
 .phone-media { position: relative; }
-.phone-media > .phone-actions { position: absolute; top: .625rem; right: .625rem; z-index: 1; }
-.phone-media .phone-actions .button { background: var(--surface); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 2px 8px rgb(22 19 31 / .08); }
-.phone-media .phone-actions .button[aria-pressed="true"] { background: var(--accent-button); border-color: var(--accent-button); color: #fff; }
+.phone-card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: auto; padding: .875rem .375rem .375rem; }
+.phone-card-actions .phone-actions, .phone-card-actions .phone-actions .button, .phone-card-actions > .button { width: 100%; }
+.phone-card-actions .button { padding-inline: .5rem; font-size: .875rem; }
+.phone-card-actions .phone-actions .button:not([aria-pressed="true"]) { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .phone-art { aspect-ratio: 1.35; border-radius: 1.125rem; background: #f1eef9; }
 .phone-art.phone-art-photo { background: #fff; }
 .phone-body { gap: .75rem; padding: .875rem .375rem .375rem; }
@@ -656,7 +652,7 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
 .phone-specs svg { flex: none; margin-top: .05rem; color: var(--accent); }
 .phone-specs .card-chipset { color: var(--ink-2); font-size: .8125rem; font-weight: 400; }
 .phone-specs [data-missing] { color: var(--ink-3); font-style: italic; }
-.phone-detail { width: 100%; margin-top: auto; border-color: var(--line); font-size: .875rem; }
+.phone-detail { border-color: var(--line); }
 .phone-card .model-credit { font-size: .6875rem; }
 .breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; color: var(--ink-3); font-size: .875rem; }
 .breadcrumb li + li::before { content: "/"; margin-right: .5rem; color: #c9c4d6; }
@@ -767,8 +763,6 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
   .product-grid { grid-template-columns: minmax(0, 1fr); }
   .phone-art { min-height: 7.25rem; }
   .phone-art img { max-height: 9rem; }
-  .phone-card-actions .phone-actions { gap: .26rem; }
-  .phone-card-actions .phone-actions .button-icon { min-width: 44px; width: 44px; }
   .gallery-art { min-height: 13.5rem; }
   .detail-copy { grid-row: 1; }
   .compare-table { min-width: calc(6.1rem + var(--compare-columns) * 7.2rem); table-layout: fixed; }
@@ -778,7 +772,11 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
   .compare-table .phone-price strong[data-known="true"] { white-space: nowrap; }
   .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .compare-tray { width: 100%; border-radius: 1.5rem; }
-  .compare-tray .tray-names { display: none; }
+  .compare-tray .tray-names { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; margin-inline: -.25rem; padding-inline: .25rem; scrollbar-width: none; }
+  .compare-tray .tray-names::-webkit-scrollbar { display: none; }
+  .compare-tray { gap: .5rem; padding: .75rem; }
+  .compare-tray strong { padding-left: .5rem; font-size: .8125rem; }
+  .compare-tray > .button { padding-inline: .875rem; font-size: .875rem; }
   .dialog-panel.compare-dialog { inset: auto 0 0; transform: none; max-height: 91dvh; width: 100%; border-radius: 1.5rem 1.5rem 0 0; padding-bottom: 0; animation: fade-in 160ms var(--ease-out); }
   .compare-dialog .compare-toolbar { margin-block: .6rem; }
   .compare-dialog .compare-toolbar .field { flex-basis: 100%; max-width: unset; }
@@ -849,18 +847,16 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
   .mobile-filter .button { width: 100%; border-radius: .875rem; }
   .catalog-results .product-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .catalog-results .phone-card { position: relative; display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: .875rem; padding: .75rem; border-radius: 1.375rem; }
-  .catalog-results .phone-media { position: static; }
-  .catalog-results .phone-media > .phone-actions { top: .75rem; right: .75rem; }
   .catalog-results .phone-art { aspect-ratio: auto; height: 8.25rem; min-height: 0; border-radius: 1rem; }
   .catalog-results .phone-art img { max-height: 7rem; }
   .catalog-results .art-label { left: .25rem; bottom: .25rem; padding: 0 .3rem; font-size: .5625rem; }
   .catalog-results .art-badge { top: .3rem; right: auto; left: .3rem; padding: .1rem .35rem; font-size: .625rem; }
-  .catalog-results .phone-body { gap: .375rem; padding: .125rem 2.75rem 0 0; }
+  .catalog-results .phone-body { gap: .375rem; padding: .125rem 0 0; }
+  .catalog-results .phone-card-actions { grid-column: 1 / -1; padding: .125rem 0 0; }
   .catalog-results .phone-card h3 { font-size: 1rem; }
   .catalog-results .phone-card .phone-price strong { font-size: 1.125rem; }
   .catalog-results .phone-specs { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .75rem; }
   .catalog-results .phone-specs svg { display: none; }
-  .catalog-results .phone-detail { display: none; }
   .detail-actions > .button, .detail-actions .phone-actions, .detail-actions .phone-actions .button { flex: 1 1 100%; width: 100%; }
   .compare-product { flex-direction: column; gap: .5rem; padding: .625rem; }
   .compare-thumb { flex-basis: auto; width: 100%; height: 4rem; }

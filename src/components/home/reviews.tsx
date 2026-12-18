@@ -188,21 +188,16 @@ export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] 
   const [sort, setSort] = useState<"newest" | "views">("newest");
   const [creator, setCreator] = useState("");
   const [brand, setBrand] = useState("");
-  const [showHidden, setShowHidden] = useState(false);
   const [limit, setLimit] = useState(pageSize);
   const creatorId = useId();
   const sortId = useId();
-  const hiddenId = useId();
   const source = fallback ? curated : feed.videos;
   const reference = feedReference(feed.updatedAt);
-  const { shown, hidden } = useMemo(() => splitByTopic(source), [source]);
+  const { shown } = useMemo(() => splitByTopic(source), [source]);
   const creatorNames = [...new Set(source.map((video) => video.creator))].sort((a, b) => a.localeCompare(b, "id"));
   const scope = fallback
     ? newestFirst(shown.filter((video) => !creator || video.creator === creator))
     : filterVideos(shown, { period, sort, creator }, reference);
-  const hiddenScope = fallback
-    ? hidden.filter((video) => !creator || video.creator === creator)
-    : filterVideos(hidden, { period, sort: "newest", creator }, reference);
   const brands = countBrands(scope);
   const activeBrand = brands.some((item) => item.brand === brand) ? brand : "";
   const visible = activeBrand ? scope.filter((video) => video.brand === activeBrand) : scope;
@@ -248,17 +243,6 @@ export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] 
         </div>}
       </div>
       <FeedStatus feed={feed} />
-      {hiddenScope.length > 0 && <div className="hidden-note">
-        <p><strong>{hiddenScope.length} video di luar topik HP</strong> disembunyikan, misalnya jam tangan, TV, atau aksesori.{" "}
-          <button type="button" aria-expanded={showHidden} aria-controls={hiddenId} onClick={() => setShowHidden(!showHidden)}>
-            {showHidden ? "Sembunyikan lagi" : "Lihat daftarnya"}
-          </button>
-        </p>
-        {showHidden && <ul className="hidden-list" id={hiddenId}>
-          {hiddenScope.map((video) => <li key={video.id}><b>{video.creator}</b>
-            <a className="inline-link" href={video.url} target="_blank" rel="noopener noreferrer">{video.title}</a></li>)}
-        </ul>}
-      </div>}
       {page.length ? (sort === "views" && !fallback
         ? <section className="day-group" aria-labelledby="by-views">
           <h2 className="day-title" id="by-views">Tayangan terbanyak<span>{period} hari terakhir</span></h2>
