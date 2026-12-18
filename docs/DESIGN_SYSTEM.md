@@ -19,6 +19,8 @@ Redesign V3 mengikuti canvas Claude Design yang disetujui tim: struktur Nexbit, 
 | Hero | `#5a3ee0` | Panel hero dan CTA penutup |
 | Status | `#dcfce7`/`#166534`, `#fef3c7`/`#92400e`, `#fee2e2`/`#991b1b` | Berhasil, perhatian, gagal |
 
+Tahap 3 (18 Desember 2026 WIB) menerapkan desain ke Katalog, Detail HP, dan Bandingkan. Filter Katalog memakai chip untuk rentang budget, kebutuhan, RAM, penyimpanan, refresh rate, dan tahun rilis, sedangkan merek, chipset, dan baterai tetap memakai select. Tombol Bandingkan pindah ke pojok gambar kartu. Detail HP memakai breadcrumb, panel harga, dan kartu "Disebut GadgetIn" bila HP masuk rekomendasi kreator. Tabel Bandingkan dikelompokkan per bagian spesifikasi dan memberi label Termurah, Terbesar, Tertinggi, Tercepat, atau Teringan. Label itu hanya muncul bila minimal dua HP punya data dengan nilai berbeda.
+
 Tombol berbentuk pill. Kartu bersudut 24 px dengan bayangan lembut. Judul memakai Geist berat 500 dengan letter-spacing negatif. Target sentuh utama minimal 44 px. Ikon Bandingkan memakai dua HP berdampingan (`src/components/ui/icons.tsx`).
 
 ## Rilis Beranda Motion Nav · 17 Desember 2026 WIB

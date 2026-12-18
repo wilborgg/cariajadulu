@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Battery, Box, Cpu, HardDrive } from "lucide-react";
+import { ArrowUpRight, Battery, Box, Cpu, HardDrive } from "lucide-react";
 import type { Model3d, Phone } from "@/lib/data/schema";
 import { getModel3d } from "@/lib/data/catalog";
 import { formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
@@ -73,27 +73,32 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
   const t = useCopy();
   const locale = useLocale();
   const model = getModel3d(phone.slug);
+  const { specs } = phone;
   return <article className="phone-card">
-    <Link className={"phone-art" + (isPhoto(phone) ? " phone-art-photo" : "")} href={"/phones/" + phone.slug} tabIndex={-1} aria-hidden="true">
-      <PhoneImage phone={phone} />
-      {model && <span className="art-badge"><Box size={14} aria-hidden="true" />3D</span>}
-      <span className="art-label">{imageLabel(phone, locale)}</span>
-    </Link>
+    <div className="phone-media">
+      <Link className={"phone-art" + (isPhoto(phone) ? " phone-art-photo" : "")} href={"/phones/" + phone.slug} tabIndex={-1} aria-hidden="true">
+        <PhoneImage phone={phone} />
+        {model && <span className="art-badge"><Box size={14} aria-hidden="true" />3D</span>}
+        <span className="art-label">{imageLabel(phone, locale)}</span>
+      </Link>
+      <PhoneActions phone={phone} />
+    </div>
     <div className="phone-body">
-      <div className="phone-card-meta"><span>{phone.brand}</span></div>
-      <h3><Link href={"/phones/" + phone.slug}>{phone.name}</Link></h3>
+      <div>
+        <p className="phone-brand">{phone.brand}</p>
+        <h3><Link href={"/phones/" + phone.slug}>{phone.name}</Link></h3>
+      </div>
       <PhonePrice phone={phone} />
-      {phone.specs.chipset && <p className="card-chipset"><Cpu size={15} aria-hidden="true" />{phone.specs.chipset}</p>}
-      {(phone.specs.batteryMah || phone.specs.storageGb) && <ul className="spec-snippets">
-        {phone.specs.batteryMah && <li><Battery size={15} aria-hidden="true" />{formatSpec(phone.specs.batteryMah, "mAh", locale)}</li>}
-        {phone.specs.storageGb && <li><HardDrive size={15} aria-hidden="true" />{phone.specs.storageGb} GB</li>}
-      </ul>}
+      <ul className="phone-specs">
+        <li className="card-chipset"><Cpu size={15} aria-hidden="true" />{specs.chipset ?? t("Chipset belum terdata", "Chipset not listed")}</li>
+        <li data-missing={!specs.batteryMah || undefined}><Battery size={15} aria-hidden="true" />{specs.batteryMah ? formatSpec(specs.batteryMah, "mAh", locale) : t("Baterai belum terdata", "Battery not listed")}</li>
+        <li data-missing={!specs.storageGb || undefined}><HardDrive size={15} aria-hidden="true" />{specs.storageGb ? specs.storageGb + " GB" : t("Penyimpanan belum terdata", "Storage not listed")}</li>
+      </ul>
       {model ? <ModelCredit model={model} /> : <p className="sr-only">{imageLabel(phone, locale)}</p>}
       {reason && <p className="card-reason">{reason}{meta && <span className="muted block text-xs mt-2">{meta}</span>}</p>}
-      <div className="phone-card-actions">
-        <Button asChild variant="ghost"><Link href={"/phones/" + phone.slug} aria-label={t("Detail ", "Details for ") + phone.name}>{t("Detail", "Details")} <ArrowRight size={14} aria-hidden="true" /></Link></Button>
-        <PhoneActions phone={phone} />
-      </div>
+      <Button asChild variant="secondary" className="phone-detail">
+        <Link href={"/phones/" + phone.slug} aria-label={t("Lihat detail ", "Details for ") + phone.name}>{t("Lihat detail", "View details")}</Link>
+      </Button>
     </div>
   </article>;
 }

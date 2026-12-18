@@ -239,7 +239,6 @@ input:not([type="checkbox"]), select { min-width: 0; }
 .compare-table thead th { vertical-align: top; }
 .compare-table thead th:first-child { vertical-align: middle; }
 .compare-product-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .4rem; width: 100%; }
-.compare-product img { width: 3.25rem; height: 4.35rem; object-fit: contain; }
 .compare-name { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-wrap: balance; }
 .compare-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 
@@ -615,6 +614,94 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
   .discussed-links a:hover { color: var(--accent-deep); box-shadow: var(--shadow-card); }
 }
 
+/* Tahap 3 · Katalog, Detail HP, Bandingkan */
+.field select { height: 48px; padding: 0 2.5rem 0 1rem; appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A4658' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .875rem center; font-size: .9375rem; }
+.catalog-layout { grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem; }
+.filter-sidebar { padding: 1.25rem; }
+.filter-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: 1.25rem; }
+.filter-head h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; }
+.filter-head span { color: var(--ink-3); font-size: .8125rem; }
+.filter-form { gap: 1.375rem; }
+.filter-group { display: grid; gap: .625rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.filter-group legend { margin-bottom: .625rem; padding: 0; color: var(--ink); font-size: .875rem; font-weight: 600; }
+.filter-chips { display: grid; grid-template-columns: repeat(var(--chip-columns, 2), minmax(0, 1fr)); gap: .5rem; }
+.filter-chip { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .25rem; border: 1.5px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--ink); font-size: .8125rem; font-weight: 500; line-height: 1.2; text-align: center; transition: border-color 150ms ease, background-color 150ms ease; }
+.filter-chip svg { color: var(--accent-button); }
+.filter-chip[aria-pressed="true"] { border-color: var(--accent-button); background: var(--tint); color: var(--accent-deep); font-weight: 600; }
+.filter-form details summary { display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: .875rem; font-weight: 600; list-style: none; }
+.filter-form details summary::-webkit-details-marker { display: none; }
+.filter-form details summary svg { color: var(--ink-2); transition: transform 200ms var(--ease-out); }
+.filter-form details[open] summary svg { transform: rotate(180deg); }
+.filter-extra { gap: 1.125rem; margin-top: .75rem; }
+.filter-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.filter-actions .button { min-height: 48px; }
+.filter-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent-button); color: #fff; font-size: .6875rem; font-weight: 600; }
+.catalog-toolbar { grid-template-columns: minmax(0, 1fr) 13.75rem; }
+.catalog-toolbar .search-box { min-height: 52px; border-color: var(--line); }
+.results-count { margin-block: 1.125rem; color: var(--ink); font-weight: 600; font-size: .9375rem; }
+.results-count span { color: var(--ink-2); }
+.phone-media { position: relative; }
+.phone-media > .phone-actions { position: absolute; top: .625rem; right: .625rem; z-index: 1; }
+.phone-media .phone-actions .button { background: var(--surface); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 2px 8px rgb(22 19 31 / .08); }
+.phone-media .phone-actions .button[aria-pressed="true"] { background: var(--accent-button); border-color: var(--accent-button); color: #fff; }
+.phone-art { aspect-ratio: 1.35; border-radius: 1.125rem; background: #f1eef9; }
+.phone-art.phone-art-photo { background: #fff; }
+.phone-body { gap: .75rem; padding: .875rem .375rem .375rem; }
+.phone-brand { color: var(--ink-3); font-size: .8125rem; }
+.phone-card h3 { margin-top: .125rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.phone-card h3 a { color: var(--ink); }
+.phone-card .phone-price strong { font-size: 1.375rem; }
+.phone-specs { display: grid; gap: .45rem; color: var(--ink-2); font-size: .8125rem; line-height: 1.4; }
+.phone-specs li { display: flex; align-items: flex-start; gap: .5rem; }
+.phone-specs svg { flex: none; margin-top: .05rem; color: var(--accent); }
+.phone-specs .card-chipset { color: var(--ink-2); font-size: .8125rem; font-weight: 400; }
+.phone-specs [data-missing] { color: var(--ink-3); font-style: italic; }
+.phone-detail { width: 100%; margin-top: auto; border-color: var(--line); font-size: .875rem; }
+.phone-card .model-credit { font-size: .6875rem; }
+.breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; color: var(--ink-3); font-size: .875rem; }
+.breadcrumb li + li::before { content: "/"; margin-right: .5rem; color: #c9c4d6; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink-2); }
+.breadcrumb a:hover { color: var(--accent-deep); }
+.breadcrumb [aria-current="page"] { color: var(--ink); font-weight: 500; }
+.detail-page { padding-top: 1.75rem; }
+.detail-hero { margin-top: 1rem; }
+.detail-copy { gap: 1rem; }
+.detail-copy h1 { font-size: clamp(2.4rem, 4.4vw, 3.5rem); line-height: 1.04; }
+.detail-needs a { min-height: 36px; padding: .25rem .875rem; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: .8125rem; }
+.price-panel { align-self: stretch; padding: 1.125rem 1.25rem; border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow-card); }
+.price-panel .phone-price strong { font-size: 1.875rem; letter-spacing: -.03em; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
+.detail-actions > .button, .detail-actions .phone-actions .button { min-height: 52px; padding: 0 1.5rem; }
+.detail-actions .phone-actions .button { border: 1.5px solid var(--accent-button); background: var(--surface); color: var(--accent-deep); }
+.detail-actions .phone-actions .button[aria-pressed="true"] { background: var(--accent-button); color: #fff; }
+.mention-card { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding: 1.25rem 1.5rem; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.mention-card > div { flex: 1; min-width: 16rem; }
+.mention-card h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
+.mention-card p { margin-top: .375rem; color: var(--ink-2); font-size: .9375rem; line-height: 1.55; }
+.empty-note { display: grid; justify-items: start; gap: .5rem; padding: 1.5rem; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.empty-note h3 { font-size: 1.125rem; }
+.empty-note p { max-width: 60ch; color: var(--ink-2); font-size: .9375rem; }
+.compare-table thead th { background: var(--bg); border-right-color: transparent; padding: .75rem .375rem; vertical-align: stretch; }
+.compare-table thead th:first-child { background: var(--bg); vertical-align: top; }
+.compare-legend { display: block; padding: .5rem .5rem 0 .375rem; color: var(--ink-2); font-size: .8125rem; font-weight: 400; line-height: 1.5; }
+.compare-legend b { color: var(--accent-deep); font-weight: 600; }
+.compare-product { display: flex; align-items: flex-start; gap: .75rem; height: 100%; padding: .75rem; border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow-card); }
+.compare-thumb { display: grid; place-items: center; flex: 0 0 4.5rem; height: 4.5rem; overflow: hidden; border-radius: .875rem; background: #f1eef9; }
+.compare-product .compare-thumb img { width: auto; max-width: 92%; height: 92%; object-fit: contain; }
+.compare-product-copy { display: grid; gap: .125rem; flex: 1; min-width: 0; }
+.compare-brand { color: var(--ink-3); font-size: .75rem; font-weight: 400; }
+.compare-name { min-height: 28px; font-size: 1rem; line-height: 1.3; }
+.compare-price { color: var(--ink-2); font-size: .8125rem; font-weight: 400; }
+.compare-product small { color: var(--ink-3); font-size: .6875rem; font-weight: 400; }
+.compare-remove { flex: none; background: var(--bg); }
+.compare-table .group-row th { position: static; width: auto; padding: .625rem .83rem; background: var(--bg); color: var(--ink-3); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.compare-table td[data-missing] { color: var(--ink-3); }
+.best-badge { display: inline-flex; margin: .25rem 0 0 .375rem; padding: .125rem .5rem; border-radius: 999px; background: var(--tint); color: var(--accent-deep); font-size: .6875rem; font-weight: 600; white-space: nowrap; }
+.compare-note { margin-top: .875rem; }
+@media (hover: hover) and (pointer: fine) {
+  .filter-chip:not([aria-pressed="true"]):hover { border-color: var(--accent-button); }
+}
+
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sheet-in { from { opacity: .6; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes route-arrival { from { opacity: .86; } to { opacity: 1; } }
@@ -744,4 +831,40 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
 @media (forced-colors: active) {
   .segmented button[aria-pressed="true"], .trending-tabs a[aria-current="page"], .choice-chip[aria-pressed="true"],
   .brand-chip[aria-pressed="true"], .range-chip[aria-pressed="true"] { outline: 2px solid CanvasText; }
+}
+
+/* Tahap 3 · responsif */
+@media (max-width: 63.9rem) {
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+  .dialog-sheet .filter-form { padding-bottom: 0; }
+  .dialog-sheet .filter-actions { position: sticky; bottom: calc(max(1.25rem, env(safe-area-inset-bottom, 0px)) * -1); margin-inline: -1.25rem; padding: .75rem 1.25rem max(1.25rem, env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+  .dialog-sheet .filter-actions .button { min-height: 52px; }
+}
+@media (max-width: 39rem) {
+  .catalog-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .catalog-toolbar > .phone-search { grid-column: 1 / -1; }
+  .catalog-sort { order: 2; font-size: 0; gap: 0; }
+  .catalog-sort select { height: 44px; }
+  .mobile-filter { order: 1; }
+  .mobile-filter .button { width: 100%; border-radius: .875rem; }
+  .catalog-results .product-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .catalog-results .phone-card { position: relative; display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: .875rem; padding: .75rem; border-radius: 1.375rem; }
+  .catalog-results .phone-media { position: static; }
+  .catalog-results .phone-media > .phone-actions { top: .75rem; right: .75rem; }
+  .catalog-results .phone-art { aspect-ratio: auto; height: 8.25rem; min-height: 0; border-radius: 1rem; }
+  .catalog-results .phone-art img { max-height: 7rem; }
+  .catalog-results .art-label { left: .25rem; bottom: .25rem; padding: 0 .3rem; font-size: .5625rem; }
+  .catalog-results .art-badge { top: .3rem; right: auto; left: .3rem; padding: .1rem .35rem; font-size: .625rem; }
+  .catalog-results .phone-body { gap: .375rem; padding: .125rem 2.75rem 0 0; }
+  .catalog-results .phone-card h3 { font-size: 1rem; }
+  .catalog-results .phone-card .phone-price strong { font-size: 1.125rem; }
+  .catalog-results .phone-specs { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .75rem; }
+  .catalog-results .phone-specs svg { display: none; }
+  .catalog-results .phone-detail { display: none; }
+  .detail-actions > .button, .detail-actions .phone-actions, .detail-actions .phone-actions .button { flex: 1 1 100%; width: 100%; }
+  .compare-product { flex-direction: column; gap: .5rem; padding: .625rem; }
+  .compare-thumb { flex-basis: auto; width: 100%; height: 4rem; }
+  .compare-remove { position: absolute; top: .875rem; right: .625rem; width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+  .compare-table thead th { position: relative; }
+  .compare-legend { display: none; }
 }

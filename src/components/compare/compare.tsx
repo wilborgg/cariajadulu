@@ -7,9 +7,9 @@ import { updateSelections, useSelections } from "@/components/layout/providers";
 import { useCopy, useLocale } from "@/components/layout/locale";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/sections";
-import { imageLabel, ModelCredit, PhoneImage, PhonePrice, PriceNote } from "@/components/phone/card";
+import { imageLabel, ModelCredit, PhoneImage, PhonePrice } from "@/components/phone/card";
 import { getModel3d, getPhone, phones } from "@/lib/data/catalog";
-import { formatSpec, specGroupsFor } from "@/lib/data/labels";
+import { formatPrice, formatSpec, specGroupsFor } from "@/lib/data/labels";
 import type { Phone } from "@/lib/data/schema";
 import { compareLimit, compareSlugs, toggleCompared } from "@/lib/storage/selections";
 
@@ -22,6 +22,20 @@ export function differs(values: (string | number | null)[]) {
   return new Set(values.filter((value) => value !== null)).size > 1;
 }
 
+// Label nilai terbaik hanya dihitung dari data yang tersedia, minimal dua HP dengan nilai berbeda.
+const bestRules: Partial<Record<keyof Phone["specs"] | "price", { mode: "max" | "min"; label: string }>> = {
+  price: { mode: "min", label: "Termurah" }, ramGb: { mode: "max", label: "Terbesar" },
+  storageGb: { mode: "max", label: "Terbesar" }, refreshHz: { mode: "max", label: "Tertinggi" },
+  batteryMah: { mode: "max", label: "Terbesar" }, chargingW: { mode: "max", label: "Tercepat" },
+  weightG: { mode: "min", label: "Teringan" },
+};
+export function bestValue(values: (string | number | null)[], mode: "max" | "min") {
+  const known = values.filter((value): value is number => typeof value === "number");
+  if (known.length < 2 || new Set(known).size < 2) return null;
+  return mode === "max" ? Math.max(...known) : Math.min(...known);
+}
+const BestBadge = ({ label }: { label: string }) => <span className="best-badge">{label}</span>;
+
 export function CompareView({ shared, onClose }: { shared?: string[]; onClose: () => void }) {
   const t = useCopy();
   const locale = useLocale();
@@ -32,9 +46,12 @@ export function CompareView({ shared, onClose }: { shared?: string[]; onClose: (
   const [edited, setEdited] = useState<string[]>();
   const slugs = (edited ?? shared ?? compared).filter((slug) => Boolean(getPhone(slug)));
   const selected = slugs.map((slug) => getPhone(slug)!);
-  const fields = specGroupsFor(locale).flatMap((group) => group.fields).filter(([key]) =>
-    compareFields.includes(key) && (!differentOnly || differs(selected.map((phone) => phone.specs[key]))));
+  const groups = specGroupsFor(locale).map((group) => ({ title: group.title, fields: group.fields.filter(([key]) =>
+    compareFields.includes(key) && (!differentOnly || differs(selected.map((phone) => phone.specs[key])))) }))
+    .filter((group) => group.fields.length > 0);
+  const fields = groups.flatMap((group) => group.fields);
   const pricesDiffer = differs(selected.map((phone) => phone.priceIdr));
+  const cheapest = bestValue(selected.map((phone) => phone.priceIdr), "min");
 
   function save(selection: string[]) {
     updateSelections((state) => ({ ...state, compared: selection }));
@@ -93,30 +110,47 @@ export function CompareView({ shared, onClose }: { shared?: string[]; onClose: (
           <p className="muted compare-hint">{t("Geser tabel untuk melihat HP berikutnya. Warna menandai perbedaan yang terdata.", "Scroll the table to see more phones. Color highlights confirmed differences.")}</p>
           <div className="compare-scroll" tabIndex={0} role="region" aria-label={t("Tabel perbandingan yang dapat digeser", "Scrollable comparison table")}>
             <table className="compare-table" style={{ "--compare-columns": selected.length } as CSSProperties}>
-              <thead><tr><th scope="col">{t("Spesifikasi", "Specs")}</th>{selected.map((phone) => { const model = getModel3d(phone.slug); return <th scope="col" key={phone.slug}>
-                <div className="compare-product">
-                  <div className="compare-product-top">
-                    <PhoneImage phone={phone} />
+              <thead><tr>
+                <th scope="col"><span className="sr-only">{t("Spesifikasi", "Specs")}</span>
+                  <span className="compare-legend" aria-hidden="true">Label seperti <b>Terbesar</b> cuma membandingkan data yang tersedia.</span></th>
+                {selected.map((phone) => { const model = getModel3d(phone.slug); return <th scope="col" key={phone.slug}>
+                  <div className="compare-product">
+                    <div className="compare-thumb"><PhoneImage phone={phone} /></div>
+                    <div className="compare-product-copy">
+                      <span className="compare-brand">{phone.brand}</span>
+                      <Link className="compare-name" href={"/phones/" + phone.slug} onClick={onClose}>{phone.name}</Link>
+                      <span className="compare-price">{formatPrice(phone.priceIdr, locale)}</span>
+                      <small>{model ? <ModelCredit model={model} /> : imageLabel(phone, locale)}</small>
+                    </div>
                     <Button size="icon" variant="ghost" className="compare-remove" aria-label={t("Hapus ", "Remove ") + phone.name} onClick={() => toggle(phone.slug)}><X size={17} aria-hidden="true" /></Button>
                   </div>
-                  <Link className="compare-name" href={"/phones/" + phone.slug} onClick={onClose}>{phone.name}</Link>
-                  <small className="muted">{model ? <ModelCredit model={model} /> : imageLabel(phone, locale)}</small>
-                </div>
-              </th>; })}</tr></thead>
-              <tbody>
-                {(!differentOnly || pricesDiffer) && <tr><th scope="row">{t("Harga referensi", "Reference price")}</th>
-                  {selected.map((phone) => <td key={phone.slug} className={pricesDiffer && phone.priceIdr !== null ? "different" : undefined}><PhonePrice phone={phone} /></td>)}
-                </tr>}
-                {fields.map(([key, label, unit]) => {
-                  const different = differs(selected.map((phone) => phone.specs[key]));
-                  return <tr key={key}><th scope="row">{label}</th>{selected.map((phone) =>
-                    <td key={phone.slug} className={different && phone.specs[key] !== null ? "different" : undefined}>{formatSpec(phone.specs[key], unit, locale)}</td>)}</tr>;
+                </th>; })}
+              </tr></thead>
+              {(!differentOnly || pricesDiffer) && <tbody>
+                <tr className="group-row"><th scope="rowgroup" colSpan={selected.length + 1}>Harga</th></tr>
+                <tr><th scope="row">{t("Harga referensi", "Reference price")}</th>
+                  {selected.map((phone) => <td key={phone.slug} className={pricesDiffer && phone.priceIdr !== null ? "different" : undefined}>
+                    <PhonePrice phone={phone} />{cheapest !== null && phone.priceIdr === cheapest && <BestBadge label={bestRules.price!.label} />}</td>)}
+                </tr>
+              </tbody>}
+              {groups.map((group) => <tbody key={group.title}>
+                <tr className="group-row"><th scope="rowgroup" colSpan={selected.length + 1}>{group.title}</th></tr>
+                {group.fields.map(([key, label, unit]) => {
+                  const values = selected.map((phone) => phone.specs[key]);
+                  const different = differs(values);
+                  const rule = bestRules[key];
+                  const best = rule ? bestValue(values, rule.mode) : null;
+                  return <tr key={key}><th scope="row">{label}</th>{selected.map((phone) => {
+                    const value = phone.specs[key];
+                    return <td key={phone.slug} className={different && value !== null ? "different" : undefined} data-missing={value === null || undefined}>
+                      {formatSpec(value, unit, locale)}{best !== null && value === best && <BestBadge label={rule!.label} />}</td>;
+                  })}</tr>;
                 })}
-                {differentOnly && !pricesDiffer && fields.length === 0 && <tr><td colSpan={selected.length + 1}>{t("Belum ada perbedaan dari data yang tersedia.", "No differences in the available data.")}</td></tr>}
-              </tbody>
+              </tbody>)}
+              {differentOnly && !pricesDiffer && fields.length === 0 && <tbody><tr><td colSpan={selected.length + 1}>{t("Belum ada perbedaan dari data yang tersedia.", "No differences in the available data.")}</td></tr></tbody>}
             </table>
           </div>
-          {(!differentOnly || pricesDiffer) && selected.some((phone) => phone.priceSource) && <PriceNote className="compare-note" />}
+          <p className="price-note compare-note">*Harga dapat berubah sewaktu-waktu. Data belum tersedia berarti angkanya belum ada di data katalog kami.</p>
           {addForm}
           <div className="compare-footer">
             <Button variant="ghost" onClick={onClose}>{t("Kembali ke hasil", "Back to results")}</Button>

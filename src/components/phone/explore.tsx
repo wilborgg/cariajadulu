@@ -2,61 +2,84 @@
 
 import { useCopy, useLocale } from "@/components/layout/locale";
 import { useSearchParams } from "next/navigation";
-import { SlidersHorizontal, X, SearchX } from "lucide-react";
+import { ChevronDown, SlidersHorizontal, X, SearchX } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Empty } from "@/components/ui/sections";
 import { phones } from "@/lib/data/catalog";
 import { filterKeys, filterPhones, parseFilters, type Filters } from "@/lib/data/filters";
 import { localize, type Locale } from "@/lib/i18n";
 import { budgets, englishBudgets, needLabelsFor, formatPrice, formatNumber } from "@/lib/data/labels";
-import { brands } from "@/lib/data/schema";
+import { brands, type Need } from "@/lib/data/schema";
+import { needIcons } from "@/components/home/need-icons";
 import { PhoneSearch } from "./search";
 import { PhoneCard, priceNote } from "./card";
 import { ComparisonTray } from "./actions";
 
 const present = <T extends number | string>(values: (T | null)[]) => [...new Set(values.filter((v): v is T => v !== null))];
-const filterOptionsFor = (locale: Locale) => [
-  { name: "budget", label: localize(locale, ["Rentang budget", "Budget range"]), options: Object.entries(budgets).map(([key, budget]): [string, string] => [key, locale === "id" ? budget.label : englishBudgets[key as keyof typeof budgets]]) },
-  { name: "brand", label: localize(locale, ["Merek", "Brand"]), options: brands.map((brand): [string, string] => [brand, brand]) },
-  { name: "need", label: localize(locale, ["Kebutuhan", "Use case"]), options: Object.entries(needLabelsFor(locale)) },
-  { name: "chipset", label: "Chipset", options: present(phones.map((phone) => phone.specs.chipset)).sort().map((value): [string, string] => [value, value]) },
-  { name: "ram", label: localize(locale, ["RAM fisik", "Physical RAM"]), options: present(phones.map((phone) => phone.specs.ramGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
-  { name: "storage", label: localize(locale, ["Penyimpanan", "Storage"]), options: present(phones.map((phone) => phone.specs.storageGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
-  { name: "battery", label: localize(locale, ["Baterai minimal", "Minimum battery"]), options: [4500, 5000, 5500, 6000, 6500].map((v): [string, string] => [String(v), formatNumber(v, locale) + " mAh"]) },
-  { name: "refresh", label: localize(locale, ["Refresh rate minimal", "Minimum refresh rate"]), options: [90, 120, 144].map((v): [string, string] => [String(v), v + " Hz"]) },
-  { name: "year", label: localize(locale, ["Tahun rilis", "Release year"]), options: present(phones.map((phone) => phone.releaseDate?.slice(0, 4) ?? null)).sort().reverse().map((v): [string, string] => [v, v]) },
-] as const;
+type FilterField = { name: keyof Filters; label: string; kind: "chips" | "select"; columns?: number; icons?: boolean; options: [string, string][] };
+const filterOptionsFor = (locale: Locale): FilterField[] => [
+  { name: "budget", kind: "chips", columns: 2, label: localize(locale, ["Rentang budget", "Budget range"]), options: Object.entries(budgets).map(([key, budget]): [string, string] => [key, locale === "id" ? budget.label : englishBudgets[key as keyof typeof budgets]]) },
+  { name: "brand", kind: "select", label: localize(locale, ["Merek", "Brand"]), options: brands.map((brand): [string, string] => [brand, brand]) },
+  { name: "need", kind: "chips", columns: 2, icons: true, label: localize(locale, ["Kebutuhan", "Use case"]), options: Object.entries(needLabelsFor(locale)) },
+  { name: "chipset", kind: "select", label: "Chipset", options: present(phones.map((phone) => phone.specs.chipset)).sort().map((value): [string, string] => [value, value]) },
+  { name: "ram", kind: "chips", columns: 3, label: localize(locale, ["RAM fisik", "Physical RAM"]), options: present(phones.map((phone) => phone.specs.ramGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
+  { name: "storage", kind: "chips", columns: 2, label: localize(locale, ["Penyimpanan", "Storage"]), options: present(phones.map((phone) => phone.specs.storageGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
+  { name: "battery", kind: "select", label: localize(locale, ["Baterai minimal", "Minimum battery"]), options: [4500, 5000, 5500, 6000, 6500].map((v): [string, string] => [String(v), formatNumber(v, locale) + " mAh"]) },
+  { name: "refresh", kind: "chips", columns: 3, label: localize(locale, ["Refresh rate minimal", "Minimum refresh rate"]), options: [90, 120, 144].map((v): [string, string] => [String(v), v + " Hz"]) },
+  { name: "year", kind: "chips", columns: 2, label: localize(locale, ["Tahun rilis", "Release year"]), options: present(phones.map((phone) => phone.releaseDate?.slice(0, 4) ?? null)).sort().reverse().map((v): [string, string] => [v, v]) },
+];
+
+function ChipGroup({ field, value }: { field: FilterField; value: string }) {
+  const [current, setCurrent] = useState(value);
+  return (
+    <fieldset className="filter-group">
+      <legend>{field.label}</legend>
+      <div className="filter-chips" style={{ "--chip-columns": field.columns ?? 2 } as CSSProperties}>
+        {field.options.map(([key, text]) => {
+          const Icon = field.icons ? needIcons[key as Need] : null;
+          return <button key={key} type="button" className="filter-chip" aria-pressed={current === key}
+            onClick={() => setCurrent(current === key ? "" : key)}>{Icon && <Icon size={16} aria-hidden="true" />}{text}</button>;
+        })}
+      </div>
+      <input type="hidden" name={field.name} value={current} />
+    </fieldset>
+  );
+}
 
 function FilterForm({ filters, onApply, onReset }: { filters: Filters; onApply: (form: FormData) => void; onReset: () => void }) {
   const t = useCopy();
   const options = filterOptionsFor(useLocale());
-  const renderFilter = ({ name, label, options }: ReturnType<typeof filterOptionsFor>[number]) => (
-    <label className="field" key={name}>{label}
-      <select name={name} defaultValue={filters[name] ?? ""}><option value="">{t("Semua", "All")}</option>
-        {options.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+  const render = (field: FilterField) => field.kind === "chips"
+    ? <ChipGroup key={field.name} field={field} value={String(filters[field.name] ?? "")} />
+    : <label className="field" key={field.name}>{field.label}
+      <select name={field.name} defaultValue={String(filters[field.name] ?? "")}>
+        <option value="">{field.name === "brand" ? t("Semua merek", "All brands") : t("Semua", "All")}</option>
+        {field.options.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
       </select>
-    </label>
-  );
+    </label>;
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onApply(new FormData(event.currentTarget));
   }
+  const extra = options.slice(3);
   return (
     <form className="filter-form" onSubmit={submit}>
-      {renderFilter(options[0])}
+      {render(options[0])}
       <label className="field">{t("Budget maksimal (Rp)", "Maximum budget (Rp)")}
         <input name="maxPrice" type="number" min={1} max={100000000} step={1} inputMode="numeric" placeholder={t("Mis. 3000000", "e.g. 3000000")} defaultValue={filters.maxPrice ?? ""} />
       </label>
-      {options.slice(1, 3).map(renderFilter)}
-      <details open={options.slice(3).some(({ name }) => filters[name] !== undefined) || undefined}>
-        <summary>{t("Filter spesifikasi", "Specification filters")}</summary>
-        <div className="filter-extra">{options.slice(3).map(renderFilter)}</div>
+      {options.slice(1, 3).map(render)}
+      <details open={extra.some(({ name }) => filters[name] !== undefined) || undefined}>
+        <summary>{t("Filter spesifikasi", "Specification filters")}<ChevronDown size={17} aria-hidden="true" /></summary>
+        <div className="filter-extra">{extra.map(render)}</div>
       </details>
-      <Button type="submit" variant="primary">{t("Terapkan filter", "Apply filters")}</Button>
-      <Button type="button" variant="ghost" onClick={onReset}>{t("Reset filter", "Reset filters")}</Button>
+      <div className="filter-actions">
+        <Button type="button" variant="secondary" onClick={onReset}>{t("Reset filter", "Reset filters")}</Button>
+        <Button type="submit" variant="primary">{t("Terapkan filter", "Apply filters")}</Button>
+      </div>
     </form>
   );
 }
@@ -106,14 +129,14 @@ export function ExploreCatalog() {
   return (
     <div className="catalog-layout">
       <aside className="filter-sidebar" aria-label={t("Filter smartphone", "Phone filters")}>
-        <h2><SlidersHorizontal size={19} /> Filter</h2>
+        <div className="filter-head"><h2>Filter</h2><span>{t("Pilih lalu terapkan", "Choose, then apply")}</span></div>
         <FilterForm key={paramsKey} filters={filters} onApply={apply} onReset={reset} />
       </aside>
       <div className="catalog-results">
         <h2 className="sr-only">{t("Hasil katalog", "Catalog results")}</h2>
         <div className="catalog-toolbar">
           <PhoneSearch key={filters.q ?? ""} initial={filters.q} onQuery={(q) => replace({ q })} />
-          <label className="field">{t("Urutkan", "Sort by")}
+          <label className="field catalog-sort">{t("Urutkan", "Sort by")}
             <select value={filters.sort} onChange={(event) => replace({ sort: parseFilters({ get: () => event.target.value }).sort })}>
               <option value="name">{t("Nama A–Z", "Name A–Z")}</option><option value="price-asc">{t("Harga terendah", "Lowest price")}</option>
               <option value="price-desc">{t("Harga tertinggi", "Highest price")}</option><option value="newest">{t("Rilis terbaru", "Newest release")}</option>
@@ -121,10 +144,9 @@ export function ExploreCatalog() {
           </label>
           <div className="mobile-filter">
             <Dialog open={dialog} onOpenChange={setDialog}>
-              <DialogTrigger asChild><Button><SlidersHorizontal size={17} /> Filter</Button></DialogTrigger>
+              <DialogTrigger asChild><Button variant="secondary"><SlidersHorizontal size={17} aria-hidden="true" /> Filter{chips.length > 0 && <span className="filter-count">{chips.length}</span>}</Button></DialogTrigger>
               <DialogContent title={t("Filter smartphone", "Phone filters")} description={t("Saring katalog berdasarkan budget, kebutuhan, dan spesifikasi.", "Filter by budget, use case, and specifications.")} sheet>
                 <FilterForm key={paramsKey} filters={filters} onApply={apply} onReset={reset} />
-                <DialogClose asChild><Button variant="ghost">{t("Kembali ke katalog", "Back to the catalog")}</Button></DialogClose>
               </DialogContent>
             </Dialog>
           </div>
@@ -148,7 +170,7 @@ export function ExploreCatalog() {
               <PhoneCard phone={phone} />
             </motion.div>))}
           </div>
-          {visible < result.length && <div className="center mt-7"><Button onClick={() => setVisible((count) => count + 9)}>{t("Muat lebih banyak", "Load more")}</Button></div>}
+          {visible < result.length && <div className="load-more"><Button variant="secondary" onClick={() => setVisible((count) => count + 9)}>{t("Muat lebih banyak", "Load more")}</Button></div>}
         </> : <Empty title={t("Belum ada smartphone yang cocok", "No matching phones")} icon={SearchX} action={<Button onClick={reset}>{t("Reset filter", "Reset filters")}</Button>}>
           {t("Kurangi jumlah filter atau gunakan kata kunci yang lebih pendek.", "Remove some filters or try a shorter search term.")}
         </Empty>}
