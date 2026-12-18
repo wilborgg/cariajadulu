@@ -26,7 +26,8 @@ export function filterPhones(catalog: Phone[], filters: Filters) {
     (!range || p.priceIdr !== null && p.priceIdr >= range.min && p.priceIdr <= range.max) &&
     (!filters.maxPrice || p.priceIdr !== null && p.priceIdr <= filters.maxPrice) &&
     (!filters.brand || p.brand === filters.brand) &&
-    (!filters.need || p.needs.includes(filters.need)) &&
+    (!filters.need || p.needs.includes(filters.need) &&
+      (filters.need !== "battery-life" || p.specs.batteryMah !== null && p.specs.batteryMah >= 6000)) &&
     (!filters.chipset || p.specs.chipset === filters.chipset) &&
     (!filters.ram || p.specs.ramGb === filters.ram) &&
     (!filters.storage || p.specs.storageGb === filters.storage) &&
@@ -38,6 +39,21 @@ export function filterPhones(catalog: Phone[], filters: Filters) {
     if (filters.sort === "price-asc") return (a.priceIdr ?? Infinity) - (b.priceIdr ?? Infinity);
     if (filters.sort === "price-desc") return (b.priceIdr ?? -Infinity) - (a.priceIdr ?? -Infinity);
     if (filters.sort === "newest") return (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "");
+    // With a use-case or minimum specification selected, show the strongest
+    // matching specifications first. Explicit price/date sorts still win.
+    const descending = (left: number | null, right: number | null) => (right ?? -Infinity) - (left ?? -Infinity);
+    const ascending = (left: number | null, right: number | null) => (left ?? Infinity) - (right ?? Infinity);
+    let relevance = 0;
+    if (filters.need === "battery-life" || filters.battery) relevance = descending(a.specs.batteryMah, b.specs.batteryMah);
+    else if (filters.need === "compact") relevance = ascending(a.specs.weightG, b.specs.weightG);
+    else if (filters.need === "gaming") relevance = descending(a.specs.ramGb, b.specs.ramGb) || descending(a.specs.refreshHz, b.specs.refreshHz);
+    else if (filters.need === "content-creator") relevance = descending(a.specs.storageGb, b.specs.storageGb);
+    else if (filters.need === "daily-driver") relevance = descending(a.specs.batteryMah, b.specs.batteryMah);
+    else if (filters.need === "best-value") relevance = ascending(a.priceIdr, b.priceIdr);
+    else if (filters.refresh) relevance = descending(a.specs.refreshHz, b.specs.refreshHz);
+    else if (filters.ram) relevance = descending(a.specs.ramGb, b.specs.ramGb);
+    else if (filters.storage) relevance = descending(a.specs.storageGb, b.specs.storageGb);
+    if (relevance) return relevance;
     if ((a.priceIdr === null) !== (b.priceIdr === null)) return a.priceIdr === null ? 1 : -1;
     return a.name.localeCompare(b.name, "id");
   });

@@ -13,12 +13,12 @@ export const needLabels: Record<Need, string> = {
 };
 
 export const budgets = {
-  "under-2": { label: "Di bawah Rp2 juta", min: 0, max: 1_999_999 },
+  "under-2": { label: "< Rp2 juta", min: 0, max: 1_999_999 },
   "2-3": { label: "Rp2–3 juta", min: 2_000_000, max: 2_999_999 },
   "3-5": { label: "Rp3–5 juta", min: 3_000_000, max: 4_999_999 },
   "5-8": { label: "Rp5–8 juta", min: 5_000_000, max: 7_999_999 },
   "8-12": { label: "Rp8–12 juta", min: 8_000_000, max: 12_000_000 },
-  "over-12": { label: "Di atas Rp12 juta", min: 12_000_001, max: Infinity },
+  "over-12": { label: "> Rp12 juta", min: 12_000_001, max: Infinity },
 } as const;
 export type Budget = keyof typeof budgets;
 export const budgetShortLabels: Record<Budget, string> = {

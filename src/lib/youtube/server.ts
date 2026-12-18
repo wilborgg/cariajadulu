@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { z } from "zod";
-import { creators, curated } from "@/lib/data/catalog";
+import { creators, curated, demoSlugs } from "@/lib/data/catalog";
 import { feedFromBatch, fetchVideoBatch, type Feed, type Review } from "./adapter";
 
 const key = z.string().trim().min(1).safeParse(process.env.YOUTUBE_API_KEY);
@@ -24,5 +24,7 @@ export const curatedReviews: Review[] = curated.videos.filter((video) => video.p
 export const getFeed = cache(async (): Promise<Feed> => {
   if (!key.success) return feedFromBatch(null, false, seconds);
   const batch = await cachedBatch().catch(() => null);
-  return feedFromBatch(batch, true, seconds);
+  const feed = feedFromBatch(batch, true, seconds);
+  const demoSet = new Set<string>(demoSlugs);
+  return { ...feed, videos: feed.videos.filter((video) => video.phoneSlug !== null && demoSet.has(video.phoneSlug)) };
 });

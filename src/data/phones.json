@@ -358,7 +358,6 @@
     },
     "needs": [
       "daily-driver",
-      "battery-life",
       "best-value"
     ],
     "image": {
@@ -886,8 +885,7 @@
     },
     "needs": [
       "content-creator",
-      "photography",
-      "battery-life"
+      "photography"
     ],
     "image": {
       "src": "https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-cn.jpg",
@@ -938,7 +936,6 @@
     },
     "needs": [
       "daily-driver",
-      "battery-life",
       "best-value"
     ],
     "image": {
@@ -991,7 +988,6 @@
     },
     "needs": [
       "daily-driver",
-      "battery-life",
       "best-value"
     ],
     "image": {
@@ -1221,8 +1217,13 @@
       "16e"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 12749000,
+    "priceSource": {
+      "name": "Digimap Indonesia",
+      "url": "https://www.digimap.co.id/products/iphone-16e-5",
+      "checkedAt": "2026-12-18",
+      "note": "128 GB; harga normal sebelum promo"
+    },
     "specs": {
       "chipset": "Apple A18",
       "cpu": "6 inti",
@@ -1268,8 +1269,13 @@
       "iPhone 16"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 18499000,
+    "priceSource": {
+      "name": "Digimap Indonesia",
+      "url": "https://www.digimap.co.id/products/iphone-39",
+      "checkedAt": "2026-12-18",
+      "note": "128 GB"
+    },
     "specs": {
       "chipset": "Apple A18",
       "cpu": "6 inti",
@@ -1507,14 +1513,19 @@
       "Honor 400 5G"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 6999000,
+    "priceSource": {
+      "name": "Maju Hardware di Blibli",
+      "url": "https://www.blibli.com/merchant/maju-hardware-group-flagship-store/MAH-60042?page=5&start=160",
+      "checkedAt": "2026-12-18",
+      "note": "12 GB / 512 GB"
+    },
     "specs": {
       "chipset": "Snapdragon 7 Gen 3",
       "cpu": null,
       "gpu": null,
-      "ramGb": null,
-      "storageGb": null,
+      "ramGb": 12,
+      "storageGb": 512,
       "display": "6,55 inci AMOLED",
       "resolution": null,
       "refreshHz": 120,
@@ -1528,9 +1539,10 @@
       "ipRating": "IP66"
     },
     "specSource": {
-      "name": "HONOR Indonesia",
-      "url": "https://www.honor.com/id/phones/honor-400/spec/",
-      "checkedAt": "2026-12-09"
+      "name": "Maju Hardware di Blibli",
+      "url": "https://www.blibli.com/merchant/maju-hardware-group-flagship-store/MAH-60042?page=5&start=160",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "photography",
@@ -2039,8 +2051,13 @@
       "S25 FE"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 9999000,
+    "priceSource": {
+      "name": "Samsung Indonesia",
+      "url": "https://www.samsung.com/id/offer/samsung-experience-store-s25-fe/",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 128 GB; harga sebelum promo"
+    },
     "specs": {
       "chipset": "Exynos 2400",
       "cpu": "Deca-core hingga 3,2 GHz",
@@ -2097,7 +2114,7 @@
     "specs": {
       "chipset": "Exynos 2500",
       "cpu": "Deca-core hingga 3,3 GHz",
-      "gpu": null,
+      "gpu": "Xclipse 950",
       "ramGb": 8,
       "storageGb": 128,
       "display": "6,7 inci Dynamic AMOLED 2X",
@@ -2107,15 +2124,15 @@
       "frontCamera": "12 MP",
       "batteryMah": 4900,
       "chargingW": 45,
-      "os": null,
+      "os": "Android 17, One UI 9",
       "connectivity": "5G, Wi-Fi 6E, Bluetooth 5.4",
       "weightG": 193,
       "ipRating": "IP68"
     },
     "specSource": {
-      "name": "Samsung Indonesia",
-      "url": "https://www.samsung.com/id/smartphones/galaxy-s/galaxy-s26-fe-blueberry-128gb-sm-s741bzvbxid/",
-      "checkedAt": "2026-12-10"
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s26_fe_5g-14870.php",
+      "checkedAt": "2026-12-18"
     },
     "needs": [
       "daily-driver"
@@ -2126,7 +2143,7 @@
       "credit": "Foto: GSMArena",
       "sourceUrl": "https://www.gsmarena.com/samsung_galaxy_s26_fe_5g-14870.php"
     },
-    "dataStatus": "perlu verifikasi"
+    "dataStatus": "terverifikasi"
   },
   {
     "id": "samsung-galaxy-s25",
@@ -2204,31 +2221,31 @@
     },
     "specs": {
       "chipset": "Snapdragon 8 Elite Gen 5 for Galaxy",
-      "cpu": null,
-      "gpu": null,
+      "cpu": "Octa-core (2×4,74 GHz + 6×3,62 GHz Oryon V3)",
+      "gpu": "Adreno 840",
       "ramGb": 12,
       "storageGb": 256,
       "display": "6,9 inci Dynamic AMOLED 2X",
       "resolution": "3120 × 1440",
-      "refreshHz": null,
+      "refreshHz": 120,
       "rearCamera": "200 MP + 50 MP + 50 MP + 10 MP",
       "frontCamera": "12 MP",
       "batteryMah": 5000,
-      "chargingW": null,
-      "os": "One UI 8.5",
+      "chargingW": 60,
+      "os": "Android 16, One UI 8.5 (dapat diperbarui ke Android 17, One UI 9)",
       "connectivity": "5G, Wi-Fi 7, Bluetooth 6.0",
       "weightG": 214,
-      "ipRating": null
+      "ipRating": "IP68"
     },
     "specSource": {
-      "name": "Samsung Indonesia",
-      "url": "https://www.samsung.com/id/smartphones/galaxy-s26-ultra/specs/",
-      "checkedAt": "2026-12-10",
-      "note": "Chipset, baterai, bobot, dan One UI dari halaman produk"
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s26_ultra_5g-14320.php",
+      "checkedAt": "2026-12-18"
     },
     "needs": [
       "flagship",
-      "gaming"
+      "gaming",
+      "photography"
     ],
     "image": {
       "src": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s26-ultra-new.jpg",
@@ -2236,7 +2253,7 @@
       "credit": "Foto: GSMArena",
       "sourceUrl": "https://www.gsmarena.com/samsung_galaxy_s26_ultra_5g-14320.php"
     },
-    "dataStatus": "perlu verifikasi"
+    "dataStatus": "terverifikasi"
   },
   {
     "id": "samsung-galaxy-z-fold8",
@@ -3169,8 +3186,13 @@
       "itel S26 Ultra"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 2491000,
+    "priceSource": {
+      "name": "Gundala Phone di Blibli",
+      "url": "https://www.blibli.com/p/itel-s26-ultra-super-26-ultra-8-128-8-256-garansi-resmi/is--GUP-70136-00097-00007",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 128 GB; harga penawaran"
+    },
     "specs": {
       "chipset": "T7300",
       "cpu": "Octa-core hingga 2,2 GHz",
@@ -3220,31 +3242,36 @@
       "A300+"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 2499000,
+    "priceSource": {
+      "name": "Grand Cellular",
+      "url": "https://grandcellular.com/produk/itel-a300/",
+      "checkedAt": "2026-12-18",
+      "note": "6 GB / 128 GB"
+    },
     "specs": {
       "chipset": "MediaTek G81",
       "cpu": "Octa-core",
       "gpu": null,
-      "ramGb": 3,
-      "storageGb": 64,
+      "ramGb": 6,
+      "storageGb": 128,
       "display": "6,78 inci HD+ (layar belakang 2,01 inci)",
       "resolution": "720 × 1576",
-      "refreshHz": null,
+      "refreshHz": 120,
       "rearCamera": "13 MP",
       "frontCamera": "8 MP",
       "batteryMah": 7000,
-      "chargingW": 18,
+      "chargingW": null,
       "os": "Android 16 (Go edition)",
       "connectivity": null,
       "weightG": null,
-      "ipRating": null
+      "ipRating": "IP65"
     },
     "specSource": {
-      "name": "itel Global",
-      "url": "https://www.itel-life.com/products/phone/a-series/a300-plus/spec",
-      "checkedAt": "2026-12-10",
-      "note": "Halaman global; situs resmi tanpa harga"
+      "name": "Peluncuran itel Indonesia via Jagat Gadget",
+      "url": "https://gadget.jagatreview.com/2026/10/itel-a300-resmi-di-indonesia/",
+      "checkedAt": "2026-12-18",
+      "note": "Varian Indonesia 6 GB / 128 GB"
     },
     "needs": [
       "battery-life",
@@ -3267,8 +3294,13 @@
       "X1"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 2399000,
+    "priceSource": {
+      "name": "Advan Indonesia",
+      "url": "https://advandigital.com/product/advan-x1/",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 128 GB"
+    },
     "specs": {
       "chipset": "Helio G100",
       "cpu": null,
@@ -3315,8 +3347,13 @@
       "Macha"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 3099000,
+    "priceSource": {
+      "name": "Advan Indonesia",
+      "url": "https://advandigital.com/advan-hadirkan-macha-5g-varian-ram-6gb-128gb-gandeng-smartfren-tawarkan-paket-bundling-unlimited-5g/",
+      "checkedAt": "2026-12-18",
+      "note": "6 GB / 128 GB"
+    },
     "specs": {
       "chipset": "Dimensity 7060",
       "cpu": null,
@@ -3362,8 +3399,13 @@
       "ZTE nubia Neo 5 GT"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 6499000,
+    "priceSource": {
+      "name": "Peluncuran nubia via detikInet",
+      "url": "https://inet.detik.com/consumer/d-8493014/nubia-neo-5-5g-gt-resmi-di-ri-ini-spesifikasi-dan-harganya",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 256 GB; harga peluncuran"
+    },
     "specs": {
       "chipset": "MediaTek D7400",
       "cpu": "Octa-core 2,6 GHz",
@@ -3410,14 +3452,19 @@
       "V80 Max"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 2749000,
+    "priceSource": {
+      "name": "HP Resmi di Blibli",
+      "url": "https://www.blibli.com/p/zte-nubia-v80-max-6-128gb-8-128gb/is--HPR-70002-00767-00004",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 128 GB; harga penawaran"
+    },
     "specs": {
       "chipset": null,
       "cpu": "Octa-core 1,8 GHz",
       "gpu": null,
-      "ramGb": null,
-      "storageGb": null,
+      "ramGb": 8,
+      "storageGb": 128,
       "display": "6,9 inci",
       "resolution": null,
       "refreshHz": 120,
@@ -3431,10 +3478,10 @@
       "ipRating": "IP64"
     },
     "specSource": {
-      "name": "nubia Global",
-      "url": "https://www.nubia.com/en/products/smartphones/nubia/nubia-v80-max.html",
-      "checkedAt": "2026-12-10",
-      "note": "Halaman global; tanpa harga Indonesia"
+      "name": "HP Resmi di Blibli",
+      "url": "https://www.blibli.com/p/zte-nubia-v80-max-6-128gb-8-128gb/is--HPR-70002-00767-00004",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "battery-life",
@@ -3458,14 +3505,19 @@
       "G57 Power"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 5199000,
+    "priceSource": {
+      "name": "Alistore",
+      "url": "https://alistore.co.id/produk?category=hp-motorola",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 128 GB"
+    },
     "specs": {
       "chipset": "Snapdragon 6s Gen 4",
       "cpu": null,
       "gpu": null,
-      "ramGb": null,
-      "storageGb": null,
+      "ramGb": 8,
+      "storageGb": 128,
       "display": null,
       "resolution": null,
       "refreshHz": null,
@@ -3479,10 +3531,10 @@
       "ipRating": null
     },
     "specSource": {
-      "name": "Motorola Indonesia",
-      "url": "https://www.motorola.com/id/id/p/phones/moto-g/57-power-5g/pmipmjf43mj",
-      "checkedAt": "2026-12-10",
-      "note": "Situs resmi tanpa harga"
+      "name": "Alistore",
+      "url": "https://alistore.co.id/produk?category=hp-motorola",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "battery-life",
@@ -3508,14 +3560,19 @@
       "G67 Power"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 5399000,
+    "priceSource": {
+      "name": "Alistore",
+      "url": "https://alistore.co.id/produk?category=hp-motorola",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 256 GB"
+    },
     "specs": {
       "chipset": "Snapdragon 7s Gen 2",
       "cpu": null,
       "gpu": null,
-      "ramGb": null,
-      "storageGb": null,
+      "ramGb": 8,
+      "storageGb": 256,
       "display": null,
       "resolution": null,
       "refreshHz": null,
@@ -3529,10 +3586,10 @@
       "ipRating": "IP64"
     },
     "specSource": {
-      "name": "Motorola Indonesia",
-      "url": "https://www.motorola.com/id/id/p/phones/moto-g/67-power/pmipmhx42mc",
-      "checkedAt": "2026-12-10",
-      "note": "Situs resmi tanpa harga"
+      "name": "Alistore",
+      "url": "https://alistore.co.id/produk?category=hp-motorola",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "battery-life",
@@ -3557,14 +3614,19 @@
       "G86 Power"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 5499000,
+    "priceSource": {
+      "name": "Ceria Ponsel di Blibli",
+      "url": "https://www.blibli.com/p/motorola-g86-power-5g-8-256-mediatek-dimensity-7400-6720-mah-33w-garansi-resmi-motorola-indonesia-1-tahun/is--CEP-70047-01097-00007",
+      "checkedAt": "2026-12-18",
+      "note": "8 GB / 256 GB; harga sebelum promo"
+    },
     "specs": {
       "chipset": null,
       "cpu": null,
       "gpu": null,
       "ramGb": 8,
-      "storageGb": null,
+      "storageGb": 256,
       "display": null,
       "resolution": null,
       "refreshHz": 120,
@@ -3578,10 +3640,10 @@
       "ipRating": "IP68, IP69"
     },
     "specSource": {
-      "name": "Motorola Indonesia",
-      "url": "https://www.motorola.com/id/id/p/phones/moto-g/86-power-5g/pmipmhs42m7",
-      "checkedAt": "2026-12-10",
-      "note": "Chipset dikosongkan karena halaman memuat dua nilai berbeda"
+      "name": "Ceria Ponsel di Blibli",
+      "url": "https://www.blibli.com/p/motorola-g86-power-5g-8-256-mediatek-dimensity-7400-6720-mah-33w-garansi-resmi-motorola-indonesia-1-tahun/is--CEP-70047-01097-00007",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "battery-life",
@@ -3607,13 +3669,18 @@
       "Edge 60 Fusion"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 6499000,
+    "priceSource": {
+      "name": "Eraspace",
+      "url": "https://eraspace.com/eraspace/katalog/motorola-9100",
+      "checkedAt": "2026-12-18",
+      "note": "12 GB / 256 GB; harga sebelum promo"
+    },
     "specs": {
       "chipset": "Dimensity 7400",
       "cpu": null,
       "gpu": null,
-      "ramGb": 8,
+      "ramGb": 12,
       "storageGb": 256,
       "display": null,
       "resolution": null,
@@ -3628,10 +3695,10 @@
       "ipRating": "IP68, IP69"
     },
     "specSource": {
-      "name": "Motorola Indonesia",
-      "url": "https://www.motorola.com/id/id/p/phones/motorola-edge/60-fusion/pmipmhq40mz",
-      "checkedAt": "2026-12-10",
-      "note": "Baterai dikosongkan karena halaman memuat dua nilai berbeda"
+      "name": "Eraspace",
+      "url": "https://eraspace.com/eraspace/katalog/motorola-9100",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "daily-driver"
@@ -3654,13 +3721,18 @@
       "Edge 60 Pro"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 9299000,
+    "priceSource": {
+      "name": "Eraspace",
+      "url": "https://eraspace.com/eraspace/katalog/motorola-9100",
+      "checkedAt": "2026-12-18",
+      "note": "12 GB / 256 GB; harga sebelum promo"
+    },
     "specs": {
       "chipset": "Dimensity 8350 Extreme",
       "cpu": null,
       "gpu": null,
-      "ramGb": null,
+      "ramGb": 12,
       "storageGb": 256,
       "display": null,
       "resolution": null,
@@ -3675,10 +3747,10 @@
       "ipRating": "IP68, IP69"
     },
     "specSource": {
-      "name": "Motorola Indonesia",
-      "url": "https://www.motorola.com/id/id/p/phones/motorola-edge/60-pro/pmipmht41mf",
-      "checkedAt": "2026-12-10",
-      "note": "Situs resmi tanpa harga"
+      "name": "Eraspace",
+      "url": "https://eraspace.com/eraspace/katalog/motorola-9100",
+      "checkedAt": "2026-12-18",
+      "note": "Varian RAM dan penyimpanan Indonesia"
     },
     "needs": [
       "gaming",
@@ -3702,31 +3774,35 @@
       "iPhone 17"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 19999000,
+    "priceSource": {
+      "name": "Digimap via CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
+      "checkedAt": "2026-12-18",
+      "note": "256 GB; daftar 8 Desember 2026"
+    },
     "specs": {
       "chipset": "Apple A19",
-      "cpu": null,
-      "gpu": null,
-      "ramGb": null,
+      "cpu": "6-core",
+      "gpu": "Apple GPU 5-core",
+      "ramGb": 8,
       "storageGb": 256,
       "display": "6,3 inci OLED",
       "resolution": "2622 × 1206",
       "refreshHz": 120,
       "rearCamera": "Dual Fusion 48 MP",
       "frontCamera": "18 MP",
-      "batteryMah": null,
-      "chargingW": null,
+      "batteryMah": 3692,
+      "chargingW": 29,
       "os": "iOS 27",
       "connectivity": "5G",
       "weightG": 177,
       "ipRating": "IP68"
     },
     "specSource": {
-      "name": "Apple Indonesia",
-      "url": "https://www.apple.com/id/iphone-17/specs/",
-      "checkedAt": "2026-12-10",
-      "note": "Apple tidak memiliki toko online di Indonesia"
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_17-14050.php",
+      "checkedAt": "2026-12-18"
     },
     "needs": [
       "flagship",
@@ -3738,7 +3814,7 @@
       "credit": "Foto: GSMArena",
       "sourceUrl": "https://www.gsmarena.com/apple_iphone_17-14050.php"
     },
-    "dataStatus": "perlu verifikasi"
+    "dataStatus": "terverifikasi"
   },
   {
     "id": "apple-iphone-17-pro",
@@ -3749,31 +3825,36 @@
       "iPhone 17 Pro"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 22999000,
+    "priceSource": {
+      "name": "Digimap via CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
+      "checkedAt": "2026-12-18",
+      "note": "256 GB; daftar 8 Desember 2026"
+    },
     "specs": {
       "chipset": "Apple A19 Pro",
-      "cpu": null,
-      "gpu": null,
-      "ramGb": null,
+      "cpu": "6-core (2×4,26 GHz + 4×2,60 GHz)",
+      "gpu": "Apple GPU 6-core",
+      "ramGb": 12,
       "storageGb": 256,
       "display": "6,3 inci OLED",
       "resolution": "2622 × 1206",
       "refreshHz": 120,
       "rearCamera": "Pro Fusion 48 MP",
       "frontCamera": "18 MP",
-      "batteryMah": null,
-      "chargingW": null,
-      "os": null,
+      "batteryMah": 3998,
+      "chargingW": 35,
+      "os": "iOS 26 (dapat diperbarui ke iOS 27)",
       "connectivity": "5G",
       "weightG": 204,
       "ipRating": "IP68"
     },
     "specSource": {
-      "name": "Apple Support Indonesia",
-      "url": "https://support.apple.com/id-id/125090",
-      "checkedAt": "2026-12-10",
-      "note": "Apple tidak memiliki toko online di Indonesia"
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_17_pro-14049.php",
+      "checkedAt": "2026-12-18",
+      "note": "Baterai 3.998 mAh untuk varian nano-SIM; varian eSIM 4.252 mAh. Daya pengisian berdasarkan pengujian GSMArena."
     },
     "needs": [
       "flagship",
@@ -3786,7 +3867,7 @@
       "credit": "Foto: GSMArena",
       "sourceUrl": "https://www.gsmarena.com/apple_iphone_17_pro-14049.php"
     },
-    "dataStatus": "perlu verifikasi"
+    "dataStatus": "terverifikasi"
   },
   {
     "id": "apple-iphone-18-pro",
@@ -3797,31 +3878,36 @@
       "iPhone 18 Pro"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 27749000,
+    "priceSource": {
+      "name": "Digimap via CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
+      "checkedAt": "2026-12-18",
+      "note": "256 GB; daftar 8 Desember 2026"
+    },
     "specs": {
       "chipset": "Apple A20 Pro",
-      "cpu": null,
-      "gpu": null,
-      "ramGb": null,
+      "cpu": "6-core",
+      "gpu": "Apple GPU 7-core",
+      "ramGb": 12,
       "storageGb": 256,
       "display": "6,3 inci OLED",
       "resolution": "2622 × 1206",
       "refreshHz": 120,
       "rearCamera": "Pro Fusion 48 MP",
       "frontCamera": "18 MP",
-      "batteryMah": null,
-      "chargingW": null,
+      "batteryMah": 4056,
+      "chargingW": 45,
       "os": "iOS 27",
       "connectivity": "5G",
       "weightG": 211,
       "ipRating": "IP68"
     },
     "specSource": {
-      "name": "Apple Indonesia",
-      "url": "https://www.apple.com/id/iphone-18-pro/specs/",
-      "checkedAt": "2026-12-10",
-      "note": "Apple tidak memiliki toko online di Indonesia"
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_18_pro-14934.php",
+      "checkedAt": "2026-12-18",
+      "note": "Baterai 4.056 mAh untuk varian nano-SIM; varian eSIM 4.288 mAh. Daya pengisian berdasarkan pengujian GSMArena."
     },
     "needs": [
       "flagship",
@@ -3834,7 +3920,7 @@
       "credit": "Foto: GSMArena",
       "sourceUrl": "https://www.gsmarena.com/apple_iphone_18_pro-14934.php"
     },
-    "dataStatus": "perlu verifikasi"
+    "dataStatus": "terverifikasi"
   },
   {
     "id": "apple-iphone-18-pro-max",
@@ -3845,31 +3931,36 @@
       "iPhone 18 Pro Max"
     ],
     "releaseDate": null,
-    "priceIdr": null,
-    "priceSource": null,
+    "priceIdr": 30499000,
+    "priceSource": {
+      "name": "Digimap via CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
+      "checkedAt": "2026-12-18",
+      "note": "256 GB; daftar 8 Desember 2026"
+    },
     "specs": {
       "chipset": "Apple A20 Pro",
-      "cpu": null,
-      "gpu": null,
-      "ramGb": null,
+      "cpu": "6-core",
+      "gpu": "Apple GPU 7-core",
+      "ramGb": 12,
       "storageGb": 256,
       "display": "6,9 inci OLED",
       "resolution": "2868 × 1320",
       "refreshHz": 120,
       "rearCamera": "Pro Fusion 48 MP",
       "frontCamera": "18 MP",
-      "batteryMah": null,
-      "chargingW": null,
+      "batteryMah": 5391,
+      "chargingW": 54,
       "os": "iOS 27",
       "connectivity": "5G",
       "weightG": 249,
       "ipRating": "IP68"
     },
     "specSource": {
-      "name": "Apple Indonesia",
-      "url": "https://www.apple.com/id/iphone-18-pro/specs/",
-      "checkedAt": "2026-12-10",
-      "note": "Apple tidak memiliki toko online di Indonesia"
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_18_pro_max-14716.php",
+      "checkedAt": "2026-12-18",
+      "note": "Baterai 5.391 mAh untuk varian nano-SIM; varian eSIM 5.567 mAh. Daya pengisian berdasarkan pengujian GSMArena."
     },
     "needs": [
       "flagship",
@@ -3881,6 +3972,225 @@
       "credit": "Foto: GSMArena",
       "sourceUrl": "https://www.gsmarena.com/apple_iphone_18_pro_max-14716.php"
     },
-    "dataStatus": "perlu verifikasi"
+    "dataStatus": "terverifikasi"
+  },
+  {
+    "id": "apple-iphone-duo",
+    "slug": "apple-iphone-duo",
+    "name": "Apple iPhone Duo",
+    "brand": "Apple",
+    "aliases": [
+      "iPhone Duo"
+    ],
+    "releaseDate": null,
+    "priceIdr": 46999000,
+    "priceSource": {
+      "name": "Digimap via CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
+      "checkedAt": "2026-12-18",
+      "note": "256 GB; daftar 8 Desember 2026"
+    },
+    "specs": {
+      "chipset": "Apple A20 Pro",
+      "cpu": "6-core",
+      "gpu": "7-core",
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "7,6 inci OLED lipat (dalam), 5,4 inci OLED (luar)",
+      "resolution": "1878 × 2670 (dalam), 1398 × 2034 (luar)",
+      "refreshHz": 120,
+      "rearCamera": "48 MP Fusion utama + 48 MP ultra lebar",
+      "frontCamera": "4 MP di layar dalam + 12 MP di layar luar",
+      "batteryMah": 4883,
+      "chargingW": 60,
+      "os": "iOS 27.1 (dapat diperbarui ke iOS 27.2)",
+      "connectivity": "5G, Wi-Fi 7, Bluetooth 6",
+      "weightG": 254,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_duo_fold-13804.php",
+      "checkedAt": "2026-12-18",
+      "note": "GSMArena mencantumkan pengisian kabel 60 W pada perbandingan; halaman spesifikasi menyebut 50% dalam 20 menit."
+    },
+    "needs": [
+      "flagship",
+      "photography",
+      "content-creator"
+    ],
+    "image": {
+      "src": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-duo-fold.jpg",
+      "alt": "Foto produk Apple iPhone Duo",
+      "credit": "Foto: GSMArena",
+      "sourceUrl": "https://www.gsmarena.com/apple_iphone_duo_fold-13804.php"
+    },
+    "dataStatus": "terverifikasi"
+  },
+  {
+    "id": "apple-iphone-17-pro-max",
+    "slug": "apple-iphone-17-pro-max",
+    "name": "Apple iPhone 17 Pro Max",
+    "brand": "Apple",
+    "aliases": [
+      "iPhone 17 Pro Max"
+    ],
+    "releaseDate": null,
+    "priceIdr": 24999000,
+    "priceSource": {
+      "name": "Digimap via CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
+      "checkedAt": "2026-12-18",
+      "note": "256 GB; daftar 8 Desember 2026"
+    },
+    "specs": {
+      "chipset": "Apple A19 Pro",
+      "cpu": "6-core",
+      "gpu": "6-core",
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,9 inci OLED",
+      "resolution": "2868 × 1320",
+      "refreshHz": 120,
+      "rearCamera": "48 MP Pro Fusion utama + 48 MP ultra lebar + 48 MP telefoto",
+      "frontCamera": "18 MP",
+      "batteryMah": 4832,
+      "chargingW": 42,
+      "os": "iOS 26 (dapat diperbarui ke iOS 27)",
+      "connectivity": "5G, Wi-Fi 7, Bluetooth 6.0",
+      "weightG": 233,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_17_pro_max-13964.php",
+      "checkedAt": "2026-12-18",
+      "note": "Baterai 4.832 mAh untuk varian nano-SIM; varian eSIM 5.088 mAh. Daya pengisian 42 W tertera pada kemasan versi EU menurut GSMArena."
+    },
+    "needs": [
+      "flagship",
+      "photography",
+      "content-creator"
+    ],
+    "image": {
+      "src": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg",
+      "alt": "Foto produk Apple iPhone 17 Pro Max",
+      "credit": "Foto: GSMArena",
+      "sourceUrl": "https://www.gsmarena.com/apple_iphone_17_pro_max-13964.php"
+    },
+    "dataStatus": "terverifikasi"
+  },
+  {
+    "id": "samsung-galaxy-s26",
+    "slug": "samsung-galaxy-s26",
+    "name": "Samsung Galaxy S26",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy S26",
+      "Samsung S26",
+      "S26"
+    ],
+    "releaseDate": null,
+    "priceIdr": 17499000,
+    "priceSource": {
+      "name": "Harga normal Samsung Indonesia, Desember 2026",
+      "url": "https://images.samsung.com/is/content/samsung/assets/id/offer/2026/12/tnc/TnC_Samsung_Dec_031226.pdf",
+      "checkedAt": "2026-12-18",
+      "note": "Varian 256 GB; harga normal, bukan promo"
+    },
+    "specs": {
+      "chipset": "Exynos 2600",
+      "cpu": "Deca-core (1×3,80 GHz + 3×3,25 GHz + 6×2,75 GHz)",
+      "gpu": "Xclipse 960",
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,3 inci Dynamic AMOLED 2X",
+      "resolution": "FHD+",
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 12 MP ultra lebar + 10 MP telefoto",
+      "frontCamera": "12 MP",
+      "batteryMah": 4300,
+      "chargingW": 25,
+      "os": "Android 16, One UI 8.5 (dapat diperbarui ke Android 17, One UI 9)",
+      "connectivity": "5G",
+      "weightG": 167,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s26_5g-14456.php",
+      "checkedAt": "2026-12-18",
+      "note": "Spesifikasi chipset Exynos 2600 untuk varian internasional."
+    },
+    "needs": [
+      "flagship",
+      "gaming",
+      "photography",
+      "compact"
+    ],
+    "image": {
+      "src": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s26.jpg",
+      "alt": "Foto produk Samsung Galaxy S26",
+      "credit": "Foto: GSMArena",
+      "sourceUrl": "https://www.gsmarena.com/samsung_galaxy_s26_5g-14456.php"
+    },
+    "dataStatus": "terverifikasi"
+  },
+  {
+    "id": "samsung-galaxy-s26-plus",
+    "slug": "samsung-galaxy-s26-plus",
+    "name": "Samsung Galaxy S26+",
+    "brand": "Samsung",
+    "aliases": [
+      "Galaxy S26+",
+      "Samsung S26+",
+      "Samsung S26 +",
+      "S26 Plus",
+      "S26+"
+    ],
+    "releaseDate": null,
+    "priceIdr": 20499000,
+    "priceSource": {
+      "name": "Harga normal Samsung Indonesia, Desember 2026",
+      "url": "https://images.samsung.com/is/content/samsung/assets/id/offer/2026/12/tnc/TnC_Samsung_Dec_031226.pdf",
+      "checkedAt": "2026-12-18",
+      "note": "Varian 256 GB; harga normal, bukan promo"
+    },
+    "specs": {
+      "chipset": "Exynos 2600",
+      "cpu": "Deca-core (1×3,80 GHz + 3×3,25 GHz + 6×2,75 GHz)",
+      "gpu": "Xclipse 960",
+      "ramGb": 12,
+      "storageGb": 256,
+      "display": "6,7 inci Dynamic AMOLED 2X",
+      "resolution": "QHD+",
+      "refreshHz": 120,
+      "rearCamera": "50 MP OIS + 12 MP ultra lebar + 10 MP telefoto",
+      "frontCamera": "12 MP",
+      "batteryMah": 4900,
+      "chargingW": 45,
+      "os": "Android 16, One UI 8.5 (dapat diperbarui ke Android 17, One UI 9)",
+      "connectivity": "5G",
+      "weightG": 190,
+      "ipRating": "IP68"
+    },
+    "specSource": {
+      "name": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s26+_5g-14457.php",
+      "checkedAt": "2026-12-18",
+      "note": "Spesifikasi chipset Exynos 2600 untuk varian internasional."
+    },
+    "needs": [
+      "flagship",
+      "gaming",
+      "photography"
+    ],
+    "image": {
+      "src": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s26-plus.jpg",
+      "alt": "Foto produk Samsung Galaxy S26+",
+      "credit": "Foto: GSMArena",
+      "sourceUrl": "https://www.gsmarena.com/samsung_galaxy_s26+_5g-14457.php"
+    },
+    "dataStatus": "terverifikasi"
   }
 ]
