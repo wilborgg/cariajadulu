@@ -139,7 +139,7 @@ export function ExploreCatalog() {
           <PhoneSearch key={filters.q ?? ""} initial={filters.q} onQuery={(q) => replace({ q })} />
           <label className="field catalog-sort">{t("Urutkan", "Sort by")}
             <select value={filters.sort} onChange={(event) => replace({ sort: parseFilters({ get: () => event.target.value }).sort })}>
-              <option value="name">{t("Nama A–Z", "Name A–Z")}</option><option value="price-asc">{t("Harga terendah", "Lowest price")}</option>
+              <option value="name">{t("Demo, lalu A–Z", "Demo, then A–Z")}</option><option value="price-asc">{t("Harga terendah", "Lowest price")}</option>
               <option value="price-desc">{t("Harga tertinggi", "Highest price")}</option><option value="newest">{t("Rilis terbaru", "Newest release")}</option>
             </select>
           </label>

@@ -16,10 +16,11 @@ describe("Katalog JSON", () => {
     expect(creatorRows.every((row) => creatorSchema.safeParse(row).success)).toBe(true);
     expect(curatedSchema.safeParse(curatedRows).success).toBe(true);
     expect(allPhones).toHaveLength(79);
-    expect(phones).toHaveLength(demoSlugs.length);
+    expect(phones).toHaveLength(79);
     expect(phones.map((phone) => phone.slug)).toEqual(expect.arrayContaining([...demoSlugs]));
+    expect(getPhone("advan-x1")?.name).toBe("Advan X1");
     expect(new Set(phones.map((phone) => phone.slug)).size).toBe(phones.length);
-    expect(new Set(phones.map((phone) => phone.brand))).toEqual(new Set(["Apple", "Samsung"]));
+    expect(new Set(phones.map((phone) => phone.brand)).size).toBeGreaterThan(2);
     expect(creators).toHaveLength(7);
     expect(curated.phones.every((pick) => getPhone(pick.slug))).toBe(true);
     expect(curated.videos.every((video) => !video.phoneSlug || getPhone(video.phoneSlug))).toBe(true);
@@ -29,9 +30,11 @@ describe("Katalog JSON", () => {
     expect(recommendationSchema.safeParse(recommendationRows).success).toBe(true);
     expect(recommendations.categories).toHaveLength(12);
     const picks = recommendations.categories.flatMap((category) => category.picks);
-    expect(picks.length).toBeGreaterThan(0);
+    expect(picks).toHaveLength(50);
     expect(picks.every((pick) => getPhone(pick.slug))).toBe(true);
     expect(recommendations.categories[0].picks).toEqual([]);
+    expect(models3d).toHaveLength(7);
+    expect(models3d.slice(0, 3).every((model) => demoSlugs.some((slug) => slug === model.slug))).toBe(true);
     expect(new Set(models3d.map((model) => model.slug)).size).toBe(models3d.length);
     expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster) && (!model.front || existsSync("public" + model.front)))).toBe(true);
     expect(getModel3d("apple-iphone-18-pro-max")?.author).toBe("Ranguel");
@@ -61,28 +64,31 @@ describe("Katalog JSON", () => {
     expect(budgets["over-12"]).toEqual({ label: "> Rp12 juta", min: 12_000_001, max: Infinity });
   });
 
-  it("urutan default Nama A–Z menaruh HP tanpa harga di akhir", () => {
+  it("urutan default mendahulukan model demo, lalu nama A–Z per kelompok", () => {
     const result = filterPhones(allPhones, parseFilters(new URLSearchParams("")));
+    const isDemo = (slug: string) => demoSlugs.some((demo) => demo === slug);
+    expect(result.slice(0, demoSlugs.length).every((phone) => isDemo(phone.slug))).toBe(true);
+    expect(result.slice(demoSlugs.length).every((phone) => !isDemo(phone.slug))).toBe(true);
     const firstUnknown = result.findIndex((phone) => phone.priceIdr === null);
-    expect(firstUnknown).toBeGreaterThan(0);
+    expect(firstUnknown).toBeGreaterThan(demoSlugs.length);
     expect(result.slice(firstUnknown).every((phone) => phone.priceIdr === null)).toBe(true);
     const names = (list: typeof result) => list.map((phone) => phone.name);
     const sorted = (list: typeof result) => names(list).toSorted((a, b) => a.localeCompare(b, "id"));
-    expect(names(result.slice(0, firstUnknown))).toEqual(sorted(result.slice(0, firstUnknown)));
+    expect(names(result.slice(0, demoSlugs.length))).toEqual(sorted(result.slice(0, demoSlugs.length)));
+    expect(names(result.slice(demoSlugs.length, firstUnknown))).toEqual(sorted(result.slice(demoSlugs.length, firstUnknown)));
     expect(names(result.slice(firstUnknown))).toEqual(sorted(result.slice(firstUnknown)));
   });
 
   it("menemukan alias, membedakan varian, dan menahan judul ambigu", () => {
-    expect(searchPhones("S25U")).toHaveLength(0);
-    expect(matchVideoPhone("Review POCO X7 Pro Indonesia")).toBeNull();
+    expect(searchPhones("S25U")[0]?.slug).toBe("samsung-galaxy-s25-ultra");
+    expect(matchVideoPhone("Review POCO X7 Pro Indonesia")).toBe("poco-x7-pro-5g");
     expect(matchVideoPhone("Apple iPhone 16 Plus review")).toBeNull();
     expect(matchVideoPhone("Apple iPhone 16 Pro Max review")).toBeNull();
-    expect(matchVideoPhone("Review iPhone 16e")).toBeNull();
+    expect(matchVideoPhone("Review iPhone 16e")).toBe("apple-iphone-16e");
     expect(matchVideoPhone("POCO X7 vs POCO X7 Pro 5G")).toBeNull();
     expect(matchVideoPhone("POCO X7 Pro dan Samsung S25 Ultra")).toBeNull();
-    expect(matchVideoPhone("Redmi Note 14 5G")).toBeNull();
+    expect(matchVideoPhone("Redmi Note 14 5G")).toBe("redmi-note-14-5g");
     expect(getPhone("../private")).toBeUndefined();
-    expect(getPhone("advan-x1")).toBeUndefined();
     for (const [query, slug] of [
       ["iphone duo", "apple-iphone-duo"],
       ["iphone 17 pro max", "apple-iphone-17-pro-max"],

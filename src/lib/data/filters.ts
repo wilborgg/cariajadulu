@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { searchPhones } from "./catalog";
+import { demoSlugs, searchPhones } from "./catalog";
 import { budgets, type Budget } from "./labels";
 import { brands, needKeys, type Phone } from "./schema";
 
 const integer = z.coerce.number().int().positive().max(100_000_000).optional().catch(undefined);
 const optionalQuery = z.string().trim().max(100).optional().catch(undefined);
 const budgetKeys = Object.keys(budgets) as [Budget, ...Budget[]];
+const demoSet = new Set<string>(demoSlugs);
 const schema = z.object({
   q: optionalQuery,
   brand: z.enum(brands).optional().catch(undefined),
@@ -54,6 +55,8 @@ export function filterPhones(catalog: Phone[], filters: Filters) {
     else if (filters.ram) relevance = descending(a.specs.ramGb, b.specs.ramGb);
     else if (filters.storage) relevance = descending(a.specs.storageGb, b.specs.storageGb);
     if (relevance) return relevance;
+    const demoOrder = Number(demoSet.has(b.slug)) - Number(demoSet.has(a.slug));
+    if (demoOrder) return demoOrder;
     if ((a.priceIdr === null) !== (b.priceIdr === null)) return a.priceIdr === null ? 1 : -1;
     return a.name.localeCompare(b.name, "id");
   });

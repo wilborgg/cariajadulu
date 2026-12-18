@@ -23,7 +23,7 @@ describe("kategori rekomendasi kreator", () => {
     expect(sourcePeriod({ ...recommendations.source, title: "Rekomendasi HP" })).toBe("Desember 2026");
     const category = recommendations.categories.find((item) => item.id === "2-25")!;
     const { main, others } = categoryPicks(category);
-    expect(main).toEqual([]);
+    expect(main.length).toBeGreaterThan(0);
     expect(others.every((pick) => pick.role !== "utama")).toBe(true);
     expect(main.every((pick) => getPhone(pick.slug))).toBe(true);
   });

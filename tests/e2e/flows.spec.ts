@@ -179,9 +179,9 @@ for (const width of [390, 1440]) {
 test("SRV-03 dan SRV-04 · chipset di baris sendiri serta tanggal harga di kartu dan Compare", async ({ page }) => {
   await page.goto("/explore");
   await expect(page.getByRole("status").filter({ hasText: "smartphone" })).toContainText("*Harga dapat berubah sewaktu-waktu.");
-  const card = page.locator(".phone-card").filter({ has: page.getByRole("heading", { name: "Infinix HOT 70" }) });
-  await expect(card.locator(".card-chipset")).toHaveText("Helio G100 Ultimate");
-  await expect(card.locator(".price-date")).toHaveText("Harga per 10 Desember 2026*");
+  const card = page.locator(".phone-card").filter({ has: page.getByRole("heading", { name: "Apple iPhone 17", exact: true }) });
+  await expect(card.locator(".card-chipset")).toHaveText("Apple A19");
+  await expect(card.locator(".price-date")).toHaveText("Harga per 18 Desember 2026*");
   await page.goto("/compare?phones=poco-x7-pro-5g,apple-iphone-16e");
   const dialog = page.getByRole("dialog", { name: "Bandingkan HP" });
   const priceRow = dialog.getByRole("row", { name: /Harga referensi/ });
@@ -196,7 +196,7 @@ test("urutan default Explore menaruh HP tanpa harga di akhir", async ({ page }) 
   const more = page.getByRole("button", { name: "Muat lebih banyak" });
   for (let shown = 9; await more.isVisible(); shown += 9) {
     await more.click();
-    await expect(page.locator(".product-grid .phone-card")).toHaveCount(Math.min(shown + 9, 75));
+    await expect(page.locator(".product-grid .phone-card")).toHaveCount(Math.min(shown + 9, 79));
   }
   const known = await page.locator(".product-grid .phone-price strong").evaluateAll((items) => items.map((item) => item.getAttribute("data-known")));
   expect(known.length).toBeGreaterThan(60);

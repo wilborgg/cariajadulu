@@ -6,8 +6,9 @@ import recommendationRows from "@/data/recommendations.json";
 import modelRows from "@/data/models-3d.json";
 import { creatorSchema, curatedSchema, model3dSchema, phoneSchema, recommendationSchema, slugSchema, type Phone } from "./schema";
 
-export const allPhones = z.array(phoneSchema).min(70).max(120).parse(phoneRows);
-// Satu sumber untuk semua fitur yang menampilkan pilihan HP selama demo.
+export const phones = z.array(phoneSchema).min(70).max(120).parse(phoneRows);
+export const allPhones = phones;
+// Model demo diprioritaskan pada tampilan awal katalog, tanpa menutup HP lain.
 export const demoSlugs = [
   "apple-iphone-duo",
   "apple-iphone-18-pro-max",
@@ -21,23 +22,14 @@ export const demoSlugs = [
   "samsung-galaxy-s26-fe",
 ] as const;
 const demoSet = new Set<string>(demoSlugs);
-export const phones = allPhones.filter((phone) => demoSet.has(phone.slug));
-if (phones.length !== demoSlugs.length) throw new Error("Ada HP demo yang belum tersedia di katalog.");
+if (!demoSlugs.every((slug) => phones.some((phone) => phone.slug === slug))) {
+  throw new Error("Ada HP demo yang belum tersedia di katalog.");
+}
 export const creators = z.array(creatorSchema).parse(creatorRows);
-const allCurated = curatedSchema.parse(curatedRows);
-export const curated = {
-  ...allCurated,
-  phones: allCurated.phones.filter((pick) => demoSet.has(pick.slug)),
-  videos: allCurated.videos.filter((video) => video.phoneSlug !== null && demoSet.has(video.phoneSlug)),
-};
-const allRecommendations = recommendationSchema.parse(recommendationRows);
-export const recommendations = {
-  ...allRecommendations,
-  categories: allRecommendations.categories.map((category) => ({
-    ...category, picks: category.picks.filter((pick) => demoSet.has(pick.slug)),
-  })),
-};
-export const models3d = z.array(model3dSchema).parse(modelRows).filter((model) => demoSet.has(model.slug));
+export const curated = curatedSchema.parse(curatedRows);
+export const recommendations = recommendationSchema.parse(recommendationRows);
+export const models3d = z.array(model3dSchema).parse(modelRows)
+  .sort((a, b) => Number(demoSet.has(b.slug)) - Number(demoSet.has(a.slug)));
 const bySlug = new Map(phones.map((phone) => [phone.slug, phone]));
 const modelsBySlug = new Map(models3d.map((model) => [model.slug, model]));
 

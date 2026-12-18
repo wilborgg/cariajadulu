@@ -26,7 +26,7 @@ describe("YouTube Data API dengan mock", () => {
     });
     const batch = await fetchVideoBatch("fixture", first, transport, date);
     expect(transport).toHaveBeenCalledTimes(3);
-    expect(batch.videos[0]).toMatchObject({ id: videoId, views: 49, phoneSlug: null });
+    expect(batch.videos[0]).toMatchObject({ id: videoId, views: 49, phoneSlug: "poco-x7-pro-5g" });
     expect(feedFromBatch(batch, true, 21600, date.valueOf())).toMatchObject({ state: "Connected" });
     expect(feedFromBatch(batch, true, 21600, date.valueOf() + 21601000)).toMatchObject({ state: "Stale" });
     expect(feedFromBatch(batch, true, 21600, date.valueOf() + 30 * 86_400_000)).toMatchObject({ state: "Unavailable" });

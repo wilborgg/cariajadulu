@@ -24,7 +24,7 @@ function priceChecked() {
 
 function HeroVisual({ video }: { video: Review | undefined }) {
   const finder = recommend(phones, { budget: 5_000_000, need: "gaming", brand: "", priorities: [], storage: 0 }).slice(0, 3);
-  const phone = getPhone("infinix-gt-50-pro") ?? phones.find((item) => item.needs.includes("gaming") && item.priceIdr !== null);
+  const phone = getPhone("samsung-galaxy-s26-ultra") ?? phones.find((item) => item.needs.includes("gaming") && item.priceIdr !== null);
   return (
     <div className="hero-visual" aria-hidden="true">
       <div className="float-card float-finder">
@@ -60,7 +60,7 @@ function HeroVisual({ video }: { video: Review | undefined }) {
   );
 }
 
-const examples = ["samsung-galaxy-s26-ultra", "apple-iphone-17", "poco-x8-pro", "infinix-gt-50-pro"];
+const examples = ["samsung-galaxy-s26-ultra", "apple-iphone-17", "apple-iphone-duo", "samsung-galaxy-s26-plus"];
 
 function Hero({ video }: { video: Review | undefined }) {
   const checked = priceChecked();
