@@ -30,6 +30,7 @@ test("Trending memuat tanpa key, pencarian global, autocomplete dan riwayat", as
   await expect(input).toBeFocused();
   await input.fill("S25U");
   await expect(dialog.getByRole("option", { name: "Samsung Galaxy S25 Ultra" })).toBeVisible();
+  await expect(dialog.getByRole("status")).toContainText("Hasil untuk “S25U”");
   await input.press("ArrowDown");
   await input.press("Enter");
   await expect(page).toHaveURL(/\/phones\/samsung-galaxy-s25-ultra$/);
@@ -63,7 +64,8 @@ test("filter Explore tersimpan di URL dan mendukung reset serta hasil kosong", a
   const search = page.getByRole("combobox", { name: "Nama HP" });
   await search.fill("model tidak tersedia");
   await search.press("Enter");
-  await expect(page.getByRole("heading", { name: "Belum ada smartphone yang cocok" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nggak ada HP yang cocok" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Coba Smart Finder" })).toHaveAttribute("href", "/smart-finder");
 });
 
 test("Compare menegakkan batas tiga, dapat dibagikan, dan membuang pilihan", async ({ page, context }) => {

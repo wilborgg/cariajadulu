@@ -73,6 +73,7 @@ export function ComparisonTray() {
         <button type="button" className="tray-remove" aria-label={t("Hapus ", "Remove ") + phone.name + t(" dari Bandingkan", " from Compare")}
           onClick={() => changeCompare(phone)}><X size={14} aria-hidden="true" /></button>
       </li>)}</ul>
+      {selected.length === 1 && <span className="tray-hint">Pilih 1 lagi untuk membandingkan</span>}
       <OpenComparisonButton count={selected.length} />
     </motion.aside>}
   </AnimatePresence>;

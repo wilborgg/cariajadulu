@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Battery, Box, Cpu, HardDrive } from "lucide-react";
+import { ArrowUpRight, Battery, Box, Check, Cpu, HardDrive } from "lucide-react";
 import type { Model3d, Phone } from "@/lib/data/schema";
 import { getModel3d } from "@/lib/data/catalog";
 import { formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
@@ -69,7 +69,7 @@ export function PhonePrice({ phone, source = false }: { phone: Phone; source?: b
   </div>;
 }
 
-export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: string; meta?: string }) {
+export function PhoneCard({ phone, reason, meta, reasons }: { phone: Phone; reason?: string; meta?: string; reasons?: string[] }) {
   const t = useCopy();
   const locale = useLocale();
   const model = getModel3d(phone.slug);
@@ -94,6 +94,9 @@ export function PhoneCard({ phone, reason, meta }: { phone: Phone; reason?: stri
         <li data-missing={!specs.storageGb || undefined}><HardDrive size={15} aria-hidden="true" />{specs.storageGb ? specs.storageGb + " GB" : t("Penyimpanan belum terdata", "Storage not listed")}</li>
       </ul>
       {model ? <ModelCredit model={model} /> : <p className="sr-only">{imageLabel(phone, locale)}</p>}
+      {reasons && reasons.length > 0 && <ul className="card-reasons" aria-label={t("Alasan merekomendasikan ", "Reasons for recommending ") + phone.name}>
+        {reasons.map((item) => <li key={item}><Check size={14} strokeWidth={2.5} aria-hidden="true" />{item}</li>)}
+      </ul>}
       {reason && <p className="card-reason">{reason}{meta && <span className="muted block text-xs mt-2">{meta}</span>}</p>}
     </div>
     <div className="phone-card-actions">

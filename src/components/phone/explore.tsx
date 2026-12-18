@@ -1,6 +1,7 @@
 "use client";
 
 import { useCopy, useLocale } from "@/components/layout/locale";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X, SearchX } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -171,8 +172,10 @@ export function ExploreCatalog() {
             </motion.div>))}
           </div>
           {visible < result.length && <div className="load-more"><Button variant="secondary" onClick={() => setVisible((count) => count + 9)}>{t("Muat lebih banyak", "Load more")}</Button></div>}
-        </> : <Empty title={t("Belum ada smartphone yang cocok", "No matching phones")} icon={SearchX} action={<Button onClick={reset}>{t("Reset filter", "Reset filters")}</Button>}>
-          {t("Kurangi jumlah filter atau gunakan kata kunci yang lebih pendek.", "Remove some filters or try a shorter search term.")}
+        </> : <Empty title={t("Nggak ada HP yang cocok", "No matching phones")} icon={SearchX}
+          action={<div className="actions center"><Button variant="primary" onClick={reset}>{t("Reset filter", "Reset filters")}</Button>
+            <Button asChild variant="secondary"><Link href="/smart-finder">{t("Coba Smart Finder", "Try Smart Finder")}</Link></Button></div>}>
+          {t("Coba longgarkan budget atau hapus salah satu filter.", "Loosen the budget or remove one of the filters.")}
         </Empty>}
         <ComparisonTray />
       </div>

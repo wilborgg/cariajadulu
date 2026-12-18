@@ -78,6 +78,7 @@ function FeedStatus({ feed }: { feed: Feed }) {
         {fallback && " Sementara ini kami tampilkan video pilihan tim. Periode dan urutan tayangan tersedia saat YouTube terhubung."}
         {feed.partial && " Sebagian kanal belum bisa dimuat."}
       </span>
+      {feed.state === "Unavailable" && <Link className="inline-link" href="/trending/rekomendasi">Buka Rekomendasi</Link>}
     </p>
   );
 }

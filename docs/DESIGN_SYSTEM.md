@@ -21,6 +21,8 @@ Redesign V3 mengikuti canvas Claude Design yang disetujui tim: struktur Nexbit, 
 
 Tahap 3 (18 Desember 2026 WIB) menerapkan desain ke Katalog, Detail HP, dan Bandingkan. Filter Katalog memakai chip untuk rentang budget, kebutuhan, RAM, penyimpanan, refresh rate, dan tahun rilis, sedangkan merek, chipset, dan baterai tetap memakai select. Tombol Bandingkan pindah ke pojok gambar kartu. Detail HP memakai breadcrumb, panel harga, dan kartu "Disebut GadgetIn" bila HP masuk rekomendasi kreator. Tabel Bandingkan dikelompokkan per bagian spesifikasi dan memberi label Termurah, Terbesar, Tertinggi, Tercepat, atau Teringan. Label itu hanya muncul bila minimal dua HP punya data dengan nilai berbeda.
 
+Tahap 4 (18 Desember 2026 WIB) mengubah Smart Finder menjadi langkah bertingkat dengan tombol Ubah dan panel ringkasan "Pilihanmu". Alasan rekomendasi kini tampil di dalam kartu HP. Dialog pencarian menampilkan jumlah hasil, merek dan harga tiap saran, tautan ke semua hasil di katalog, serta pesan bila nama HP tidak ditemukan. Katalog memakai kerangka kartu saat memuat, dan pesan "Nggak ada HP yang cocok" menawarkan reset filter atau Smart Finder.
+
 Tombol berbentuk pill. Kartu bersudut 24 px dengan bayangan lembut. Judul memakai Geist berat 500 dengan letter-spacing negatif. Target sentuh utama minimal 44 px. Ikon Bandingkan memakai dua HP berdampingan (`src/components/ui/icons.tsx`).
 
 ## Rilis Beranda Motion Nav · 17 Desember 2026 WIB

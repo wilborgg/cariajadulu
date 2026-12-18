@@ -11,6 +11,9 @@ export default function ExplorePage() {
   return <div className="wrap page">
     <PageIntro title={["Katalog HP", "Phone catalog"]}
       description={["Saring " + phones.length + " HP berdasarkan budget, kebutuhan, dan spesifikasi yang penting buatmu.", "Filter " + phones.length + " phones by budget, use case, and the specifications that matter to you."]} />
-    <Suspense fallback={<div className="skeleton" role="status"><Text copy={["Memuat katalog…", "Loading catalog…"]} /></div>}><ExploreCatalog /></Suspense>
+    <Suspense fallback={<div className="catalog-skeleton" role="status">
+      <span className="sr-only"><Text copy={["Memuat katalog", "Loading catalog"]} /></span>
+      {Array.from({ length: 6 }, (_, index) => <div key={index} className="skeleton-card" aria-hidden="true"><span /><span /><span /><span /></div>)}
+    </div>}><ExploreCatalog /></Suspense>
   </div>;
 }
