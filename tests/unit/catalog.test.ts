@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { creators, curated, getModel3d, getPhone, matchVideoPhone, models3d, phones, recommendations, searchPhones } from "@/lib/data/catalog";
 import { activeSort, bigBatteryMah, filterPhones, parseFilters, prioritiesOf } from "@/lib/data/filters";
@@ -35,7 +34,7 @@ describe("Katalog JSON", () => {
     expect(recommendations.categories[0].picks).toEqual([]);
     expect(models3d).toHaveLength(7);
     expect(new Set(models3d.map((model) => model.slug)).size).toBe(models3d.length);
-    expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster) && (!model.front || existsSync("public" + model.front)))).toBe(true);
+    expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0")).toBe(true);
     expect(getModel3d("apple-iphone-18-pro-max")?.author).toBe("Ranguel");
     expect(getModel3d("poco-x7-pro-5g")).toBeUndefined();
     // HP yang punya model 3D tetap punya foto GSMArena, sama seperti HP lain.

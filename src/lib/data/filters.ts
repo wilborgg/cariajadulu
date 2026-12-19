@@ -7,8 +7,8 @@ import { cheapestFirst, priorityKeys, priorityScore, type Priority } from "@/lib
 const integer = z.coerce.number().int().positive().max(100_000_000).optional().catch(undefined);
 const optionalQuery = z.string().trim().max(100).optional().catch(undefined);
 const budgetKeys = Object.keys(budgets) as [Budget, ...Budget[]];
-export const sortKeys = ["relevance", "name", "price-asc", "price-desc", "newest"] as const;
-export type Sort = (typeof sortKeys)[number];
+const sortKeys = ["relevance", "name", "price-asc", "price-desc", "newest"] as const;
+type Sort = (typeof sortKeys)[number];
 const sortSchema = z.enum(sortKeys).optional().catch(undefined);
 // Prioritas Smart Finder disimpan sebagai daftar dipisah koma, misalnya "camera,battery".
 const prioritySchema = z.string().optional().catch(undefined).transform((value) => {

@@ -73,7 +73,7 @@ const otherTopics = new RegExp([
 const phoneWords = /\b(hp|hape|handphone|ponsel|smartphones?|phones?|foldable)\b/i;
 const phoneSoftware = /\b(one\s?ui|hyperos|coloros|funtouch|originos|xos|hios|ios\s?\d{2}|android|dynamic island|live notification|notifikasi|snapdragon|dimensity|helio|exynos|tensor\s?g?\d|unisoc|kirin|bionic)\b/i;
 
-export type VideoTopic = { phone: boolean; brand: string | null };
+type VideoTopic = { phone: boolean; brand: string | null };
 
 function firstBrand(title: string) {
   let found: { brand: string; index: number; phoneOnly: boolean } | null = null;

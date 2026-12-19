@@ -15,7 +15,7 @@ import { cheapestFirst, type Answers, type Preferences, type Priority } from "@/
 // hasilnya tampil di daftar katalog yang sama dan bisa diubah lewat sidebar filter.
 
 const initial: Preferences = { budget: 3_000_000, need: "daily-driver", brand: "", priorities: [], storage: 0 };
-export const priorityLabels: Record<Priority, string> = { gaming: "Gaming", camera: "Kamera", battery: "Baterai", display: "Layar" };
+const priorityLabels: Record<Priority, string> = { gaming: "Gaming", camera: "Kamera", battery: "Baterai", display: "Layar" };
 const priorities = Object.entries(priorityLabels) as [Priority, string][];
 const limits = [2_000_000, 3_000_000, 5_000_000, 8_000_000, 12_000_000, 25_000_000];
 const storages = [0, 64, 128, 256, 512];

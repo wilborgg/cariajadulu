@@ -22,7 +22,7 @@ export function getModel3d(slug: string) {
   return modelsBySlug.get(slug);
 }
 
-export const normalize = (value: string) =>
+const normalize = (value: string) =>
   value.normalize("NFKD").toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9]+/g, " ").trim();
 
 function aliases(phone: Phone) {

@@ -14,7 +14,7 @@ export function categoryRange(label: string): { min: number; max: number } | nul
   return above ? { min: amount(above[1]), max: Infinity } : null;
 }
 
-export type PriceFit = "below" | "within" | "above";
+type PriceFit = "below" | "within" | "above";
 
 export function priceFit(price: number | null, label: string): PriceFit | null {
   const range = categoryRange(label);

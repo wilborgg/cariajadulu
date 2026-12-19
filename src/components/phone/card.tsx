@@ -50,7 +50,7 @@ export function ModelCredit({ model }: { model: Model3d }) {
 
 export const priceNote = ["*Harga dapat berubah sewaktu-waktu.", "*Prices may change at any time."] as const;
 
-export function PriceNote({ className = "" }: { className?: string }) {
+function PriceNote({ className = "" }: { className?: string }) {
   const t = useCopy();
   return <p className={("price-note " + className).trim()}>{t(...priceNote)}</p>;
 }

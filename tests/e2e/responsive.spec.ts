@@ -22,7 +22,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       const geometry = await page.evaluate(() => ({
         width: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
-        allTargets: [...document.querySelectorAll(".header-actions button, .hero-actions a, .choice-chip, .segmented button, .rail-nav, .trending-tabs a, .brand-chip, .range-chip, .phone-actions button")]
+        allTargets: [...document.querySelectorAll(".header-actions button, .hero-actions a, .choice-chip, .rail-nav, .trending-tabs a, .brand-chip, .range-chip, .phone-actions button")]
           .map((element) => element.getBoundingClientRect()).filter((rect) => rect.width),
       }));
       expect(geometry.content, name + " overflow").toBe(geometry.width);

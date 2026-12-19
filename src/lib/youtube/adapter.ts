@@ -30,7 +30,7 @@ export type Review = {
   curatedAt: string | null;
 };
 export type Feed = { state: "Connected" | "Not Configured" | "Unavailable" | "Stale"; updatedAt: string | null; partial: boolean; videos: Review[] };
-export type VideoBatch = { videos: Review[]; updatedAt: string; partial: boolean };
+type VideoBatch = { videos: Review[]; updatedAt: string; partial: boolean };
 
 async function request<T>(transport: typeof fetch, key: string, path: string,
   params: Record<string, string>, schema: z.ZodType<T>): Promise<T> {

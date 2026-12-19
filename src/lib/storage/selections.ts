@@ -2,7 +2,7 @@ import { z } from "zod";
 import { slugSchema } from "@/lib/data/schema";
 
 export const compareLimit = 3;
-export const uniqueSlugs = (values: string[]) => [...new Set(values.filter((slug) => slugSchema.safeParse(slug).success))];
+const uniqueSlugs = (values: string[]) => [...new Set(values.filter((slug) => slugSchema.safeParse(slug).success))];
 export const compareSlugs = (values: string[]) => uniqueSlugs(values).slice(0, compareLimit);
 
 export function toggleCompared(current: string[], slug: string): { selected: string[]; status: "added" | "removed" | "limited" } {

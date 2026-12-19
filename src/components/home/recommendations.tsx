@@ -27,7 +27,7 @@ function SourceAvatar({ large = false }: { large?: boolean }) {
   return <span className={"creator-avatar" + (large ? " creator-avatar-large" : "")} aria-hidden="true">{initials(source.creator)}</span>;
 }
 
-export function PickCard({ pick, phone, category, layout = "vertical", level = 3 }:
+function PickCard({ pick, phone, category, layout = "vertical", level = 3 }:
   { pick: Pick; phone: Phone; category: Category; layout?: "vertical" | "horizontal"; level?: 3 | 4 }) {
   const fit = priceFit(phone.priceIdr, category.label);
   const Heading = level === 3 ? "h3" : "h4";

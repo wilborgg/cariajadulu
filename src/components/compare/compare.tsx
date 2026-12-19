@@ -18,7 +18,7 @@ const compareFields: (keyof Phone["specs"])[] = [
   "frontCamera", "batteryMah", "chargingW", "weightG", "ipRating",
 ];
 
-export function differs(values: (string | number | null)[]) {
+function differs(values: (string | number | null)[]) {
   return new Set(values.filter((value) => value !== null)).size > 1;
 }
 
@@ -29,7 +29,7 @@ const bestRules: Partial<Record<keyof Phone["specs"] | "price", { mode: "max" | 
   batteryMah: { mode: "max", label: "Terbesar" }, chargingW: { mode: "max", label: "Tercepat" },
   weightG: { mode: "min", label: "Teringan" },
 };
-export function bestValue(values: (string | number | null)[], mode: "max" | "min") {
+function bestValue(values: (string | number | null)[], mode: "max" | "min") {
   const known = values.filter((value): value is number => typeof value === "number");
   if (known.length < 2 || new Set(known).size < 2) return null;
   return mode === "max" ? Math.max(...known) : Math.min(...known);

@@ -44,7 +44,7 @@ export function PhoneActions({ phone, labeled = false }: { phone: Phone; labeled
   </div>;
 }
 
-export function OpenComparisonButton({ count }: { count?: number }) {
+function OpenComparisonButton({ count }: { count?: number }) {
   const open = useOpenCompare();
   const t = useCopy();
   return <Button variant={count ? "primary" : "secondary"} onClick={open}>

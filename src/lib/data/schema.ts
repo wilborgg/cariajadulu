@@ -84,8 +84,6 @@ export const curatedSchema = z.object({
 });
 
 export const model3dSchema = z.object({
-  poster: z.string().regex(/^\/images\/models\/[a-z0-9-]+\.webp$/),
-  front: z.string().regex(/^\/images\/models\/[a-z0-9-]+-front\.webp$/).optional(),
   slug: slugSchema,
   uid: z.string().regex(/^[a-f0-9]{32}$/),
   title: z.string().min(1),
@@ -97,7 +95,7 @@ export const model3dSchema = z.object({
   checkedAt: z.iso.date(),
 });
 
-export const recommendationRoles = ["utama", "alternatif", "disinggung"] as const;
+const recommendationRoles = ["utama", "alternatif", "disinggung"] as const;
 export const recommendationSchema = z.object({
   source: z.object({
     title: z.string().min(1),
@@ -123,5 +121,4 @@ export type Phone = z.infer<typeof phoneSchema>;
 export type Recommendations = z.infer<typeof recommendationSchema>;
 export type Model3d = z.infer<typeof model3dSchema>;
 export type Creator = z.infer<typeof creatorSchema>;
-export type CuratedVideo = z.infer<typeof curatedVideo>;
 export type Need = (typeof needKeys)[number];

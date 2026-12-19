@@ -21,11 +21,8 @@ export const budgets = {
   "over-12": { label: "> Rp12 juta", min: 12_000_001, max: Infinity },
 } as const;
 export type Budget = keyof typeof budgets;
-export const budgetShortLabels: Record<Budget, string> = {
-  "under-2": "< Rp2 juta", "2-3": "Rp2–3 juta", "3-5": "Rp3–5 juta", "5-8": "Rp5–8 juta", "8-12": "Rp8–12 juta", "over-12": "> Rp12 juta",
-};
 
-export const englishNeeds: Record<Need, string> = {
+const englishNeeds: Record<Need, string> = {
   gaming: "Gaming", photography: "Photography", "content-creator": "Content creation",
   "daily-driver": "Everyday use", "battery-life": "Long battery life", flagship: "Flagship",
   "best-value": "Best value", compact: "Compact phones",
@@ -34,9 +31,6 @@ export const needLabelsFor = (locale: Locale) => locale === "id" ? needLabels : 
 export const englishBudgets: Record<Budget, string> = {
   "under-2": "Under Rp2 million", "2-3": "Rp2–3 million", "3-5": "Rp3–5 million",
   "5-8": "Rp5–8 million", "8-12": "Rp8–12 million", "over-12": "Over Rp12 million",
-};
-export const englishShortBudgets: Record<Budget, string> = {
-  "under-2": "< Rp2 million", "2-3": "Rp2–3 million", "3-5": "Rp3–5 million", "5-8": "Rp5–8 million", "8-12": "Rp8–12 million", "over-12": "> Rp12 million",
 };
 
 const intlLocale = (locale: Locale) => locale === "id" ? "id-ID" : "en-GB";
@@ -74,7 +68,7 @@ export const formatPriceNote = (note: string, locale: Locale) => locale === "id"
   priceNoteTerms.reduce((value, [id, en]) => value.replaceAll(id, en), note);
 
 type Specs = Phone["specs"];
-export const specGroups: { title: string; fields: [keyof Specs, string, string?][] }[] = [
+const specGroups: { title: string; fields: [keyof Specs, string, string?][] }[] = [
   { title: "Performa dan penyimpanan", fields: [
     ["chipset", "Chipset"], ["cpu", "CPU"], ["gpu", "GPU"], ["ramGb", "RAM fisik", "GB"],
     ["storageGb", "Penyimpanan", "GB"], ["os", "Sistem operasi"],
