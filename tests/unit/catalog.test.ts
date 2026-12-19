@@ -26,7 +26,7 @@ describe("Katalog JSON", () => {
     expect(curated.videos.every((video) => !video.phoneSlug || getPhone(video.phoneSlug))).toBe(true);
   });
 
-  it("memvalidasi rekomendasi GadgetIn, aset 3D berlisensi, dan foto GSMArena", () => {
+  it("memvalidasi rekomendasi GadgetIn, aset 3D berlisensi, dan sumber foto", () => {
     expect(recommendationSchema.safeParse(recommendationRows).success).toBe(true);
     expect(recommendations.categories).toHaveLength(12);
     const picks = recommendations.categories.flatMap((category) => category.picks);
@@ -40,10 +40,15 @@ describe("Katalog JSON", () => {
     expect(getModel3d("poco-x7-pro-5g")).toBeUndefined();
     // HP yang punya model 3D tetap punya foto GSMArena, sama seperti HP lain.
     expect(models3d.every((model) => getPhone(model.slug)?.image.src.startsWith("https://fdn2.gsmarena.com/"))).toBe(true);
-    const photos = phones.filter((phone) => phone.image.src.startsWith("https://"));
-    expect(photos.length).toBeGreaterThan(60);
-    expect(photos.every((phone) => phone.image.credit === "Foto: GSMArena" && phone.image.sourceUrl?.startsWith("https://www.gsmarena.com/"))).toBe(true);
-    expect(phones.filter((phone) => !phone.image.src.startsWith("https://")).every((phone) => phone.image.src === "/images/phone-neutral.svg")).toBe(true);
+    // Semua HP punya foto. Kredit dan tautannya mengikuti asal foto: GSMArena, atau situs resmi Advan
+    // untuk HP Advan yang tidak ada di GSMArena.
+    expect(phones.every((phone) => phone.image.src.startsWith("https://"))).toBe(true);
+    for (const phone of phones) {
+      const advan = phone.image.src.startsWith("https://advandigital.com/");
+      expect(phone.image.credit, phone.slug).toBe(advan ? "Foto: Advan" : "Foto: GSMArena");
+      expect(phone.image.sourceUrl?.startsWith(advan ? "https://advandigital.com/" : "https://www.gsmarena.com/"), phone.slug).toBe(true);
+      expect(!advan || phone.brand === "Advan", phone.slug).toBe(true);
+    }
   });
 
   it("10 HP flagship terbaru memiliki spesifikasi lengkap, harga bersumber, dan foto GSMArena", () => {
@@ -150,5 +155,23 @@ describe("Katalog JSON", () => {
     const [result] = recommend([{ ...fixture, needs: [...fixture.needs] }], { ...input, brand: "", priorities: ["gaming", "display", "battery"] });
     expect(result.score).toBe(6);
     expect(result.reasons).toHaveLength(2);
+  });
+
+  it("Smart Finder hanya memuat HP sesuai kebutuhan dan mendahulukan harga yang dekat dengan budget", () => {
+    const base = { brand: "", priorities: [], storage: 0 };
+    const flagship = recommend(phones, { ...base, budget: 30_000_000, need: "flagship" });
+    const expected = phones.filter((phone) => phone.needs.includes("flagship") && phone.priceIdr !== null && phone.priceIdr <= 30_000_000);
+    expect(flagship).toHaveLength(expected.length);
+    expect(flagship.length).toBeGreaterThan(5);
+    const prices = flagship.map(({ phone }) => phone.priceIdr!);
+    expect(prices).toEqual([...prices].sort((a, b) => b - a));
+    // Keluhan awal: tidak ada iPhone di lima teratas untuk Flagship dengan budget 30 juta.
+    expect(flagship.slice(0, 5).some(({ phone }) => phone.brand === "Apple")).toBe(true);
+    // HP di luar kebutuhan tidak lagi mengisi sisa hasil.
+    expect(recommend(phones, { ...base, budget: 12_000_000, need: "flagship" }).every(({ phone }) => phone.needs.includes("flagship"))).toBe(true);
+    // Hemat tetap dimulai dari harga terendah.
+    const value = recommend(phones, { ...base, budget: 6_000_000, need: "best-value" }).map(({ phone }) => phone.priceIdr!);
+    expect(value.length).toBeGreaterThan(1);
+    expect(value).toEqual([...value].sort((a, b) => a - b));
   });
 });

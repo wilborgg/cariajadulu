@@ -42,10 +42,12 @@ export const phoneSchema = z.object({
     src: z.union([
       z.string().regex(/^\/images\/[a-z0-9/-]+\.(svg|webp)$/),
       z.string().regex(/^https:\/\/fdn2\.gsmarena\.com\/vv\/bigpic\/[a-z0-9._-]+\.jpg$/),
+      // Foto resmi Advan, untuk HP Advan yang tidak ada di GSMArena.
+      z.string().regex(/^https:\/\/advandigital\.com\/wp-content\/uploads\/\d{4}\/\d{2}\/[a-z0-9._-]+\.(png|jpg|webp)$/),
     ]),
     alt: z.string().min(1),
     credit: z.string().min(1),
-    sourceUrl: z.url({ protocol: /^https$/, hostname: /^www\.gsmarena\.com$/ }).optional(),
+    sourceUrl: z.url({ protocol: /^https$/, hostname: /^(www\.gsmarena\.com|advandigital\.com)$/ }).optional(),
   }),
   dataStatus: z.enum(["terverifikasi", "perlu verifikasi", "contoh"]),
 }).refine(({ priceIdr, priceSource }) => (priceIdr === null) === (priceSource === null), {

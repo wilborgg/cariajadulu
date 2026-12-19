@@ -4,7 +4,8 @@
 
 - Katalog kembali menampilkan 79 HP tanpa urutan khusus HP demo. Urutan bawaan Nama A–Z; saat filter kebutuhan (selain Fotografi dan Flagship) atau filter spesifikasi minimal aktif, Katalog otomatis memakai **Paling relevan** dan pilihan Urutkan menampilkan label yang sama. Aturannya ada di `src/lib/data/filters.ts`.
 - Label Baterai besar mensyaratkan baterai minimal 5.000 mAh (`bigBatteryMah`).
-- Semua foto produk berasal dari GSMArena, termasuk tujuh HP yang punya model 3D. Render tampak depan dan belakang tidak lagi ditampilkan; HP ber-model 3D tetap punya lencana 3D di kartu dan tombol Buka viewer 3D di Detail. Kredit model hanya tampil di galeri Detail.
+- Foto produk berasal dari GSMArena, termasuk tujuh HP yang punya model 3D. Advan X1 dan Advan Macha 5G memakai foto dari situs resmi Advan karena tidak ada di GSMArena. Label kredit mengikuti asal foto (`photoSource` di `src/components/phone/card.tsx`): "Foto: GSMArena" atau "Foto: Advan". Jika foto gagal dimuat, `PhoneImage` menggantinya dengan ilustrasi netral. Render tampak depan dan belakang tidak lagi ditampilkan; HP ber-model 3D tetap punya lencana 3D di kartu dan tombol Buka viewer 3D di Detail. Kredit model hanya tampil di galeri Detail.
+- Smart Finder hanya memuat HP yang masuk kurasi kebutuhan yang dipilih. Jika skornya sama, HP dengan harga paling dekat ke budget tampil lebih dulu, kecuali Hemat yang dimulai dari harga terendah (`src/lib/finder/recommend.ts`). Lima hasil teratas tampil lebih dulu; tombol Tampilkan semua memuat sisanya dan memindahkan fokus ke hasil keenam.
 - Daftar video memakai unggahan 30 hari terakhir tanpa pilihan 7/30 hari (`periodDays` di `src/lib/youtube/filter.ts`).
 - Footer memakai grid tiga kolom (merek, Jelajahi, Info) dengan garis pemisah atas, jarak lebih rapat, dan dua kolom tautan di bawah merek pada layar di bawah 48 rem.
 

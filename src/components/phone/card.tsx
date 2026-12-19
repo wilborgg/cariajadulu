@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Battery, Box, Check, Cpu, HardDrive } from "lucide-react";
+import { useCallback, useState } from "react";
 import type { Model3d, Phone } from "@/lib/data/schema";
 import { getModel3d } from "@/lib/data/catalog";
 import { formatDate, formatPrice, formatPriceNote, formatSpec } from "@/lib/data/labels";
@@ -11,20 +12,29 @@ import type { Locale } from "@/lib/i18n";
 import { PhoneActions } from "./actions";
 import { Button } from "@/components/ui/button";
 
-// Semua HP yang punya foto memakai foto GSMArena, termasuk HP yang juga punya model 3D.
+// Foto produk dimuat langsung dari GSMArena, atau dari situs resmi Advan untuk HP Advan yang tidak ada di GSMArena.
 export const isPhoto = (phone: Phone) => phone.image.src.startsWith("https://");
 
+// Nama sumber diambil dari alamat foto, supaya label kredit selalu sesuai asal fotonya.
+export const photoSource = (phone: Phone) => phone.image.src.startsWith("https://advandigital.com/") ? "Advan" : "GSMArena";
+
 export const imageLabel = (phone: Phone, locale: Locale) => isPhoto(phone)
-  ? (locale === "id" ? "Foto: GSMArena" : "Photo: GSMArena")
+  ? (locale === "id" ? "Foto: " : "Photo: ") + photoSource(phone)
   : (locale === "id" ? "Ilustrasi netral" : "Generic illustration");
 
 export function PhoneImage({ phone }: { phone: Phone }) {
   const locale = useLocale();
-  if (isPhoto(phone)) {
-    return <Image src={phone.image.src} alt={locale === "id" ? phone.image.alt : "Product photo of " + phone.name}
-      width={160} height={212} unoptimized data-photo="" />;
+  const [failed, setFailed] = useState(false);
+  // Foto yang gagal dimuat sebelum halaman aktif tidak memicu onError, jadi diperiksa lagi saat elemennya terpasang.
+  const checkLoaded = useCallback((image: HTMLImageElement | null) => {
+    if (image?.complete && image.naturalWidth === 0) setFailed(true);
+  }, []);
+  if (isPhoto(phone) && !failed) {
+    return <Image ref={checkLoaded} src={phone.image.src} alt={locale === "id" ? phone.image.alt : "Product photo of " + phone.name}
+      width={160} height={212} unoptimized data-photo="" onError={() => setFailed(true)} />;
   }
-  return <Image src="/images/phone-neutral.svg" alt={imageLabel(phone, locale)} width={480} height={360} sizes="(min-width: 1024px) 400px, 85vw" />;
+  // Ilustrasi netral juga menjadi cadangan saat foto gagal dimuat.
+  return <Image src="/images/phone-neutral.svg" alt={locale === "id" ? "Ilustrasi netral" : "Generic illustration"} width={480} height={360} sizes="(min-width: 1024px) 400px, 85vw" />;
 }
 
 export function ModelCredit({ model }: { model: Model3d }) {

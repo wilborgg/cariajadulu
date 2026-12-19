@@ -1,6 +1,9 @@
 import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { stubPhotos } from "./photos";
+
+test.beforeEach(async ({ context }) => { await stubPhotos(context); });
 
 const comparePath = "/explore?compare=1&phones=poco-x7-pro-5g,samsung-galaxy-s25-ultra,apple-iphone-16e";
 const routes = [
@@ -50,6 +53,7 @@ test("axe-core pada halaman utama", async ({ page }) => {
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test("tanpa error console dan fokus Smart Finder tetap terjaga · motion " + reducedMotion, async ({ browser }) => {
     const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", reducedMotion });
+    await stubPhotos(page);
     await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({
       contentType: "text/html",
       body: "<title>Sketchfab viewer</title>",
@@ -89,6 +93,7 @@ test("dokumentasi screenshot Referensi", async ({ browser }) => {
   const shots = routes;
   for (const [prefix, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844]] as const) {
     const page = await browser.newPage({ baseURL: "http://127.0.0.1:3129", viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+    await stubPhotos(page);
     for (const [name, path] of shots) {
       await page.goto(path, { waitUntil: "networkidle" });
       await expect(page.locator("main h1")).toBeVisible();

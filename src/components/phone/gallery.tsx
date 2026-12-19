@@ -3,7 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { getModel3d } from "@/lib/data/catalog";
 import { useCopy } from "@/components/layout/locale";
-import { isPhoto, ModelCredit, PhoneImage } from "./card";
+import { isPhoto, ModelCredit, PhoneImage, photoSource } from "./card";
 import { Viewer3d } from "./viewer-3d";
 import type { Phone } from "@/lib/data/schema";
 
@@ -11,7 +11,7 @@ export function Gallery({ phone }: { phone: Phone }) {
   const model = getModel3d(phone.slug);
   const photo = isPhoto(phone);
   const t = useCopy();
-  const credit = t("Foto: GSMArena", "Photo: GSMArena");
+  const credit = t("Foto: ", "Photo: ") + photoSource(phone);
   return <figure id="model-3d" className="gallery">
     {model ? <Viewer3d model={model} phone={phone} /> :
       <div className={"gallery-art" + (photo ? " gallery-photo" : "")}><PhoneImage phone={phone} /></div>}

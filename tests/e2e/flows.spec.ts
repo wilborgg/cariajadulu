@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { stubPhotos } from "./photos";
+
+test.beforeEach(async ({ context }) => { await stubPhotos(context); });
 
 test("Beranda menyaring katalog dari pilihan budget dan kebutuhan", async ({ page }) => {
   await page.goto("/");
@@ -239,15 +242,41 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await page.goto("/phones/poco-x7-pro-5g");
   await expect(gallery.getByRole("img", { name: "Foto produk POCO X7 Pro 5G" })).toBeVisible();
   await expect(gallery.getByRole("button", { name: "Buka viewer 3D" })).toHaveCount(0);
-  await page.goto("/phones/samsung-galaxy-z-fold8");
-  await expect(gallery).toContainText("Ilustrasi netral");
-  await expect(gallery).not.toContainText("Model 3D belum tersedia");
+  // HP Advan yang tidak ada di GSMArena memakai foto dari situs resmi Advan, dengan kredit yang sesuai.
+  await page.goto("/phones/advan-x1");
+  await expect(gallery.getByRole("img", { name: "Foto produk Advan X1" })).toBeVisible();
+  await expect(gallery.getByRole("link", { name: "Foto: Advan" })).toHaveAttribute("href", /advandigital\.com/);
+  // Jika foto gagal dimuat, gambar diganti ilustrasi netral.
+  await page.route(/advandigital\.com/, (route) => route.abort());
+  await page.goto("/phones/advan-macha-5g");
+  await expect(gallery.getByRole("img", { name: "Ilustrasi netral" })).toBeVisible();
+  await expect(gallery.locator("img[data-photo]")).toHaveCount(0);
   // Kartu HP ber-model 3D memakai foto GSMArena seperti HP lain, tetap dengan lencana 3D.
   await page.goto("/explore");
   const card = page.locator(".phone-card").filter({ has: page.getByRole("heading", { name: "Apple iPhone 16", exact: true }) });
   await expect(card.locator("img[data-photo]")).toHaveCount(1);
   await expect(card.locator(".art-badge")).toHaveText("3D");
   await expect(card).not.toContainText("Sketchfab");
+});
+
+test("Smart Finder hanya menampilkan HP sesuai kebutuhan, mendahulukan harga dekat budget, dan bisa menampilkan semua", async ({ page }) => {
+  await page.goto("/smart-finder");
+  await page.getByLabel("Atau ketik budget sendiri (Rp)").fill("30000000");
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Flagship", exact: true }).click();
+  await page.getByRole("button", { name: "Lanjut" }).click();
+  await page.getByRole("button", { name: "Lihat rekomendasi" }).click();
+  const matches = page.locator(".finder-match");
+  await expect(matches).toHaveCount(5);
+  await expect(page.locator(".finder-count")).toContainText("lalu harga yang paling dekat dengan budget-mu");
+  // Keluhan awal: iPhone tidak pernah muncul untuk Flagship dengan budget 30 juta.
+  await expect(matches.getByRole("heading", { name: "Apple iPhone 18 Pro", exact: true })).toBeVisible();
+  const total = Number((await page.locator(".finder-count strong").innerText()).match(/\d+/)?.[0]);
+  expect(total).toBeGreaterThan(5);
+  await page.getByRole("button", { name: "Tampilkan semua " + total + " HP" }).click();
+  await expect(matches).toHaveCount(total);
+  await expect(matches.nth(5).locator("a, button").first()).toBeFocused();
+  await expect(page.getByRole("button", { name: /Tampilkan semua/ })).toHaveCount(0);
 });
 
 test("Katalog memakai urutan Paling relevan saat filter kebutuhan aktif", async ({ page }) => {

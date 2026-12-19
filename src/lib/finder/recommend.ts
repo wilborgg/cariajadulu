@@ -10,10 +10,16 @@ export type Preferences = {
   storage: number;
 };
 
+// Hasil berisi semua HP dalam budget yang masuk kurasi kebutuhan yang dipilih. Jika skornya sama, HP dengan
+// harga paling dekat ke budget tampil lebih dulu; khusus Hemat, yang termurah lebih dulu.
+export const cheapestFirst = (input: Preferences) => input.need === "best-value";
+
 export function recommend(phones: Phone[], input: Preferences, locale: Locale = "id") {
   const t = (id: string, en: string) => localize(locale, [id, en]);
+  const priceOrder = cheapestFirst(input) ? 1 : -1;
   return phones.flatMap((phone) => {
     if (phone.priceIdr === null || phone.priceIdr > input.budget || phone.dataStatus === "contoh") return [];
+    if (!phone.needs.includes(input.need)) return [];
     const reasons = [t("Sesuai anggaran maksimal ", "Within your maximum budget of ") + formatPrice(input.budget, locale)];
     let score = 0;
     const add = (condition: boolean, weight: number, reason: string) => {
@@ -36,6 +42,6 @@ export function recommend(phones: Phone[], input: Preferences, locale: Locale = 
       t("Penyimpanan ", "Storage of ") + specs.storageGb + t(" GB memenuhi preferensimu", " GB meets your preference"));
     return [{ phone, score, reasons }];
   }).sort((a, b) =>
-    b.score - a.score || (a.phone.priceIdr ?? 0) - (b.phone.priceIdr ?? 0) || a.phone.slug.localeCompare(b.phone.slug),
-  ).slice(0, 5);
+    b.score - a.score || priceOrder * ((a.phone.priceIdr ?? 0) - (b.phone.priceIdr ?? 0)) || a.phone.slug.localeCompare(b.phone.slug),
+  );
 }

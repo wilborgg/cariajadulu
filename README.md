@@ -8,9 +8,9 @@
 - URL Vercel: https://cariajadulu.vercel.app
 - Repository: [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu)
 
-Beranda membuka jalan ke Katalog 79 HP, Trending, Smart Finder, dan Bandingkan. Pilih tombol Bandingkan pada kartu atau Detail untuk melihat hingga tiga HP berdampingan di atas halaman aktif. Filter katalog dan pilihan Bandingkan dapat dibagikan lewat URL. Saat filter kebutuhan atau spesifikasi aktif, Katalog otomatis memakai urutan **Paling relevan**. Pencarian global tersedia lewat tombol cari di header atau Ctrl/⌘ K.
+Beranda membuka jalan ke Katalog 79 HP, Trending, Smart Finder, dan Bandingkan. Pilih tombol Bandingkan pada kartu atau Detail untuk melihat hingga tiga HP berdampingan di atas halaman aktif. Filter katalog dan pilihan Bandingkan dapat dibagikan lewat URL. Saat filter kebutuhan atau spesifikasi aktif, Katalog otomatis memakai urutan **Paling relevan**. Smart Finder hanya menampilkan HP yang masuk kurasi kebutuhan yang dipilih, mendahulukan harga yang paling dekat dengan budget (kecuali Hemat), dan menampilkan lima hasil teratas lebih dulu. Pencarian global tersedia lewat tombol cari di header atau Ctrl/⌘ K.
 
-Foto produk di kartu, Detail, dan Bandingkan berasal dari GSMArena dan dimuat langsung dari server mereka. Empat HP tanpa foto memakai ilustrasi netral berlabel. Tujuh HP juga punya model 3D komunitas berlisensi CC BY 4.0: kartunya diberi lencana 3D, dan di Detail tombol **Buka viewer 3D** membuka pemutar Sketchfab di galeri bersama kreditnya. [Sumber dan lisensi per model](src/data/models-3d.json) · [Dokumentasi desain](docs/DESIGN_SYSTEM.md)
+Foto produk di kartu, Detail, dan Bandingkan berasal dari GSMArena dan dimuat langsung dari server mereka. Advan X1 dan Advan Macha 5G tidak ada di GSMArena, jadi fotonya diambil dari situs resmi Advan. Jika foto gagal dimuat, gambar diganti ilustrasi netral. Tujuh HP juga punya model 3D komunitas berlisensi CC BY 4.0: kartunya diberi lencana 3D, dan di Detail tombol **Buka viewer 3D** membuka pemutar Sketchfab di galeri bersama kreditnya. [Sumber dan lisensi per model](src/data/models-3d.json) · [Dokumentasi desain](docs/DESIGN_SYSTEM.md)
 
 ## Jalankan di Windows
 

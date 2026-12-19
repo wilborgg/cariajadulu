@@ -12,12 +12,14 @@ import { Empty } from "@/components/ui/sections";
 import { phones } from "@/lib/data/catalog";
 import { formatPrice, needLabels } from "@/lib/data/labels";
 import { brands, needKeys } from "@/lib/data/schema";
-import { recommend, type Preferences } from "@/lib/finder/recommend";
+import { cheapestFirst, recommend, type Preferences } from "@/lib/finder/recommend";
 
 const initial: Preferences = { budget: 3_000_000, need: "daily-driver", brand: "", priorities: [], storage: 0 };
 const priorities = [["gaming", "Gaming"], ["camera", "Kamera"], ["battery", "Baterai"], ["display", "Layar"]] as const;
 const limits = [2_000_000, 3_000_000, 5_000_000, 8_000_000, 12_000_000, 25_000_000];
 const storages = [0, 64, 128, 256, 512];
+// Jumlah hasil yang tampil sebelum tombol Tampilkan semua.
+const firstResults = 5;
 const steps = [
   { title: "Budget maksimal", hint: "Batas harga, atau ketik angkamu sendiri.", question: "Berapa budget maksimalmu?" },
   { title: "Kebutuhan utama", hint: "Gaming, kamera, baterai, atau buat sehari-hari.", question: "Apa kebutuhan utamamu?" },
@@ -32,7 +34,9 @@ export function Finder() {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(0);
   const [input, setInput] = useState<Preferences>(initial);
+  const [expanded, setExpanded] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const complete = step === steps.length;
   const results = complete ? recommend(phones, input) : [];
@@ -42,9 +46,15 @@ export function Finder() {
     [input.brand || "Semua merek", storageText(input.storage), priorityText(input.priorities)].join(" · ")];
 
   function jump(next: number) {
+    setExpanded(false);
     setDirection(next > step ? 1 : -1);
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
+  }
+  function showAll() {
+    setExpanded(true);
+    // Fokus pindah ke hasil pertama yang baru muncul, karena tombolnya hilang setelah diklik.
+    requestAnimationFrame(() => grid.current?.querySelectorAll(".finder-match")[firstResults]?.querySelector<HTMLElement>("a, button")?.focus());
   }
   function reset() {
     setInput(initial);
@@ -62,10 +72,15 @@ export function Finder() {
           {input.priorities.length > 0 && <span>Prioritas: {priorityText(input.priorities)}</span>}
           <Button variant="ghost" size="small" onClick={reset}><RotateCcw size={15} aria-hidden="true" /> Reset</Button>
         </div>
-        <p className="finder-count"><strong>{results.length} HP cocok</strong>, diurutkan dari skor kecocokan tertinggi, lalu harga terendah. Spesifikasi yang belum tersedia tidak dihitung. {priceNote[0]}</p>
-        {results.length ? <div className="product-grid finder-grid">
-          {results.map(({ phone, reasons }) => <div className="finder-match" key={phone.slug}><PhoneCard phone={phone} reasons={reasons} /></div>)}
-        </div> : <Empty title="Belum ada kandidat di dalam budget" action={<Button onClick={() => jump(0)}>Ubah budget</Button>}>
+        <p className="finder-count"><strong>{results.length} HP cocok</strong>, diurutkan dari skor kecocokan tertinggi, lalu {cheapestFirst(input) ? "harga terendah" : "harga yang paling dekat dengan budget-mu"}. Spesifikasi yang belum tersedia tidak dihitung. {priceNote[0]}</p>
+        {results.length ? <>
+          <div className="product-grid finder-grid" ref={grid}>
+            {(expanded ? results : results.slice(0, firstResults)).map(({ phone, reasons }) => <div className="finder-match" key={phone.slug}><PhoneCard phone={phone} reasons={reasons} /></div>)}
+          </div>
+          {!expanded && results.length > firstResults && <div className="load-more">
+            <Button variant="secondary" onClick={showAll}>Tampilkan semua {results.length} HP</Button>
+          </div>}
+        </> : <Empty title="Belum ada kandidat di dalam budget" action={<Button onClick={() => jump(0)}>Ubah budget</Button>}>
           Naikkan batas harga untuk melihat lebih banyak pilihan yang memiliki harga referensi.
         </Empty>}
         <ComparisonTray />
