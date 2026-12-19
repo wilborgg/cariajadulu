@@ -121,7 +121,7 @@
       "name": "POCO Store Indonesia",
       "url": "https://www.mi.co.id/id/poco/",
       "checkedAt": "2026-12-09",
-      "note": "Harga mulai, basis katalog 8 GB / 256 GB"
+      "note": "Harga mulai · 8 GB / 256 GB"
     },
     "specs": {
       "chipset": "Dimensity 7025-Ultra",
@@ -173,7 +173,7 @@
       "name": "POCO Store Indonesia",
       "url": "https://www.mi.co.id/id/poco/",
       "checkedAt": "2026-12-09",
-      "note": "Harga mulai, basis katalog 6 GB / 128 GB"
+      "note": "Harga mulai · 6 GB / 128 GB"
     },
     "specs": {
       "chipset": "Helio G81-Ultra",
@@ -225,7 +225,7 @@
       "name": "POCO Store Indonesia",
       "url": "https://www.mi.co.id/id/poco/",
       "checkedAt": "2026-12-09",
-      "note": "Harga mulai, basis katalog 12 GB / 256 GB"
+      "note": "Harga mulai · 12 GB / 256 GB"
     },
     "specs": {
       "chipset": "Snapdragon 8s Gen 4",
@@ -358,6 +358,7 @@
     },
     "needs": [
       "daily-driver",
+      "battery-life",
       "best-value"
     ],
     "image": {
@@ -885,7 +886,8 @@
     },
     "needs": [
       "content-creator",
-      "photography"
+      "photography",
+      "battery-life"
     ],
     "image": {
       "src": "https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-cn.jpg",
@@ -936,6 +938,7 @@
     },
     "needs": [
       "daily-driver",
+      "battery-life",
       "best-value"
     ],
     "image": {
@@ -988,6 +991,7 @@
     },
     "needs": [
       "daily-driver",
+      "battery-life",
       "best-value"
     ],
     "image": {
@@ -1065,7 +1069,7 @@
       "name": "TECNO Indonesia Store",
       "url": "https://www.tecno.co.id/product/tecno-pova-7-128gb/",
       "checkedAt": "2026-12-09",
-      "note": "Harga tampil · 8 GB fisik / 128 GB"
+      "note": "Harga tercantum · 8 GB fisik / 128 GB"
     },
     "specs": {
       "chipset": "Helio G100 Ultimate",
@@ -1118,7 +1122,7 @@
       "name": "TECNO Indonesia Store",
       "url": "https://www.tecno.co.id/product/tecno-camon-40-128gb/",
       "checkedAt": "2026-12-09",
-      "note": "Harga tampil · 8 GB fisik / 128 GB"
+      "note": "Harga tercantum · 8 GB fisik / 128 GB"
     },
     "specs": {
       "chipset": "Helio G100 Ultimate",
@@ -1784,7 +1788,7 @@
       "name": "Xiaomi Indonesia",
       "url": "https://www.mi.co.id/id/product/poco-f9-ultra/",
       "checkedAt": "2026-12-10",
-      "note": "Harga tampil, 16 GB / 512 GB"
+      "note": "Harga tercantum, 16 GB / 512 GB"
     },
     "specs": {
       "chipset": "Snapdragon 8 Elite Gen 5",
@@ -3082,7 +3086,7 @@
       "name": "TECNO Indonesia Store",
       "url": "https://www.tecno.co.id/product/camon-50-pro-5g/",
       "checkedAt": "2026-12-10",
-      "note": "Harga normal toko resmi; varian tidak dirinci pada harga tampil"
+      "note": "Harga normal toko resmi; varian tidak disebutkan"
     },
     "specs": {
       "chipset": "Dimensity 7400 Ultimate",
@@ -3779,7 +3783,7 @@
       "name": "Digimap via CNN Indonesia",
       "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
       "checkedAt": "2026-12-18",
-      "note": "256 GB; daftar 8 Desember 2026"
+      "note": "256 GB; daftar harga 8 Desember 2026"
     },
     "specs": {
       "chipset": "Apple A19",
@@ -3830,7 +3834,7 @@
       "name": "Digimap via CNN Indonesia",
       "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
       "checkedAt": "2026-12-18",
-      "note": "256 GB; daftar 8 Desember 2026"
+      "note": "256 GB; daftar harga 8 Desember 2026"
     },
     "specs": {
       "chipset": "Apple A19 Pro",
@@ -3883,7 +3887,7 @@
       "name": "Digimap via CNN Indonesia",
       "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
       "checkedAt": "2026-12-18",
-      "note": "256 GB; daftar 8 Desember 2026"
+      "note": "256 GB; daftar harga 8 Desember 2026"
     },
     "specs": {
       "chipset": "Apple A20 Pro",
@@ -3936,7 +3940,7 @@
       "name": "Digimap via CNN Indonesia",
       "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
       "checkedAt": "2026-12-18",
-      "note": "256 GB; daftar 8 Desember 2026"
+      "note": "256 GB; daftar harga 8 Desember 2026"
     },
     "specs": {
       "chipset": "Apple A20 Pro",
@@ -3988,7 +3992,7 @@
       "name": "Digimap via CNN Indonesia",
       "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
       "checkedAt": "2026-12-18",
-      "note": "256 GB; daftar 8 Desember 2026"
+      "note": "256 GB; daftar harga 8 Desember 2026"
     },
     "specs": {
       "chipset": "Apple A20 Pro",
@@ -4041,7 +4045,7 @@
       "name": "Digimap via CNN Indonesia",
       "url": "https://www.cnnindonesia.com/teknologi/20261211131116-206-1437656/daftar-harga-iphone-terbaru-desember-2026",
       "checkedAt": "2026-12-18",
-      "note": "256 GB; daftar 8 Desember 2026"
+      "note": "256 GB; daftar harga 8 Desember 2026"
     },
     "specs": {
       "chipset": "Apple A19 Pro",

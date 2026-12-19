@@ -8,9 +8,9 @@
 - URL Vercel: https://cariajadulu.vercel.app
 - Repository: [github.com/wilborgg/cariajadulu](https://github.com/wilborgg/cariajadulu)
 
-Beranda mengikuti referensi Motion Nav dengan studio Sketchfab dan koleksi tujuh model 3D. Buka **Website utama** untuk menjelajahi katalog 75 HP, Trending, Smart Finder, dan Compare. Pilih ikon HP pada kartu atau Detail, lalu buka Compare untuk melihat hingga tiga HP di atas halaman aktif. Filter katalog dan pilihan Compare dapat dibagikan lewat URL. Gunakan ikon tema di header untuk mengganti tampilan. Pencarian global tersedia dengan Ctrl/⌘ K pada halaman aplikasi selain Beranda.
+Beranda membuka jalan ke Katalog 79 HP, Trending, Smart Finder, dan Bandingkan. Pilih tombol Bandingkan pada kartu atau Detail untuk melihat hingga tiga HP berdampingan di atas halaman aktif. Filter katalog dan pilihan Bandingkan dapat dibagikan lewat URL. Saat filter kebutuhan atau spesifikasi aktif, Katalog otomatis memakai urutan **Paling relevan**. Pencarian global tersedia lewat tombol cari di header atau Ctrl/⌘ K.
 
-Kartu, Detail, dan Compare menampilkan pratinjau 3D berlisensi dengan kredit. Tujuh dari 75 HP memiliki model 3D. HP lain memakai foto produk dari GSMArena yang dipakai sementara untuk keperluan tugas dan akan dihapus setelah penilaian. Empat HP tanpa foto memakai ilustrasi netral berlabel. Di Detail, galeri punya tombol **Tampak depan** dan **Tampak belakang**, dan **Buka viewer 3D** membuka pemutar Sketchfab di galeri. [Sumber dan lisensi per model](src/data/models-3d.json) · [Dokumentasi desain](docs/DESIGN_SYSTEM.md)
+Foto produk di kartu, Detail, dan Bandingkan berasal dari GSMArena dan dimuat langsung dari server mereka. Empat HP tanpa foto memakai ilustrasi netral berlabel. Tujuh HP juga punya model 3D komunitas berlisensi CC BY 4.0: kartunya diberi lencana 3D, dan di Detail tombol **Buka viewer 3D** membuka pemutar Sketchfab di galeri bersama kreditnya. [Sumber dan lisensi per model](src/data/models-3d.json) · [Dokumentasi desain](docs/DESIGN_SYSTEM.md)
 
 ## Jalankan di Windows
 

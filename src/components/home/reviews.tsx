@@ -10,7 +10,7 @@ import { creators, getPhone } from "@/lib/data/catalog";
 import { formatNumber, formatTime } from "@/lib/data/labels";
 import type { Phone } from "@/lib/data/schema";
 import type { Feed, Review } from "@/lib/youtube/adapter";
-import { feedReference, filterVideos, isFallback } from "@/lib/youtube/filter";
+import { feedReference, filterVideos, isFallback, periodDays } from "@/lib/youtube/filter";
 import { countBrands, splitByTopic, type TopicVideo } from "@/lib/youtube/topics";
 
 const zone = "Asia/Jakarta";
@@ -75,7 +75,7 @@ function FeedStatus({ feed }: { feed: Feed }) {
       <span className="state-badge" data-state={feed.state}><Radio size={13} aria-hidden="true" />{stateLabels[feed.state]}</span>
       <span>
         {stateDescriptions[feed.state]}
-        {fallback && " Sementara ini kami tampilkan video pilihan tim. Periode dan urutan tayangan tersedia saat YouTube terhubung."}
+        {fallback && " Sementara ini kami tampilkan video pilihan tim. Urutan tayangan tersedia saat YouTube terhubung."}
         {feed.partial && " Sebagian kanal belum bisa dimuat."}
       </span>
       {feed.state === "Unavailable" && <Link className="inline-link" href="/trending/rekomendasi">Buka Rekomendasi</Link>}
@@ -83,25 +83,15 @@ function FeedStatus({ feed }: { feed: Feed }) {
   );
 }
 
-function PeriodToggle({ value, onChange }: { value: "7" | "30"; onChange: (value: "7" | "30") => void }) {
-  return (
-    <div className="segmented" role="group" aria-label="Periode unggahan">
-      <button type="button" aria-pressed={value === "7"} onClick={() => onChange("7")}>7 hari</button>
-      <button type="button" aria-pressed={value === "30"} onClick={() => onChange("30")}>30 hari</button>
-    </div>
-  );
-}
-
 export function VideoRail({ feed, curated }: { feed: Feed; curated: Review[] }) {
   const fallback = isFallback(feed);
-  const [period, setPeriod] = useState<"7" | "30">("7");
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
   const videos = useMemo(() => {
     const { shown } = splitByTopic(fallback ? curated : feed.videos);
-    const list = fallback ? newestFirst(shown) : filterVideos(shown, { period, sort: "newest", creator: "" }, feedReference(feed.updatedAt));
+    const list = fallback ? newestFirst(shown) : filterVideos(shown, { sort: "newest", creator: "" }, feedReference(feed.updatedAt));
     return list.slice(0, 10);
-  }, [fallback, curated, feed, period]);
+  }, [fallback, curated, feed]);
 
   const measure = useCallback(() => {
     const element = rail.current;
@@ -133,7 +123,6 @@ export function VideoRail({ feed, curated }: { feed: Feed; curated: Review[] }) 
           <p>Ulasan terbaru dari {creators.length} kanal YouTube yang kami pantau.</p>
         </div>
         <div className="rail-tools">
-          {!fallback && <PeriodToggle value={period} onChange={(value) => { setPeriod(value); rail.current?.scrollTo({ left: 0 }); }} />}
           {videos.length > 1 && <>
             <button type="button" className="rail-nav" aria-label="Video sebelumnya" disabled={edges.start} onClick={() => move(-1)}><ArrowLeft size={18} /></button>
             <button type="button" className="rail-nav" aria-label="Video berikutnya" disabled={edges.end} onClick={() => move(1)}><ArrowRight size={18} /></button>
@@ -145,9 +134,8 @@ export function VideoRail({ feed, curated }: { feed: Feed; curated: Review[] }) 
         ? <ul className="video-rail" ref={rail} onScroll={measure} aria-label="Video ulasan HP terbaru">
           {videos.map((video) => <li key={video.id}><VideoCard review={video} /></li>)}
         </ul>
-        : <Empty title="Belum ada ulasan HP baru minggu ini" icon={Clock3}
-          action={<Button variant="secondary" onClick={() => setPeriod("30")}>Lihat 30 hari terakhir</Button>}>
-          Kreator yang kami pantau belum mengunggah ulasan HP dalam 7 hari terakhir.
+        : <Empty title="Belum ada ulasan HP baru" icon={Clock3}>
+          Kreator yang kami pantau belum mengunggah ulasan HP dalam {periodDays} hari terakhir.
         </Empty>}
       <Link className="more-link" href="/trending">Lihat semua video <ArrowRight size={16} aria-hidden="true" /></Link>
     </section>
@@ -185,7 +173,6 @@ const pageSize = 12;
 export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] }) {
   const fallback = isFallback(feed);
   const now = useNow();
-  const [period, setPeriod] = useState<"7" | "30">("7");
   const [sort, setSort] = useState<"newest" | "views">("newest");
   const [creator, setCreator] = useState("");
   const [brand, setBrand] = useState("");
@@ -198,7 +185,7 @@ export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] 
   const creatorNames = [...new Set(source.map((video) => video.creator))].sort((a, b) => a.localeCompare(b, "id"));
   const scope = fallback
     ? newestFirst(shown.filter((video) => !creator || video.creator === creator))
-    : filterVideos(shown, { period, sort, creator }, reference);
+    : filterVideos(shown, { sort, creator }, reference);
   const brands = countBrands(scope);
   const activeBrand = brands.some((item) => item.brand === brand) ? brand : "";
   const visible = activeBrand ? scope.filter((video) => video.brand === activeBrand) : scope;
@@ -212,9 +199,6 @@ export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] 
       <h2 className="sr-only">Saring video</h2>
       <div className="filter-card">
         <div className="filter-row">
-          {!fallback && <div className="filter-field filter-period"><span aria-hidden="true">Periode</span>
-            <PeriodToggle value={period} onChange={(value) => update(() => setPeriod(value))} /></div>}
-          <span className="spacer" />
           <div className="filter-field"><label htmlFor={creatorId}>Kreator</label>
             <select id={creatorId} value={creator} onChange={(event) => update(() => setCreator(event.target.value))}>
               <option value="">Semua kreator</option>
@@ -246,7 +230,7 @@ export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] 
       <FeedStatus feed={feed} />
       {page.length ? (sort === "views" && !fallback
         ? <section className="day-group" aria-labelledby="by-views">
-          <h2 className="day-title" id="by-views">Tayangan terbanyak<span>{period} hari terakhir</span></h2>
+          <h2 className="day-title" id="by-views">Tayangan terbanyak<span>{periodDays} hari terakhir</span></h2>
           <div className="video-list">{page.map((video) => <VideoCard key={video.id} review={video} brand={video.brand} layout="horizontal" />)}</div>
         </section>
         : groupByDay(page, now).map((group) => (
@@ -256,10 +240,8 @@ export function VideoBrowser({ feed, curated }: { feed: Feed; curated: Review[] 
           </section>
         )))
         : <div className="day-group"><Empty title="Belum ada ulasan HP untuk pilihan ini" icon={Clock3}
-          action={!fallback && period === "7"
-            ? <Button variant="secondary" onClick={() => update(() => setPeriod("30"))}>Lihat 30 hari terakhir</Button>
-            : <Button variant="secondary" onClick={() => update(() => { setCreator(""); setBrand(""); })}>Tampilkan semua kreator</Button>}>
-          Coba periode yang lebih panjang atau tampilkan semua kreator.
+          action={<Button variant="secondary" onClick={() => update(() => { setCreator(""); setBrand(""); })}>Tampilkan semua kreator</Button>}>
+          Coba tampilkan semua kreator dan merek.
         </Empty></div>}
       {visible.length > page.length && <div className="load-more">
         <Button variant="secondary" onClick={() => setLimit(limit + pageSize)}>Muat lebih banyak video</Button>

@@ -1,5 +1,13 @@
 # Design system Cari Aja Dulu
 
+## Penyesuaian setelah deploy · 19 Desember 2026 WIB
+
+- Katalog kembali menampilkan 79 HP tanpa urutan khusus HP demo. Urutan bawaan Nama A–Z; saat filter kebutuhan (selain Fotografi dan Flagship) atau filter spesifikasi minimal aktif, Katalog otomatis memakai **Paling relevan** dan pilihan Urutkan menampilkan label yang sama. Aturannya ada di `src/lib/data/filters.ts`.
+- Label Baterai besar mensyaratkan baterai minimal 5.000 mAh (`bigBatteryMah`).
+- Semua foto produk berasal dari GSMArena, termasuk tujuh HP yang punya model 3D. Render tampak depan dan belakang tidak lagi ditampilkan; HP ber-model 3D tetap punya lencana 3D di kartu dan tombol Buka viewer 3D di Detail. Kredit model hanya tampil di galeri Detail.
+- Daftar video memakai unggahan 30 hari terakhir tanpa pilihan 7/30 hari (`periodDays` di `src/lib/youtube/filter.ts`).
+- Footer memakai grid tiga kolom (merek, Jelajahi, Info) dengan garis pemisah atas, jarak lebih rapat, dan dua kolom tautan di bawah merek pada layar di bawah 48 rem.
+
 ## Redesign V3 · Tahap 1 dan 2 · 18 Desember 2026 WIB
 
 Redesign V3 mengikuti canvas Claude Design yang disetujui tim: struktur Nexbit, aksen ungu, dan judul tipis berjarak rapat ala Visuo. Situs hanya memakai tema terang. Tombol tema dihapus, dan `theme-init.js`, `motion-theme.css`, serta `reference-home.css` tidak lagi dimuat. Beranda Motion Nav diganti Beranda baru. Komponen `reference-home.tsx` masih disimpan sampai tim memutuskan nasib tampilan 3D. Tahap 1 mengganti token, tombol, header, dan footer di semua halaman. Tahap 2 membangun ulang Beranda dan Trending. Trending kini punya dua tab: Video (`/trending`) dan Rekomendasi (`/trending/rekomendasi`). Tab Video menyembunyikan video di luar topik HP dan menyediakan filter merek. Aturannya ada di `src/lib/youtube/topics.ts`. Bagian Rilis Beranda Motion Nav dan seterusnya kini bersifat historis.

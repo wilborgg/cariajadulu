@@ -30,8 +30,11 @@ describe("YouTube Data API dengan mock", () => {
     expect(feedFromBatch(batch, true, 21600, date.valueOf())).toMatchObject({ state: "Connected" });
     expect(feedFromBatch(batch, true, 21600, date.valueOf() + 21601000)).toMatchObject({ state: "Stale" });
     expect(feedFromBatch(batch, true, 21600, date.valueOf() + 30 * 86_400_000)).toMatchObject({ state: "Unavailable" });
-    expect(filterVideos(batch.videos, { period: "7", sort: "views", creator: "" }, date.valueOf())).toHaveLength(1);
-    expect(filterVideos(batch.videos, { period: "7", sort: "newest", creator: "Kreator lain" }, date.valueOf())).toHaveLength(0);
+    expect(filterVideos(batch.videos, { sort: "views", creator: "" }, date.valueOf())).toHaveLength(1);
+    expect(filterVideos(batch.videos, { sort: "newest", creator: "Kreator lain" }, date.valueOf())).toHaveLength(0);
+    // Periode tetap 30 hari: video berumur 2 hari masih tampil, video yang lewat 30 hari tidak.
+    expect(filterVideos(batch.videos, { sort: "newest", creator: "" }, date.valueOf() + 27 * 86_400_000)).toHaveLength(1);
+    expect(filterVideos(batch.videos, { sort: "newest", creator: "" }, date.valueOf() + 29 * 86_400_000)).toHaveLength(0);
   });
 
   it("retry terbatas pada error sementara dan tidak mengulangi kuota habis", async () => {

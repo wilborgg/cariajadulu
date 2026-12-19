@@ -2,15 +2,17 @@ import { z } from "zod";
 import type { Feed, Review } from "./adapter";
 
 export const videoFilters = z.object({
-  period: z.enum(["7", "30"]).catch("7"),
   sort: z.enum(["newest", "views"]).catch("newest"),
   creator: z.string().max(100).catch(""),
 });
 
+// Daftar video selalu memakai unggahan 30 hari terakhir; pilihan 7/30 hari sudah dihapus.
+export const periodDays = 30;
+
 export function filterVideos<T extends Review>(videos: T[], input: z.infer<typeof videoFilters>, now = Date.now()): T[] {
   return videos.filter((video) => {
     const elapsed = now - Date.parse(video.publishedAt);
-    return elapsed >= 0 && elapsed <= Number(input.period) * 86_400_000 &&
+    return elapsed >= 0 && elapsed <= periodDays * 86_400_000 &&
       (!input.creator || video.creator === input.creator);
   }).sort((a, b) => {
     const byDate = Date.parse(b.publishedAt) - Date.parse(a.publishedAt);

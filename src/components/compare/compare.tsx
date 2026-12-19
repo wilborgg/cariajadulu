@@ -7,8 +7,8 @@ import { updateSelections, useSelections } from "@/components/layout/providers";
 import { useCopy, useLocale } from "@/components/layout/locale";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/sections";
-import { imageLabel, ModelCredit, PhoneImage, PhonePrice } from "@/components/phone/card";
-import { getModel3d, getPhone, phones } from "@/lib/data/catalog";
+import { imageLabel, PhoneImage, PhonePrice } from "@/components/phone/card";
+import { getPhone, phones } from "@/lib/data/catalog";
 import { formatPrice, formatSpec, specGroupsFor } from "@/lib/data/labels";
 import type { Phone } from "@/lib/data/schema";
 import { compareLimit, compareSlugs, toggleCompared } from "@/lib/storage/selections";
@@ -113,18 +113,18 @@ export function CompareView({ shared, onClose }: { shared?: string[]; onClose: (
               <thead><tr>
                 <th scope="col"><span className="sr-only">{t("Spesifikasi", "Specs")}</span>
                   <span className="compare-legend" aria-hidden="true">Label seperti <b>Terbesar</b> cuma membandingkan data yang tersedia.</span></th>
-                {selected.map((phone) => { const model = getModel3d(phone.slug); return <th scope="col" key={phone.slug}>
+                {selected.map((phone) => <th scope="col" key={phone.slug}>
                   <div className="compare-product">
                     <div className="compare-thumb"><PhoneImage phone={phone} /></div>
                     <div className="compare-product-copy">
                       <span className="compare-brand">{phone.brand}</span>
                       <Link className="compare-name" href={"/phones/" + phone.slug} onClick={onClose}>{phone.name}</Link>
                       <span className="compare-price">{formatPrice(phone.priceIdr, locale)}</span>
-                      <small>{model ? <ModelCredit model={model} /> : imageLabel(phone, locale)}</small>
+                      <small>{imageLabel(phone, locale)}</small>
                     </div>
                     <Button size="icon" variant="ghost" className="compare-remove" aria-label={t("Hapus ", "Remove ") + phone.name} onClick={() => toggle(phone.slug)}><X size={17} aria-hidden="true" /></Button>
                   </div>
-                </th>; })}
+                </th>)}
               </tr></thead>
               {(!differentOnly || pricesDiffer) && <tbody>
                 <tr className="group-row"><th scope="rowgroup" colSpan={selected.length + 1}>Harga</th></tr>

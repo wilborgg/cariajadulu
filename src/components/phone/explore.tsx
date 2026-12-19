@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Empty } from "@/components/ui/sections";
 import { phones } from "@/lib/data/catalog";
-import { filterKeys, filterPhones, parseFilters, type Filters } from "@/lib/data/filters";
+import { activeSort, defaultSort, filterKeys, filterPhones, hasRelevance, parseFilters, parseSort, type Filters } from "@/lib/data/filters";
 import { localize, type Locale } from "@/lib/i18n";
 import { budgets, englishBudgets, needLabelsFor, formatPrice, formatNumber } from "@/lib/data/labels";
 import { brands, type Need } from "@/lib/data/schema";
@@ -97,10 +97,11 @@ export function ExploreCatalog() {
   const result = filterPhones(phones, filters);
 
   function replace(values: Partial<Filters>, reset = false) {
+    const next = Object.fromEntries(filterKeys.map((key) => [key, key in values ? values[key] : reset ? undefined : filters[key]])) as Filters;
     const params = new URLSearchParams();
     for (const key of filterKeys) {
-      const value = key in values ? values[key] : reset ? undefined : filters[key];
-      if (value && !(key === "sort" && value === "name")) params.set(key, String(value));
+      const value = next[key];
+      if (value && !(key === "sort" && value === defaultSort(next))) params.set(key, String(value));
     }
     window.history.pushState(null, "", "/explore" + (params.size ? "?" + params.toString() : ""));
     setVisible(9);
@@ -138,8 +139,9 @@ export function ExploreCatalog() {
         <div className="catalog-toolbar">
           <PhoneSearch key={filters.q ?? ""} initial={filters.q} onQuery={(q) => replace({ q })} />
           <label className="field catalog-sort">{t("Urutkan", "Sort by")}
-            <select value={filters.sort} onChange={(event) => replace({ sort: parseFilters({ get: () => event.target.value }).sort })}>
-              <option value="name">{t("Demo, lalu A–Z", "Demo, then A–Z")}</option><option value="price-asc">{t("Harga terendah", "Lowest price")}</option>
+            <select value={activeSort(filters)} onChange={(event) => replace({ sort: parseSort(event.target.value) })}>
+              {hasRelevance(filters) && <option value="relevance">{t("Paling relevan", "Most relevant")}</option>}
+              <option value="name">{t("Nama A–Z", "Name A–Z")}</option><option value="price-asc">{t("Harga terendah", "Lowest price")}</option>
               <option value="price-desc">{t("Harga tertinggi", "Highest price")}</option><option value="newest">{t("Rilis terbaru", "Newest release")}</option>
             </select>
           </label>

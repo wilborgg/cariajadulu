@@ -1,12 +1,14 @@
 import { z } from "zod";
-import { demoSlugs, searchPhones } from "./catalog";
+import { searchPhones } from "./catalog";
 import { budgets, type Budget } from "./labels";
-import { brands, needKeys, type Phone } from "./schema";
+import { brands, needKeys, type Need, type Phone } from "./schema";
 
 const integer = z.coerce.number().int().positive().max(100_000_000).optional().catch(undefined);
 const optionalQuery = z.string().trim().max(100).optional().catch(undefined);
 const budgetKeys = Object.keys(budgets) as [Budget, ...Budget[]];
-const demoSet = new Set<string>(demoSlugs);
+export const sortKeys = ["relevance", "name", "price-asc", "price-desc", "newest"] as const;
+export type Sort = (typeof sortKeys)[number];
+const sortSchema = z.enum(sortKeys).optional().catch(undefined);
 const schema = z.object({
   q: optionalQuery,
   brand: z.enum(brands).optional().catch(undefined),
@@ -14,21 +16,54 @@ const schema = z.object({
   need: z.enum(needKeys).optional().catch(undefined),
   chipset: optionalQuery,
   maxPrice: integer, ram: integer, storage: integer, battery: integer, refresh: integer, year: integer,
-  sort: z.enum(["name", "price-asc", "price-desc", "newest"]).default("name").catch("name"),
+  sort: sortSchema,
 });
 export type Filters = z.infer<typeof schema>;
 export const filterKeys = Object.keys(schema.shape) as (keyof Filters)[];
 export const parseFilters = (params: { get(name: string): string | null }) =>
   schema.parse(Object.fromEntries(filterKeys.map((key) => [key, params.get(key) || undefined])));
+export const parseSort = (value: string) => sortSchema.parse(value);
+
+// Batas "Baterai besar": HP berlabel ini harus punya baterai minimal 5.000 mAh.
+export const bigBatteryMah = 5000;
+
+// Kebutuhan yang punya urutan spesifikasi sendiri. Fotografi dan Flagship tetap urut nama.
+const relevanceNeeds = new Set<Need>(["battery-life", "compact", "gaming", "content-creator", "daily-driver", "best-value"]);
+export const hasRelevance = (filters: Filters) =>
+  Boolean((filters.need && relevanceNeeds.has(filters.need)) || filters.battery || filters.refresh || filters.ram || filters.storage);
+export const defaultSort = (filters: Filters): Sort => hasRelevance(filters) ? "relevance" : "name";
+// Urutan yang benar-benar dipakai, sehingga label di pilihan Urutkan selalu sesuai isi daftar.
+export function activeSort(filters: Filters): Sort {
+  if (!filters.sort) return defaultSort(filters);
+  return filters.sort === "relevance" && !hasRelevance(filters) ? "name" : filters.sort;
+}
+
+const descending = (left: number | null, right: number | null) => (right ?? -Infinity) - (left ?? -Infinity);
+const ascending = (left: number | null, right: number | null) => (left ?? Infinity) - (right ?? Infinity);
+
+// "Paling relevan": spesifikasi yang paling sesuai dengan kebutuhan atau filter minimal tampil lebih dulu.
+function compareRelevance(a: Phone, b: Phone, filters: Filters) {
+  if (filters.need === "battery-life" || filters.battery) return descending(a.specs.batteryMah, b.specs.batteryMah);
+  if (filters.need === "compact") return ascending(a.specs.weightG, b.specs.weightG);
+  if (filters.need === "gaming") return descending(a.specs.ramGb, b.specs.ramGb) || descending(a.specs.refreshHz, b.specs.refreshHz);
+  if (filters.need === "content-creator") return descending(a.specs.storageGb, b.specs.storageGb);
+  if (filters.need === "daily-driver") return descending(a.specs.batteryMah, b.specs.batteryMah);
+  if (filters.need === "best-value") return ascending(a.priceIdr, b.priceIdr);
+  if (filters.refresh) return descending(a.specs.refreshHz, b.specs.refreshHz);
+  if (filters.ram) return descending(a.specs.ramGb, b.specs.ramGb);
+  if (filters.storage) return descending(a.specs.storageGb, b.specs.storageGb);
+  return 0;
+}
 
 export function filterPhones(catalog: Phone[], filters: Filters) {
   const range = filters.budget ? budgets[filters.budget] : undefined;
+  const sort = activeSort(filters);
   const result = searchPhones(filters.q ?? "", catalog).filter((p) =>
     (!range || p.priceIdr !== null && p.priceIdr >= range.min && p.priceIdr <= range.max) &&
     (!filters.maxPrice || p.priceIdr !== null && p.priceIdr <= filters.maxPrice) &&
     (!filters.brand || p.brand === filters.brand) &&
     (!filters.need || p.needs.includes(filters.need) &&
-      (filters.need !== "battery-life" || p.specs.batteryMah !== null && p.specs.batteryMah >= 6000)) &&
+      (filters.need !== "battery-life" || p.specs.batteryMah !== null && p.specs.batteryMah >= bigBatteryMah)) &&
     (!filters.chipset || p.specs.chipset === filters.chipset) &&
     (!filters.ram || p.specs.ramGb === filters.ram) &&
     (!filters.storage || p.specs.storageGb === filters.storage) &&
@@ -37,26 +72,11 @@ export function filterPhones(catalog: Phone[], filters: Filters) {
     (!filters.year || p.releaseDate?.startsWith(String(filters.year))),
   );
   return result.sort((a, b) => {
-    if (filters.sort === "price-asc") return (a.priceIdr ?? Infinity) - (b.priceIdr ?? Infinity);
-    if (filters.sort === "price-desc") return (b.priceIdr ?? -Infinity) - (a.priceIdr ?? -Infinity);
-    if (filters.sort === "newest") return (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "");
-    // With a use-case or minimum specification selected, show the strongest
-    // matching specifications first. Explicit price/date sorts still win.
-    const descending = (left: number | null, right: number | null) => (right ?? -Infinity) - (left ?? -Infinity);
-    const ascending = (left: number | null, right: number | null) => (left ?? Infinity) - (right ?? Infinity);
-    let relevance = 0;
-    if (filters.need === "battery-life" || filters.battery) relevance = descending(a.specs.batteryMah, b.specs.batteryMah);
-    else if (filters.need === "compact") relevance = ascending(a.specs.weightG, b.specs.weightG);
-    else if (filters.need === "gaming") relevance = descending(a.specs.ramGb, b.specs.ramGb) || descending(a.specs.refreshHz, b.specs.refreshHz);
-    else if (filters.need === "content-creator") relevance = descending(a.specs.storageGb, b.specs.storageGb);
-    else if (filters.need === "daily-driver") relevance = descending(a.specs.batteryMah, b.specs.batteryMah);
-    else if (filters.need === "best-value") relevance = ascending(a.priceIdr, b.priceIdr);
-    else if (filters.refresh) relevance = descending(a.specs.refreshHz, b.specs.refreshHz);
-    else if (filters.ram) relevance = descending(a.specs.ramGb, b.specs.ramGb);
-    else if (filters.storage) relevance = descending(a.specs.storageGb, b.specs.storageGb);
+    if (sort === "price-asc") return (a.priceIdr ?? Infinity) - (b.priceIdr ?? Infinity);
+    if (sort === "price-desc") return (b.priceIdr ?? -Infinity) - (a.priceIdr ?? -Infinity);
+    if (sort === "newest") return (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "");
+    const relevance = sort === "relevance" ? compareRelevance(a, b, filters) : 0;
     if (relevance) return relevance;
-    const demoOrder = Number(demoSet.has(b.slug)) - Number(demoSet.has(a.slug));
-    if (demoOrder) return demoOrder;
     if ((a.priceIdr === null) !== (b.priceIdr === null)) return a.priceIdr === null ? 1 : -1;
     return a.name.localeCompare(b.name, "id");
   });

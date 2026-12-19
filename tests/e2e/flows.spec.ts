@@ -36,7 +36,8 @@ test("Trending memuat tanpa key, pencarian global, autocomplete dan riwayat", as
   await expect(page).toHaveURL(/\/phones\/samsung-galaxy-s25-ultra$/);
   await expect(page.getByRole("heading", { name: "Samsung Galaxy S25 Ultra", level: 1 })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Jejak halaman" }).getByRole("link", { name: "Samsung" })).toHaveAttribute("href", "/explore?brand=Samsung");
-  await expect(page.getByRole("img", { name: "Pratinjau model 3D · Samsung Galaxy S25 Ultra" })).toBeVisible();
+  await expect(page.locator("#model-3d").getByRole("img", { name: "Foto produk Samsung Galaxy S25 Ultra" })).toBeVisible();
+  await expect(page.locator("#model-3d").getByRole("button", { name: "Buka viewer 3D" })).toBeVisible();
   await expect(page.locator("#model-3d").getByRole("link", { name: "hb animation" })).toHaveAttribute("href", "https://sketchfab.com/hb_animation");
   await expect(page.locator(".detail-copy").getByText(/^Harga per \d{1,2} \w+ 2026\*$/)).toBeVisible();
   await expect(page.locator(".detail-copy").getByText("*Harga dapat berubah sewaktu-waktu.")).toBeVisible();
@@ -151,7 +152,8 @@ test("Trending memberikan filter kreator dan konteks ketika API belum disiapkan"
   await expect(page.getByRole("navigation", { name: "Bagian Trending" }).getByRole("link", { name: "Video" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByText("Belum terhubung", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "30 hari" })).toHaveCount(0);
-  await expect(page.getByText("Periode dan urutan tayangan tersedia saat YouTube terhubung.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "7 hari" })).toHaveCount(0);
+  await expect(page.getByText("Urutan tayangan tersedia saat YouTube terhubung.")).toBeVisible();
   await page.getByLabel("Kreator", { exact: true }).selectOption("GadgetIn");
   await expect(page.getByRole("link", { name: /iPhone 16e Review: Who Are You\?/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "HP di katalog yang ikut dibahas" })).toBeVisible();
@@ -182,11 +184,11 @@ test("SRV-03 dan SRV-04 · chipset di baris sendiri serta tanggal harga di kartu
   const card = page.locator(".phone-card").filter({ has: page.getByRole("heading", { name: "Apple iPhone 17", exact: true }) });
   await expect(card.locator(".card-chipset")).toHaveText("Apple A19");
   await expect(card.locator(".price-date")).toHaveText("Harga per 18 Desember 2026*");
-  await page.goto("/compare?phones=poco-x7-pro-5g,apple-iphone-16e");
+  await page.goto("/compare?phones=poco-x7-pro-5g,google-pixel-9");
   const dialog = page.getByRole("dialog", { name: "Bandingkan HP" });
   const priceRow = dialog.getByRole("row", { name: /Harga referensi/ });
   await expect(priceRow).toContainText("Harga per 9 Desember 2026*");
-  await expect(priceRow).toContainText("Harga Indonesia belum terverifikasi.");
+  await expect(priceRow).toContainText("Harga resmi di Indonesia belum tersedia.");
   await expect(dialog.getByText("*Harga dapat berubah sewaktu-waktu.")).toBeVisible();
 });
 
@@ -223,7 +225,9 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await page.route("https://sketchfab.com/models/**", (route) => route.fulfill({ body: "<h1>Sketchfab</h1>", contentType: "text/html" }));
   await page.goto("/phones/apple-iphone-18-pro-max");
   const gallery = page.locator("#model-3d");
-  await expect(gallery.getByRole("img")).toBeVisible();
+  await expect(gallery.getByRole("img", { name: "Foto produk Apple iPhone 18 Pro Max" })).toBeVisible();
+  await expect(gallery.getByRole("link", { name: "Foto: GSMArena" })).toHaveAttribute("href", /gsmarena\.com/);
+  await expect(gallery.getByRole("button", { name: /Tampak (depan|belakang)/ })).toHaveCount(0);
   await expect(gallery.locator("iframe")).toHaveCount(0);
   await expect(gallery.getByRole("link", { name: "Ranguel" })).toHaveAttribute("href", "https://sketchfab.com/Ranguel");
   await expect(gallery.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
@@ -237,6 +241,32 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await expect(gallery.getByRole("button", { name: "Buka viewer 3D" })).toHaveCount(0);
   await page.goto("/phones/samsung-galaxy-z-fold8");
   await expect(gallery).toContainText("Ilustrasi netral");
+  await expect(gallery).not.toContainText("Model 3D belum tersedia");
+  // Kartu HP ber-model 3D memakai foto GSMArena seperti HP lain, tetap dengan lencana 3D.
+  await page.goto("/explore");
+  const card = page.locator(".phone-card").filter({ has: page.getByRole("heading", { name: "Apple iPhone 16", exact: true }) });
+  await expect(card.locator("img[data-photo]")).toHaveCount(1);
+  await expect(card.locator(".art-badge")).toHaveText("3D");
+  await expect(card).not.toContainText("Sketchfab");
+});
+
+test("Katalog memakai urutan Paling relevan saat filter kebutuhan aktif", async ({ page }) => {
+  await page.goto("/explore");
+  const sort = page.getByLabel("Urutkan");
+  await expect(sort).toHaveValue("name");
+  await expect(sort.locator('option[value="relevance"]')).toHaveCount(0);
+  await page.goto("/explore?need=battery-life");
+  await expect(sort).toHaveValue("relevance");
+  await expect(sort.locator("option:checked")).toHaveText("Paling relevan");
+  await sort.selectOption("name");
+  await expect(page).toHaveURL(/sort=name/);
+  await sort.selectOption("relevance");
+  await expect(page).not.toHaveURL(/sort=/);
+  await page.goto("/");
+  await expect(page.getByRole("group", { name: "Periode unggahan" })).toHaveCount(0);
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("navigation", { name: "Jelajahi" }).getByRole("link")).toHaveCount(4);
+  await expect(footer.getByRole("navigation", { name: "Info" }).getByRole("link")).toHaveCount(4);
 });
 
 test("navigasi utama tersedia dan Trending tetap aktif di tab Rekomendasi", async ({ page }) => {

@@ -1,32 +1,32 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { allPhones, creators, curated, demoSlugs, getModel3d, getPhone, matchVideoPhone, models3d, phones, recommendations, searchPhones } from "@/lib/data/catalog";
-import { filterPhones, parseFilters } from "@/lib/data/filters";
-import { budgets } from "@/lib/data/labels";
-import { creatorSchema, curatedSchema, phoneSchema, recommendationSchema } from "@/lib/data/schema";
+import { creators, curated, getModel3d, getPhone, matchVideoPhone, models3d, phones, recommendations, searchPhones } from "@/lib/data/catalog";
+import { activeSort, bigBatteryMah, filterPhones, parseFilters } from "@/lib/data/filters";
+import { budgets, formatPriceNote } from "@/lib/data/labels";
+import { brands, creatorSchema, curatedSchema, phoneSchema, recommendationSchema } from "@/lib/data/schema";
 import { recommend, type Preferences } from "@/lib/finder/recommend";
 import phoneRows from "@/data/phones.json";
 import creatorRows from "@/data/creators.json";
 import curatedRows from "@/data/curated.json";
 import recommendationRows from "@/data/recommendations.json";
 
+const filtered = (query: string) => filterPhones(phones, parseFilters(new URLSearchParams(query)));
+
 describe("Katalog JSON", () => {
   it("memvalidasi katalog, sumber, pilihan tim, ID dan merek", () => {
     expect(phoneRows.every((row) => phoneSchema.safeParse(row).success)).toBe(true);
     expect(creatorRows.every((row) => creatorSchema.safeParse(row).success)).toBe(true);
     expect(curatedSchema.safeParse(curatedRows).success).toBe(true);
-    expect(allPhones).toHaveLength(79);
     expect(phones).toHaveLength(79);
-    expect(phones.map((phone) => phone.slug)).toEqual(expect.arrayContaining([...demoSlugs]));
     expect(getPhone("advan-x1")?.name).toBe("Advan X1");
     expect(new Set(phones.map((phone) => phone.slug)).size).toBe(phones.length);
-    expect(new Set(phones.map((phone) => phone.brand)).size).toBeGreaterThan(2);
+    expect(new Set(phones.map((phone) => phone.brand))).toEqual(new Set(brands));
     expect(creators).toHaveLength(7);
     expect(curated.phones.every((pick) => getPhone(pick.slug))).toBe(true);
     expect(curated.videos.every((video) => !video.phoneSlug || getPhone(video.phoneSlug))).toBe(true);
   });
 
-  it("memvalidasi rekomendasi GadgetIn, aset 3D berlisensi, dan foto GSMArena sementara", () => {
+  it("memvalidasi rekomendasi GadgetIn, aset 3D berlisensi, dan foto GSMArena", () => {
     expect(recommendationSchema.safeParse(recommendationRows).success).toBe(true);
     expect(recommendations.categories).toHaveLength(12);
     const picks = recommendations.categories.flatMap((category) => category.picks);
@@ -34,22 +34,23 @@ describe("Katalog JSON", () => {
     expect(picks.every((pick) => getPhone(pick.slug))).toBe(true);
     expect(recommendations.categories[0].picks).toEqual([]);
     expect(models3d).toHaveLength(7);
-    expect(models3d.slice(0, 3).every((model) => demoSlugs.some((slug) => slug === model.slug))).toBe(true);
     expect(new Set(models3d.map((model) => model.slug)).size).toBe(models3d.length);
     expect(models3d.every((model) => getPhone(model.slug) && model.license === "CC BY 4.0" && existsSync("public" + model.poster) && (!model.front || existsSync("public" + model.front)))).toBe(true);
     expect(getModel3d("apple-iphone-18-pro-max")?.author).toBe("Ranguel");
     expect(getModel3d("poco-x7-pro-5g")).toBeUndefined();
-    const photos = allPhones.filter((phone) => phone.image.src.startsWith("https://"));
+    // HP yang punya model 3D tetap punya foto GSMArena, sama seperti HP lain.
+    expect(models3d.every((model) => getPhone(model.slug)?.image.src.startsWith("https://fdn2.gsmarena.com/"))).toBe(true);
+    const photos = phones.filter((phone) => phone.image.src.startsWith("https://"));
     expect(photos.length).toBeGreaterThan(60);
     expect(photos.every((phone) => phone.image.credit === "Foto: GSMArena" && phone.image.sourceUrl?.startsWith("https://www.gsmarena.com/"))).toBe(true);
-    expect(allPhones.filter((phone) => !phone.image.src.startsWith("https://")).every((phone) => phone.image.src === "/images/phone-neutral.svg")).toBe(true);
+    expect(phones.filter((phone) => !phone.image.src.startsWith("https://")).every((phone) => phone.image.src === "/images/phone-neutral.svg")).toBe(true);
   });
 
-  it("model demo memiliki spesifikasi lengkap, harga bersumber, dan foto GSMArena", () => {
-    const demo = ["apple-iphone-duo", "apple-iphone-18-pro-max", "apple-iphone-18-pro",
+  it("10 HP flagship terbaru memiliki spesifikasi lengkap, harga bersumber, dan foto GSMArena", () => {
+    const flagships = ["apple-iphone-duo", "apple-iphone-18-pro-max", "apple-iphone-18-pro",
       "apple-iphone-17-pro-max", "apple-iphone-17-pro", "apple-iphone-17",
       "samsung-galaxy-s26-ultra", "samsung-galaxy-s26-plus", "samsung-galaxy-s26", "samsung-galaxy-s26-fe"];
-    for (const slug of demo) {
+    for (const slug of flagships) {
       const phone = getPhone(slug);
       expect(phone?.priceIdr, slug).toBeGreaterThan(0);
       expect(phone?.priceSource?.url, slug).toMatch(/^https:\/\//);
@@ -64,18 +65,25 @@ describe("Katalog JSON", () => {
     expect(budgets["over-12"]).toEqual({ label: "> Rp12 juta", min: 12_000_001, max: Infinity });
   });
 
-  it("urutan default mendahulukan model demo, lalu nama A–Z per kelompok", () => {
-    const result = filterPhones(allPhones, parseFilters(new URLSearchParams("")));
-    const isDemo = (slug: string) => demoSlugs.some((demo) => demo === slug);
-    expect(result.slice(0, demoSlugs.length).every((phone) => isDemo(phone.slug))).toBe(true);
-    expect(result.slice(demoSlugs.length).every((phone) => !isDemo(phone.slug))).toBe(true);
+  it("menerjemahkan catatan harga tanpa memotong frasa yang lebih panjang", () => {
+    expect(formatPriceNote("Harga mulai · 8 GB / 256 GB", "en")).toBe("Starting price · 8 GB / 256 GB");
+    expect(formatPriceNote("Harga mulai, varian termurah 4 GB / 64 GB", "en")).toBe("Starting price, lowest-priced variant 4 GB / 64 GB");
+    expect(formatPriceNote("Harga tercantum · 8 GB fisik / 128 GB", "en")).toBe("Listed price · 8 GB physical RAM / 128 GB");
+    expect(formatPriceNote("256 GB; daftar harga 8 Desember 2026", "en")).toBe("256 GB; price list of 8 December 2026");
+    const notes = phones.map((phone) => phone.priceSource?.note ?? "").join("\n");
+    for (const odd of ["Harga tampil", "basis katalog", "tidak dirinci", "; daftar 8 Desember"]) expect(notes).not.toContain(odd);
+  });
+
+  it("urutan default Nama A–Z menaruh HP tanpa harga di akhir", () => {
+    const filters = parseFilters(new URLSearchParams(""));
+    expect(activeSort(filters)).toBe("name");
+    const result = filterPhones(phones, filters);
     const firstUnknown = result.findIndex((phone) => phone.priceIdr === null);
-    expect(firstUnknown).toBeGreaterThan(demoSlugs.length);
+    expect(firstUnknown).toBeGreaterThan(0);
     expect(result.slice(firstUnknown).every((phone) => phone.priceIdr === null)).toBe(true);
     const names = (list: typeof result) => list.map((phone) => phone.name);
     const sorted = (list: typeof result) => names(list).toSorted((a, b) => a.localeCompare(b, "id"));
-    expect(names(result.slice(0, demoSlugs.length))).toEqual(sorted(result.slice(0, demoSlugs.length)));
-    expect(names(result.slice(demoSlugs.length, firstUnknown))).toEqual(sorted(result.slice(demoSlugs.length, firstUnknown)));
+    expect(names(result.slice(0, firstUnknown))).toEqual(sorted(result.slice(0, firstUnknown)));
     expect(names(result.slice(firstUnknown))).toEqual(sorted(result.slice(firstUnknown)));
   });
 
@@ -98,9 +106,8 @@ describe("Katalog JSON", () => {
   });
 
   it("menggabungkan filter URL, membatasi budget, dan mengabaikan parameter invalid", () => {
-    const params = new URLSearchParams("need=gaming&maxPrice=3000000&brand=nope&sort=price-asc&ram=invalid");
-    const filters = parseFilters(params);
-    const result = filterPhones(allPhones, filters);
+    const filters = parseFilters(new URLSearchParams("need=gaming&maxPrice=3000000&brand=nope&sort=price-asc&ram=invalid"));
+    const result = filterPhones(phones, filters);
     expect(filters.brand).toBeUndefined();
     expect(filters.ram).toBeUndefined();
     expect(result.length).toBeGreaterThanOrEqual(3);
@@ -108,25 +115,35 @@ describe("Katalog JSON", () => {
     expect(result.map((phone) => phone.priceIdr)).toEqual(result.map((phone) => phone.priceIdr).toSorted((a, b) => a! - b!));
   });
 
-  it("mendahulukan kapasitas baterai pada filter kebutuhan dan menghormati urutan eksplisit", () => {
-    const results = filterPhones(allPhones, parseFilters(new URLSearchParams("need=battery-life")));
-    expect(results.every((phone) => phone.specs.batteryMah !== null && phone.specs.batteryMah >= 6000)).toBe(true);
-    expect(results.map((phone) => phone.specs.batteryMah)).toEqual(
-      results.map((phone) => phone.specs.batteryMah).toSorted((a, b) => b! - a!),
-    );
+  it("Baterai besar minimal 5.000 mAh dan urutan Paling relevan hanya aktif saat dibutuhkan", () => {
+    expect(activeSort(parseFilters(new URLSearchParams("need=battery-life")))).toBe("relevance");
+    const results = filtered("need=battery-life");
+    expect(results).toHaveLength(41);
+    expect(results.every((phone) => phone.specs.batteryMah !== null && phone.specs.batteryMah >= bigBatteryMah)).toBe(true);
+    for (const slug of ["redmi-note-14", "oppo-reno13-5g", "vivo-y19s", "realme-c75x"]) {
+      expect(results.some((phone) => phone.slug === slug), slug).toBe(true);
+    }
+    expect(results.map((phone) => phone.specs.batteryMah)).toEqual(results.map((phone) => phone.specs.batteryMah).toSorted((a, b) => b! - a!));
     expect(results[0].specs.batteryMah).toBe(10000);
-    const byPrice = filterPhones(allPhones, parseFilters(new URLSearchParams("need=battery-life&sort=price-asc")));
-    expect(byPrice.map((phone) => phone.priceIdr ?? Infinity)).toEqual(
-      byPrice.map((phone) => phone.priceIdr ?? Infinity).toSorted((a, b) => a - b),
-    );
-    expect(filterPhones(phones, parseFilters(new URLSearchParams("need=photography")))
-      .some((phone) => phone.slug === "samsung-galaxy-s26-ultra")).toBe(true);
+
+    // Urutan yang dipilih sendiri tetap dipakai, termasuk Nama A–Z.
+    expect(activeSort(parseFilters(new URLSearchParams("need=battery-life&sort=name")))).toBe("name");
+    const byName = filtered("need=battery-life&sort=name").filter((phone) => phone.priceIdr !== null).map((phone) => phone.name);
+    expect(byName).toEqual(byName.toSorted((a, b) => a.localeCompare(b, "id")));
+    const byPrice = filtered("need=battery-life&sort=price-asc").map((phone) => phone.priceIdr ?? Infinity);
+    expect(byPrice).toEqual(byPrice.toSorted((a, b) => a - b));
+
+    // Tanpa filter kebutuhan atau spesifikasi yang relevan, pilihan Paling relevan kembali ke nama.
+    expect(activeSort(parseFilters(new URLSearchParams("sort=relevance")))).toBe("name");
+    expect(activeSort(parseFilters(new URLSearchParams("need=photography")))).toBe("name");
+    expect(activeSort(parseFilters(new URLSearchParams("refresh=144")))).toBe("relevance");
+    expect(filtered("need=photography").some((phone) => phone.slug === "samsung-galaxy-s26-ultra")).toBe(true);
   });
 
   it("menghasilkan rekomendasi deterministik dan mengabaikan spesifikasi kosong", () => {
     const input: Preferences = { budget: 3000000, need: "gaming", brand: "POCO", priorities: ["gaming", "display"], storage: 256 };
-    const results = recommend(allPhones, input);
-    expect(results.map((entry) => entry.phone.slug)).toEqual(recommend([...allPhones].reverse(), input).map((entry) => entry.phone.slug));
+    const results = recommend(phones, input);
+    expect(results.map((entry) => entry.phone.slug)).toEqual(recommend([...phones].reverse(), input).map((entry) => entry.phone.slug));
     expect(results[0].phone.slug).toBe("poco-m7-pro-5g");
     const fixture = { ...phones[0], priceIdr: 2000000, needs: ["gaming"] as const,
       specs: { ...phones[0].specs, chipset: null, batteryMah: null, refreshHz: null, storageGb: null } };

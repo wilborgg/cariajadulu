@@ -51,19 +51,21 @@ export const formatTime = (value: string, locale: Locale = "id") =>
     dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta",
   }).format(new Date(value)) + " WIB";
 
+// Frasa panjang ditaruh lebih dulu supaya tidak terpotong oleh frasa pendek saat diterjemahkan.
 const priceNoteTerms = [
-  ["Harga normal toko resmi; varian tidak dirinci pada harga tampil", "Regular official store price. The listing does not specify a variant."],
+  ["Harga normal toko resmi; varian tidak disebutkan", "Regular official store price; variant not specified"],
   ["Harga normal toko resmi", "Regular official store price"],
-  ["Harga mulai, basis katalog", "Starting price, catalog configuration"],
   ["Harga mulai, varian termurah", "Starting price, lowest-priced variant"],
   ["Harga mulai saat peluncuran", "Starting price at launch"],
+  ["Harga mulai", "Starting price"],
   ["Harga perkenalan · saat peluncuran", "Introductory launch price"],
   ["Harga peluncuran", "Launch price"],
   ["Harga halaman produk", "Product page price"],
   ["Harga toko resmi", "Official store price"],
-  ["Harga tampil", "Listed price"],
+  ["Harga tercantum", "Listed price"],
   ["Harga katalog", "Catalog price"],
   ["Harga resmi", "Official price"],
+  ["daftar harga 8 Desember 2026", "price list of 8 December 2026"],
   ["eksklusif online", "online exclusive"],
   ["GB fisik", "GB physical RAM"],
 ] as const;

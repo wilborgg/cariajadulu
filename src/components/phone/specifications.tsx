@@ -12,7 +12,7 @@ export function PhoneFacts({ phone }: { phone: Phone }) {
   return <>
     <div className="detail-meta"><span className="eyebrow">{phone.brand}</span></div>
     <h1>{phone.name}</h1>
-    <p className="muted">{phone.releaseDate ? t("Rilis ", "Released ") + formatDate(phone.releaseDate, locale) : t("Rilis belum terverifikasi", "Release date unverified")}</p>
+    {phone.releaseDate && <p className="muted">{t("Rilis ", "Released ") + formatDate(phone.releaseDate, locale)}</p>}
     <div className="detail-needs">{phone.needs.map((need) => <Link key={need} href={"/explore?need=" + need}>{needLabelsFor(locale)[need]}</Link>)}</div>
   </>;
 }

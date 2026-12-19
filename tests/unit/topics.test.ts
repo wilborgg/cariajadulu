@@ -42,7 +42,7 @@ describe("topik video kreator", () => {
   });
 
   it("memakai merek katalog saat judul cocok dengan HP di katalog", () => {
-    expect(classifyVideo("Review Samsung S26 ULTRA", "samsung-galaxy-s26-ultra"))
+    expect(classifyVideo("Santai pun tetep MENANG - Review Samsung S25 ULTRA", "samsung-galaxy-s25-ultra"))
       .toEqual({ phone: true, brand: "Samsung" });
     expect(classifyVideo("Review Laptop HP OmniBook").phone).toBe(false);
     expect(classifyVideo("Galaxy Watch 9 vs iPhone 18").phone).toBe(true);

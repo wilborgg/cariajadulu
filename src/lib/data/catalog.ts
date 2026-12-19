@@ -7,29 +7,10 @@ import modelRows from "@/data/models-3d.json";
 import { creatorSchema, curatedSchema, model3dSchema, phoneSchema, recommendationSchema, slugSchema, type Phone } from "./schema";
 
 export const phones = z.array(phoneSchema).min(70).max(120).parse(phoneRows);
-export const allPhones = phones;
-// Model demo diprioritaskan pada tampilan awal katalog, tanpa menutup HP lain.
-export const demoSlugs = [
-  "apple-iphone-duo",
-  "apple-iphone-18-pro-max",
-  "apple-iphone-18-pro",
-  "apple-iphone-17-pro-max",
-  "apple-iphone-17-pro",
-  "apple-iphone-17",
-  "samsung-galaxy-s26-ultra",
-  "samsung-galaxy-s26-plus",
-  "samsung-galaxy-s26",
-  "samsung-galaxy-s26-fe",
-] as const;
-const demoSet = new Set<string>(demoSlugs);
-if (!demoSlugs.every((slug) => phones.some((phone) => phone.slug === slug))) {
-  throw new Error("Ada HP demo yang belum tersedia di katalog.");
-}
 export const creators = z.array(creatorSchema).parse(creatorRows);
 export const curated = curatedSchema.parse(curatedRows);
 export const recommendations = recommendationSchema.parse(recommendationRows);
-export const models3d = z.array(model3dSchema).parse(modelRows)
-  .sort((a, b) => Number(demoSet.has(b.slug)) - Number(demoSet.has(a.slug)));
+export const models3d = z.array(model3dSchema).parse(modelRows);
 const bySlug = new Map(phones.map((phone) => [phone.slug, phone]));
 const modelsBySlug = new Map(models3d.map((model) => [model.slug, model]));
 

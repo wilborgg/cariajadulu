@@ -16,15 +16,14 @@ export function Gallery({ phone }: { phone: Phone }) {
     {model ? <Viewer3d model={model} phone={phone} /> :
       <div className={"gallery-art" + (photo ? " gallery-photo" : "")}><PhoneImage phone={phone} /></div>}
     <figcaption>
-      {model ? <>
-        <ModelCredit model={model} />
+      {photo
+        ? phone.image.sourceUrl ? <a className="text-link" href={phone.image.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {credit} <ArrowUpRight size={13} aria-hidden="true" /></a> : credit
+        : t("Ilustrasi netral", "Generic illustration")}
+      {model && <>
+        <span className="block mt-1">{t("Model 3D: ", "3D model: ")}<ModelCredit model={model} /></span>
         <span className="block mt-1">{t("Model komunitas. Warna dan dimensi dapat berbeda dari produk.", "Community model. Color and dimensions may differ from the product.")}</span>
-      </> : photo ? <>
-        {phone.image.sourceUrl ? <a className="text-link" href={phone.image.sourceUrl} target="_blank" rel="noopener noreferrer">
-          {credit} <ArrowUpRight size={13} aria-hidden="true" /></a> : credit}
-        <span className="block mt-1">{t("Foto dipakai sementara untuk keperluan tugas kuliah. Model 3D belum tersedia.",
-          "Photo used temporarily for coursework. 3D model unavailable.")}</span>
-      </> : t("Ilustrasi netral · Model 3D belum tersedia", "Generic illustration · 3D model unavailable")}
+      </>}
     </figcaption>
   </figure>;
 }
