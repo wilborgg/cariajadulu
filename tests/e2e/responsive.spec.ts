@@ -9,7 +9,7 @@ const comparePath = "/explore?compare=1&phones=poco-x7-pro-5g,samsung-galaxy-s25
 const routes = [
   ["beranda", "/"], ["trending", "/trending"], ["rekomendasi", "/trending/rekomendasi"], ["explore", "/explore"],
   ["detail", "/phones/poco-x7-pro-5g"], ["compare", comparePath],
-  ["finder", "/smart-finder"], ["privacy", "/privacy"], ["model-3d", "/phones/apple-iphone-18-pro-max"],
+  ["finder", "/explore?finder=1"], ["privacy", "/privacy"], ["model-3d", "/phones/apple-iphone-18-pro-max"],
 ] as const;
 
 for (const width of [360, 390, 768, 1024, 1440, 1920]) {
@@ -65,7 +65,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
     }
-    await page.goto("/smart-finder");
+    await page.goto("/explore?finder=1");
     await page.getByRole("button", { name: "Lanjut" }).click();
     await expect(page.getByRole("heading", { name: "Apa kebutuhan utamamu?" })).toBeFocused();
     await expect(page.getByRole("progressbar", { name: "Progres Smart Finder" })).toHaveAttribute("aria-valuenow", "2");

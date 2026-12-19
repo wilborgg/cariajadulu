@@ -78,7 +78,7 @@ function Hero({ video }: { video: Review | undefined }) {
             {tries.map((phone) => <Link key={phone.slug} className="hero-chip" href={"/explore?" + new URLSearchParams({ q: phone.name })}>{phone.name}</Link>)}
           </p>}
           <div className="hero-actions">
-            <Link className="pill-cta" href="/smart-finder">Coba Smart Finder<span className="pill-cta-icon"><ArrowRight size={17} aria-hidden="true" /></span></Link>
+            <Link className="pill-cta" href="/explore?finder=1">Coba Smart Finder<span className="pill-cta-icon"><ArrowRight size={17} aria-hidden="true" /></span></Link>
             <Link className="ghost-cta" href="/trending">Lihat yang lagi dibahas</Link>
           </div>
         </div>
@@ -124,7 +124,7 @@ function FinderTeaser() {
         </li>
       </ol>
       <div className="teaser-cta">
-        <Link className="pill-cta pill-cta-primary" href="/smart-finder">Mulai Smart Finder<span className="pill-cta-icon"><ArrowRight size={17} aria-hidden="true" /></span></Link>
+        <Link className="pill-cta pill-cta-primary" href="/explore?finder=1">Mulai Smart Finder<span className="pill-cta-icon"><ArrowRight size={17} aria-hidden="true" /></span></Link>
       </div>
     </section>
   );
@@ -137,7 +137,7 @@ function ClosingBand() {
         <h2 id="closing-title">Masih bingung? Cari aja dulu.</h2>
         <p>Jawab 3 pertanyaan singkat, kami saring dari {phones.length} HP di katalog.</p>
         <div className="hero-actions">
-          <Link className="pill-cta" href="/smart-finder">Mulai Smart Finder<span className="pill-cta-icon"><ArrowRight size={17} aria-hidden="true" /></span></Link>
+          <Link className="pill-cta" href="/explore?finder=1">Mulai Smart Finder<span className="pill-cta-icon"><ArrowRight size={17} aria-hidden="true" /></span></Link>
           <Link className="ghost-cta" href="/explore">Buka katalog</Link>
         </div>
       </div>

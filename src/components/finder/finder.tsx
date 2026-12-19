@@ -1,25 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Info, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Info, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { needIcons } from "@/components/home/need-icons";
-import { ComparisonTray } from "@/components/phone/actions";
-import { PhoneCard, priceNote } from "@/components/phone/card";
 import { Button } from "@/components/ui/button";
-import { Empty } from "@/components/ui/sections";
 import { phones } from "@/lib/data/catalog";
 import { formatPrice, needLabels } from "@/lib/data/labels";
 import { brands, needKeys } from "@/lib/data/schema";
-import { cheapestFirst, recommend, type Preferences } from "@/lib/finder/recommend";
+import { cheapestFirst, type Answers, type Preferences, type Priority } from "@/lib/finder/recommend";
+
+// Smart Finder kini menjadi panel di atas Katalog. Jawabannya diterapkan sebagai filter Katalog biasa, jadi
+// hasilnya tampil di daftar katalog yang sama dan bisa diubah lewat sidebar filter.
 
 const initial: Preferences = { budget: 3_000_000, need: "daily-driver", brand: "", priorities: [], storage: 0 };
-const priorities = [["gaming", "Gaming"], ["camera", "Kamera"], ["battery", "Baterai"], ["display", "Layar"]] as const;
+export const priorityLabels: Record<Priority, string> = { gaming: "Gaming", camera: "Kamera", battery: "Baterai", display: "Layar" };
+const priorities = Object.entries(priorityLabels) as [Priority, string][];
 const limits = [2_000_000, 3_000_000, 5_000_000, 8_000_000, 12_000_000, 25_000_000];
 const storages = [0, 64, 128, 256, 512];
-// Jumlah hasil yang tampil sebelum tombol Tampilkan semua.
-const firstResults = 5;
 const steps = [
   { title: "Budget maksimal", hint: "Batas harga, atau ketik angkamu sendiri.", question: "Berapa budget maksimalmu?" },
   { title: "Kebutuhan utama", hint: "Gaming, kamera, baterai, atau buat sehari-hari.", question: "Apa kebutuhan utamamu?" },
@@ -27,65 +26,89 @@ const steps = [
 ];
 
 const storageText = (value: number) => value ? "Min. " + value + " GB" : "Bebas";
-const priorityText = (values: Preferences["priorities"]) =>
+export const priorityText = (values: readonly Priority[]) =>
   values.length ? priorities.filter(([key]) => values.includes(key)).map(([, label]) => label).join(", ") : "Tidak ada";
 
-export function Finder() {
+export type FinderView = "wizard" | "summary" | "closed";
+
+type FinderProps = {
+  view: FinderView;
+  answers: Answers;
+  // Benar jika jawaban sebelumnya masih terpasang sebagai filter, sehingga tombol di kepala panel menjadi "Batal".
+  hasAnswers: boolean;
+  // Kalimat urutan hanya tampil saat daftar memakai urutan Paling relevan.
+  ordered: boolean;
+  onOpen: () => void;
+  onApply: (answers: Preferences) => void;
+  onSkip: () => void;
+  onCancel: () => void;
+  onEdit: () => void;
+  onClose: () => void;
+};
+
+export function CatalogFinder({ view, answers, hasAnswers, ordered, onOpen, onApply, onSkip, onCancel, onEdit, onClose }: FinderProps) {
+  if (view === "closed") {
+    return <section className="catalog-finder catalog-finder-bar" aria-labelledby="smart-finder-title">
+      <div>
+        <h2 id="smart-finder-title"><Sparkles size={20} aria-hidden="true" />Smart Finder</h2>
+        <p>Smart Finder menyaring katalog sesuai jawabanmu dan menjelaskan kenapa tiap HP cocok.</p>
+      </div>
+      <Button id="smart-finder-open" variant="secondary" onClick={onOpen}>Coba Smart Finder</Button>
+    </section>;
+  }
+  if (view === "summary") {
+    const order = !ordered ? "" : (answers.priorities.length ? "Hasil diurutkan dari prioritasmu, lalu " : "Hasil diurutkan dari ") +
+      (cheapestFirst(answers.need) ? "harga terendah. " : "harga yang paling dekat dengan budget. ");
+    return <section className="catalog-finder catalog-finder-bar" aria-labelledby="smart-finder-title">
+      <div>
+        <h2 id="smart-finder-title" tabIndex={-1}><Sparkles size={20} aria-hidden="true" />Smart Finder</h2>
+        <p>{order}Jawabanmu tampil sebagai filter aktif di bawah.</p>
+      </div>
+      <div className="catalog-finder-actions">
+        <Button variant="secondary" onClick={onEdit}>Ubah jawaban</Button>
+        <Button variant="ghost" onClick={onClose}>Tutup</Button>
+      </div>
+    </section>;
+  }
+  return <section className="catalog-finder" aria-labelledby="smart-finder-title">
+    <div className="catalog-finder-head">
+      <div>
+        <h2 id="smart-finder-title" tabIndex={-1}><Sparkles size={20} aria-hidden="true" />Smart Finder</h2>
+        <p>Jawab tiga langkah singkat. Kami saring dari {phones.length} HP di katalog sesuai budget dan prioritasmu.</p>
+      </div>
+      <Button variant="ghost" onClick={hasAnswers ? onCancel : onSkip}>{hasAnswers ? "Batal" : "Lewati, lihat semua HP"}</Button>
+    </div>
+    <Wizard answers={answers} onApply={onApply} />
+  </section>;
+}
+
+function Wizard({ answers, onApply }: { answers: Answers; onApply: (answers: Preferences) => void }) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(0);
-  const [input, setInput] = useState<Preferences>(initial);
-  const [expanded, setExpanded] = useState(false);
+  // Jawaban sebelumnya diambil dari filter yang sedang aktif.
+  const [input, setInput] = useState<Preferences>(() => ({
+    budget: answers.budget ?? initial.budget, need: answers.need ?? initial.need, brand: answers.brand ?? initial.brand,
+    priorities: [...answers.priorities], storage: answers.storage ?? initial.storage,
+  }));
   const heading = useRef<HTMLHeadingElement>(null);
-  const grid = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const complete = step === steps.length;
-  const results = complete ? recommend(phones, input) : [];
   const enter = direction === 0 || reduced ? false : { opacity: 0, y: 8 };
   const settle = { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] as const } };
   const summaries = [formatPrice(input.budget), needLabels[input.need],
     [input.brand || "Semua merek", storageText(input.storage), priorityText(input.priorities)].join(" · ")];
 
   function jump(next: number) {
-    setExpanded(false);
+    if (next === steps.length) {
+      onApply(input);
+      return;
+    }
     setDirection(next > step ? 1 : -1);
     setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
   }
-  function showAll() {
-    setExpanded(true);
-    // Fokus pindah ke hasil pertama yang baru muncul, karena tombolnya hilang setelah diklik.
-    requestAnimationFrame(() => grid.current?.querySelectorAll(".finder-match")[firstResults]?.querySelector<HTMLElement>("a, button")?.focus());
-  }
   function reset() {
     setInput(initial);
     jump(0);
-  }
-
-  if (complete) {
-    return (
-      <motion.section className="finder-result" initial={enter} animate={settle} aria-labelledby="finder-result-title">
-        <Button variant="ghost" className="finder-back" onClick={() => jump(0)}><ArrowLeft size={17} aria-hidden="true" /> Ubah pilihan</Button>
-        <h2 id="finder-result-title" tabIndex={-1} ref={heading}>Rekomendasi untukmu</h2>
-        <div className="finder-chips">
-          <span>Budget maks. {formatPrice(input.budget)}</span><span>{needLabels[input.need]}</span>
-          <span>{input.brand || "Semua merek"}</span><span>{input.storage ? "Penyimpanan min. " + input.storage + " GB" : "Penyimpanan bebas"}</span>
-          {input.priorities.length > 0 && <span>Prioritas: {priorityText(input.priorities)}</span>}
-          <Button variant="ghost" size="small" onClick={reset}><RotateCcw size={15} aria-hidden="true" /> Reset</Button>
-        </div>
-        <p className="finder-count"><strong>{results.length} HP cocok</strong>, diurutkan dari skor kecocokan tertinggi, lalu {cheapestFirst(input) ? "harga terendah" : "harga yang paling dekat dengan budget-mu"}. Spesifikasi yang belum tersedia tidak dihitung. {priceNote[0]}</p>
-        {results.length ? <>
-          <div className="product-grid finder-grid" ref={grid}>
-            {(expanded ? results : results.slice(0, firstResults)).map(({ phone, reasons }) => <div className="finder-match" key={phone.slug}><PhoneCard phone={phone} reasons={reasons} /></div>)}
-          </div>
-          {!expanded && results.length > firstResults && <div className="load-more">
-            <Button variant="secondary" onClick={showAll}>Tampilkan semua {results.length} HP</Button>
-          </div>}
-        </> : <Empty title="Belum ada kandidat di dalam budget" action={<Button onClick={() => jump(0)}>Ubah budget</Button>}>
-          Naikkan batas harga untuk melihat lebih banyak pilihan yang memiliki harga referensi.
-        </Empty>}
-        <ComparisonTray />
-      </motion.section>
-    );
   }
 
   return (
@@ -150,8 +173,7 @@ export function Finder() {
                   </>}
                 </motion.div>
                 <div className="finder-nav">
-                  {step > 0 ? <Button type="button" variant="secondary" onClick={() => jump(step - 1)}><ArrowLeft size={17} aria-hidden="true" /> Kembali</Button>
-                    : <Link className="more-link" href="/explore">Lihat katalog dulu</Link>}
+                  {step > 0 && <Button type="button" variant="secondary" onClick={() => jump(step - 1)}><ArrowLeft size={17} aria-hidden="true" /> Kembali</Button>}
                   <span className="spacer" />
                   {step === steps.length - 1 && <Button type="button" variant="ghost" onClick={reset}>Reset</Button>}
                   <Button variant="primary" type="submit">{step === steps.length - 1 ? "Lihat rekomendasi" : "Lanjut"} <ArrowRight size={17} aria-hidden="true" /></Button>
@@ -163,7 +185,7 @@ export function Finder() {
       </div>
       <aside className="finder-aside" aria-label="Ringkasan pilihan">
         <div className="finder-summary">
-          <h2>Pilihanmu</h2>
+          <h3>Pilihanmu</h3>
           <dl>
             <div><dt>Budget</dt><dd>{formatPrice(input.budget)}</dd></div>
             <div><dt>Kebutuhan</dt><dd>{needLabels[input.need]}</dd></div>

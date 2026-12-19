@@ -719,7 +719,7 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
 .finder-nav .spacer { flex: 1; }
 .finder-aside { position: sticky; top: 6rem; display: grid; gap: 1rem; }
 .finder-summary { padding: 1.25rem 1.5rem; border-radius: 1.5rem; background: var(--surface); box-shadow: var(--shadow-card); }
-.finder-summary h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; }
+.finder-summary h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; }
 .finder-summary dl { display: grid; margin-top: .75rem; }
 .finder-summary dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .625rem 0; border-top: 1px solid var(--line); font-size: .875rem; }
 .finder-summary dt { color: var(--ink-3); }
@@ -734,6 +734,16 @@ body:has(.compare-tray) .toast-region { bottom: calc(max(.75rem, env(safe-area-i
 .finder-chips > span { padding: .375rem .875rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .875rem; }
 .finder-count { margin-block: 1.25rem; color: var(--ink-2); font-size: .9375rem; }
 .finder-count strong { color: var(--ink); }
+/* Smart Finder sebagai panel di atas Katalog: pertanyaan, ringkasan jawaban, atau bar ringkas. */
+.catalog-finder { display: grid; gap: 1.25rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); padding: clamp(1rem, 2.5vw, 1.5rem); border-radius: 1.75rem; background: var(--tint); }
+.catalog-finder h2 { display: flex; align-items: center; gap: .5rem; font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -.02em; scroll-margin-top: 7rem; }
+.catalog-finder h2 svg { flex: none; color: var(--accent-button); }
+.catalog-finder p { margin-top: .35rem; max-width: 46rem; color: var(--ink-2); }
+.catalog-finder-head, .catalog-finder-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.catalog-finder-head { align-items: flex-start; }
+.catalog-finder-head > div, .catalog-finder-bar > div:first-child { flex: 1 1 22rem; min-width: 0; }
+.catalog-finder-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.catalog-finder .finder-aside { top: 7rem; }
 .card-reasons { display: grid; gap: .375rem; padding-top: .625rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .8125rem; line-height: 1.45; }
 .card-reasons li { display: flex; align-items: flex-start; gap: .5rem; }
 .card-reasons svg { flex: none; margin-top: .15rem; color: var(--good); }

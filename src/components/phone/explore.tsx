@@ -1,16 +1,17 @@
 "use client";
 
 import { useCopy, useLocale } from "@/components/layout/locale";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X, SearchX } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Empty } from "@/components/ui/sections";
 import { phones } from "@/lib/data/catalog";
-import { activeSort, defaultSort, filterKeys, filterPhones, hasRelevance, parseFilters, parseSort, type Filters } from "@/lib/data/filters";
+import { activeSort, defaultSort, filterKeys, filterPhones, hasRelevance, parseFilters, parseSort, prioritiesOf, type Filters } from "@/lib/data/filters";
+import { matchReasons, type Answers, type Preferences } from "@/lib/finder/recommend";
+import { CatalogFinder, priorityText, type FinderView } from "@/components/finder/finder";
 import { localize, type Locale } from "@/lib/i18n";
 import { budgets, englishBudgets, needLabelsFor, formatPrice, formatNumber } from "@/lib/data/labels";
 import { brands, type Need } from "@/lib/data/schema";
@@ -27,7 +28,7 @@ const filterOptionsFor = (locale: Locale): FilterField[] => [
   { name: "need", kind: "chips", columns: 2, icons: true, label: localize(locale, ["Kebutuhan", "Use case"]), options: Object.entries(needLabelsFor(locale)) },
   { name: "chipset", kind: "select", label: "Chipset", options: present(phones.map((phone) => phone.specs.chipset)).sort().map((value): [string, string] => [value, value]) },
   { name: "ram", kind: "chips", columns: 3, label: localize(locale, ["RAM fisik", "Physical RAM"]), options: present(phones.map((phone) => phone.specs.ramGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
-  { name: "storage", kind: "chips", columns: 2, label: localize(locale, ["Penyimpanan", "Storage"]), options: present(phones.map((phone) => phone.specs.storageGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
+  { name: "storage", kind: "chips", columns: 2, label: localize(locale, ["Penyimpanan minimal", "Minimum storage"]), options: present(phones.map((phone) => phone.specs.storageGb)).sort((a, b) => a - b).map((v): [string, string] => [String(v), v + " GB"]) },
   { name: "battery", kind: "select", label: localize(locale, ["Baterai minimal", "Minimum battery"]), options: [4500, 5000, 5500, 6000, 6500].map((v): [string, string] => [String(v), formatNumber(v, locale) + " mAh"]) },
   { name: "refresh", kind: "chips", columns: 3, label: localize(locale, ["Refresh rate minimal", "Minimum refresh rate"]), options: [90, 120, 144].map((v): [string, string] => [String(v), v + " Hz"]) },
   { name: "year", kind: "chips", columns: 2, label: localize(locale, ["Tahun rilis", "Release year"]), options: present(phones.map((phone) => phone.releaseDate?.slice(0, 4) ?? null)).sort().reverse().map((v): [string, string] => [v, v]) },
@@ -95,6 +96,12 @@ export function ExploreCatalog() {
   const [changed, setChanged] = useState(false);
   const reduced = useReducedMotion();
   const result = filterPhones(phones, filters);
+  // Panel Smart Finder: pertanyaan (finder=1), ringkasan jawaban (finder=hasil), atau bar ringkas saat ditutup.
+  const finderView: FinderView = filters.finder === "1" ? "wizard" : filters.finder === "hasil" ? "summary" : "closed";
+  const answers: Answers = { budget: filters.maxPrice, need: filters.need, brand: filters.brand, priorities: prioritiesOf(filters), storage: filters.storage };
+  const hasAnswers = Boolean(filters.maxPrice && filters.need);
+  // Elemen yang difokuskan setelah URL berubah, supaya fokus keyboard tidak hilang saat panel berganti tampilan.
+  const focusNext = useRef<string | null>(null);
 
   function replace(values: Partial<Filters>, reset = false) {
     const next = Object.fromEntries(filterKeys.map((key) => [key, key in values ? values[key] : reset ? undefined : filters[key]])) as Filters;
@@ -110,8 +117,20 @@ export function ExploreCatalog() {
   function apply(data: FormData) {
     const values = Object.fromEntries(data.entries());
     const parsed = parseFilters({ get: (key) => values[key]?.toString() ?? null });
-    replace({ ...parsed, q: filters.q, sort: filters.sort }, true);
+    // Prioritas dan panel Smart Finder tidak ada di form filter, jadi dipertahankan.
+    replace({ ...parsed, q: filters.q, sort: filters.sort, priority: filters.priority, finder: filters.finder }, true);
     setDialog(false);
+  }
+  function finder(view: Filters["finder"], focus: string) {
+    focusNext.current = focus;
+    replace({ finder: view });
+  }
+  function applyFinder(input: Preferences) {
+    focusNext.current = "smart-finder-title";
+    replace({
+      budget: undefined, maxPrice: input.budget, need: input.need, brand: (input.brand || undefined) as Filters["brand"],
+      storage: input.storage || undefined, priority: input.priorities.join(",") || undefined, sort: undefined, finder: "hasil",
+    });
   }
   function reset() {
     replace({}, true);
@@ -119,16 +138,27 @@ export function ExploreCatalog() {
   }
 
   const paramsKey = search.toString();
-  const chips = filterKeys.flatMap((key) => {
+  useEffect(() => {
+    if (!focusNext.current) return;
+    document.getElementById(focusNext.current)?.focus();
+    focusNext.current = null;
+  }, [paramsKey]);
+  const chips = filterKeys.flatMap((key): { key: keyof Filters; label: string }[] => {
     const value = filters[key];
-    if (!value || key === "sort") return [];
+    if (!value || key === "sort" || key === "finder") return [];
+    if (key === "priority") return [{ key, label: t("Prioritas: ", "Priority: ") + priorityText(prioritiesOf(filters)) }];
+    if (key === "storage") return [{ key, label: t("Min. ", "Min. ") + value + " GB" }];
     const field = filterOptionsFor(locale).find((option) => option.name === key);
     const label = field?.options.find(([option]) => option === String(value))?.[1] ??
       (key === "maxPrice" ? t("Maks. ", "Max. ") + formatPrice(Number(value), locale) : String(value));
     return [{ key, label }];
   });
 
-  return (
+  return (<>
+    <CatalogFinder view={finderView} answers={answers} hasAnswers={hasAnswers} ordered={activeSort(filters) === "relevance"}
+      onOpen={() => finder(hasAnswers ? "hasil" : "1", "smart-finder-title")} onApply={applyFinder}
+      onSkip={() => finder(undefined, "smart-finder-open")} onCancel={() => finder("hasil", "smart-finder-title")}
+      onEdit={() => finder("1", "smart-finder-title")} onClose={() => finder(undefined, "smart-finder-open")} />
     <div className="catalog-layout">
       <aside className="filter-sidebar" aria-label={t("Filter smartphone", "Phone filters")}>
         <div className="filter-head"><h2>Filter</h2><span>{t("Pilih lalu terapkan", "Choose, then apply")}</span></div>
@@ -170,17 +200,17 @@ export function ExploreCatalog() {
             <motion.div className="grid-cell" key={phone.slug} animate={{ opacity: 1, y: 0 }}
               initial={!reduced && (changed || index >= 9) ? { opacity: 0, y: 10 } : false}
               transition={{ duration: 0.24, delay: (index % 9) * 0.035, ease: [0.23, 1, 0.32, 1] }}>
-              <PhoneCard phone={phone} />
+              <PhoneCard phone={phone} reasons={finderView === "summary" ? matchReasons(phone, answers, locale) : undefined} />
             </motion.div>))}
           </div>
           {visible < result.length && <div className="load-more"><Button variant="secondary" onClick={() => setVisible((count) => count + 9)}>{t("Muat lebih banyak", "Load more")}</Button></div>}
         </> : <Empty title={t("Nggak ada HP yang cocok", "No matching phones")} icon={SearchX}
           action={<div className="actions center"><Button variant="primary" onClick={reset}>{t("Reset filter", "Reset filters")}</Button>
-            <Button asChild variant="secondary"><Link href="/smart-finder">{t("Coba Smart Finder", "Try Smart Finder")}</Link></Button></div>}>
+            {finderView === "closed" && <Button variant="secondary" onClick={() => finder("1", "smart-finder-title")}>{t("Coba Smart Finder", "Try Smart Finder")}</Button>}</div>}>
           {t("Coba longgarkan budget atau hapus salah satu filter.", "Loosen the budget or remove one of the filters.")}
         </Empty>}
         <ComparisonTray />
       </div>
     </div>
-  );
+  </>);
 }

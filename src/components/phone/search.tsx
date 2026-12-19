@@ -76,7 +76,7 @@ export function PhoneSearch({ mode = "inline", initial = "", onNavigate, onQuery
         {matches.length ? <p>Hasil untuk “{trimmed}” · {matches.length} HP</p> : <div className="search-empty">
           <p><strong>Nggak ketemu HP bernama “{trimmed}”</strong></p>
           <p>Cek ejaannya, atau cari pakai merek seperti Samsung atau POCO.</p>
-          <Link className="inline-link" href="/smart-finder" onClick={onNavigate}>Belum tahu namanya? Coba Smart Finder</Link>
+          <Link className="inline-link" href="/explore?finder=1" onClick={onNavigate}>Belum tahu namanya? Coba Smart Finder</Link>
         </div>}
       </div>}
       {expanded && (

@@ -7,7 +7,7 @@ test("Beranda menyaring katalog dari pilihan budget dan kebutuhan", async ({ pag
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "HP viral belum tentu paling cocok.", level: 1 })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Navigasi utama" });
-  await expect(nav.getByRole("link")).toHaveText(["Beranda", "Trending", "Katalog", "Smart Finder"]);
+  await expect(nav.getByRole("link")).toHaveText(["Beranda", "Trending", "Katalog"]);
   await expect(nav.getByRole("link", { name: "Beranda" })).toHaveAttribute("aria-current", "page");
   const budget = page.getByRole("group", { name: "Cari sesuai budget" });
   await budget.getByRole("button", { name: "Rp2–3 juta" }).click();
@@ -69,7 +69,10 @@ test("filter Explore tersimpan di URL dan mendukung reset serta hasil kosong", a
   await search.fill("model tidak tersedia");
   await search.press("Enter");
   await expect(page.getByRole("heading", { name: "Nggak ada HP yang cocok" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Coba Smart Finder" })).toHaveAttribute("href", "/smart-finder");
+  // Tombol di hasil kosong membuka panel Smart Finder di halaman yang sama.
+  await page.locator(".empty").getByRole("button", { name: "Coba Smart Finder" }).click();
+  await expect(page).toHaveURL(/finder=1/);
+  await expect(page.getByRole("heading", { name: "Smart Finder", level: 2 })).toBeFocused();
 });
 
 test("Compare menegakkan batas tiga, dapat dibagikan, dan membuang pilihan", async ({ page, context }) => {
@@ -109,22 +112,33 @@ test("Compare menegakkan batas tiga, dapat dibagikan, dan membuang pilihan", asy
 });
 
 test("Smart Finder dapat dibalik, memberi alasan, lalu kandidat dapat dibandingkan", async ({ page }) => {
+  // Alamat lama Smart Finder diarahkan ke panel Smart Finder di Katalog.
   await page.goto("/smart-finder");
-  await page.getByRole("button", { name: "Rp3.000.000", exact: true }).click();
-  await page.getByRole("button", { name: "Lanjut" }).click();
-  await page.getByRole("button", { name: "Gaming", exact: true }).click();
-  await page.getByRole("button", { name: "Lanjut" }).click();
-  await page.getByRole("button", { name: "Kembali", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Gaming", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Lanjut" }).click();
-  await page.getByLabel("Merek pilihan").selectOption("POCO");
-  await page.getByRole("button", { name: "Lihat rekomendasi" }).click();
-  await expect(page.getByRole("heading", { name: "Rekomendasi untukmu" })).toBeVisible();
+  await expect(page).toHaveURL(/\/explore\?finder=1$/);
+  await expect(page.getByRole("heading", { name: "Katalog HP", level: 1 })).toBeVisible();
+  // Sidebar filter juga punya tombol Gaming, jadi langkah Smart Finder dicari di dalam panel.
+  const panel = page.locator(".catalog-finder");
+  await panel.getByRole("button", { name: "Rp3.000.000", exact: true }).click();
+  await panel.getByRole("button", { name: "Lanjut" }).click();
+  await panel.getByRole("button", { name: "Gaming", exact: true }).click();
+  await panel.getByRole("button", { name: "Lanjut" }).click();
+  await panel.getByRole("button", { name: "Kembali", exact: true }).click();
+  await expect(panel.getByRole("button", { name: "Gaming", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await panel.getByRole("button", { name: "Lanjut" }).click();
+  await panel.getByLabel("Merek pilihan").selectOption("POCO");
+  await panel.getByRole("button", { name: "Lihat rekomendasi" }).click();
+  // Jawaban menjadi filter Katalog biasa dan kartu menjelaskan kenapa HP cocok.
+  await expect(page).toHaveURL(/maxPrice=3000000/);
+  await expect(page).toHaveURL(/need=gaming/);
+  await expect(page).toHaveURL(/brand=POCO/);
+  await expect(page).toHaveURL(/finder=hasil/);
+  await expect(page.getByRole("heading", { name: "Smart Finder", level: 2 })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Hapus filter POCO" })).toBeVisible();
   await expect(page.getByText("Sesuai merek pilihanmu").first()).toBeVisible();
   await page.getByRole("button", { name: "Bandingkan POCO M7 Pro 5G" }).click();
   await page.getByRole("button", { name: "Bandingkan 1 HP" }).click();
   await expect(page.getByRole("dialog")).toContainText("POCO M7 Pro 5G");
-  await expect(page).toHaveURL(/smart-finder$/);
+  await expect(page).toHaveURL(/\/explore\?/);
 });
 
 test("tema terang selalu dipakai, navigasi mobile dan filter sheet berfungsi pada mobile", async ({ page }) => {
@@ -177,7 +191,8 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("button", { name: "Hapus filter Rp3–5 juta" })).toBeVisible();
     await page.goto("/");
     await page.getByRole("link", { name: "Coba Smart Finder" }).click();
-    await expect(page).toHaveURL(/smart-finder$/);
+    await expect(page).toHaveURL(/\/explore\?finder=1$/);
+    await expect(page.getByRole("heading", { name: "Berapa budget maksimalmu?" })).toBeVisible();
   });
 }
 
@@ -259,24 +274,40 @@ test("galeri 3D memuat pemutar setelah diminta, mempertahankan URL, serta mencan
   await expect(card).not.toContainText("Sketchfab");
 });
 
-test("Smart Finder hanya menampilkan HP sesuai kebutuhan, mendahulukan harga dekat budget, dan bisa menampilkan semua", async ({ page }) => {
-  await page.goto("/smart-finder");
-  await page.getByLabel("Atau ketik budget sendiri (Rp)").fill("30000000");
-  await page.getByRole("button", { name: "Lanjut" }).click();
-  await page.getByRole("button", { name: "Flagship", exact: true }).click();
-  await page.getByRole("button", { name: "Lanjut" }).click();
-  await page.getByRole("button", { name: "Lihat rekomendasi" }).click();
-  const matches = page.locator(".finder-match");
-  await expect(matches).toHaveCount(5);
-  await expect(page.locator(".finder-count")).toContainText("lalu harga yang paling dekat dengan budget-mu");
+test("Smart Finder di Katalog: lewati, jawab, ringkasan, ubah jawaban, dan urutan dekat budget", async ({ page }) => {
+  await page.goto("/explore?finder=1");
+  const panel = page.locator(".catalog-finder");
+  // Lewati langsung menampilkan seluruh katalog dan memindahkan fokus ke tombol untuk membuka lagi.
+  await panel.getByRole("button", { name: "Lewati, lihat semua HP" }).click();
+  await expect(page).toHaveURL(/\/explore$/);
+  await expect(page.locator(".results-count")).toContainText("79 smartphone");
+  const open = page.getByRole("button", { name: "Coba Smart Finder" });
+  await expect(open).toBeFocused();
+  await open.click();
+  await expect(page.getByRole("heading", { name: "Smart Finder", level: 2 })).toBeFocused();
+  await panel.getByLabel("Atau ketik budget sendiri (Rp)").fill("30000000");
+  await panel.getByRole("button", { name: "Lanjut" }).click();
+  await panel.getByRole("button", { name: "Flagship", exact: true }).click();
+  await panel.getByRole("button", { name: "Lanjut" }).click();
+  await panel.getByRole("button", { name: "Lihat rekomendasi" }).click();
+  await expect(page).toHaveURL(/finder=hasil/);
+  await expect(panel).toContainText("Hasil diurutkan dari harga yang paling dekat dengan budget.");
+  await expect(page.getByLabel("Urutkan")).toHaveValue("relevance");
+  await expect(page.locator(".results-count")).toContainText("20 smartphone");
   // Keluhan awal: iPhone tidak pernah muncul untuk Flagship dengan budget 30 juta.
-  await expect(matches.getByRole("heading", { name: "Apple iPhone 18 Pro", exact: true })).toBeVisible();
-  const total = Number((await page.locator(".finder-count strong").innerText()).match(/\d+/)?.[0]);
-  expect(total).toBeGreaterThan(5);
-  await page.getByRole("button", { name: "Tampilkan semua " + total + " HP" }).click();
-  await expect(matches).toHaveCount(total);
-  await expect(matches.nth(5).locator("a, button").first()).toBeFocused();
-  await expect(page.getByRole("button", { name: /Tampilkan semua/ })).toHaveCount(0);
+  const firstFive = page.locator(".product-grid .grid-cell").filter({ hasText: "Apple iPhone 18 Pro" });
+  await expect(firstFive.first()).toBeVisible();
+  await expect(page.locator(".product-grid .grid-cell").first()).toContainText("Masuk kurasi kebutuhan flagship");
+  // Ubah jawaban membuka pertanyaan lagi dengan jawaban sebelumnya; Batal kembali ke ringkasan.
+  await panel.getByRole("button", { name: "Ubah jawaban" }).click();
+  await expect(panel.getByLabel("Atau ketik budget sendiri (Rp)")).toHaveValue("30000000");
+  await panel.getByRole("button", { name: "Batal" }).click();
+  await expect(page).toHaveURL(/finder=hasil/);
+  // Tutup menyembunyikan panel dan alasan, tetapi filternya tetap.
+  await panel.getByRole("button", { name: "Tutup" }).click();
+  await expect(page).not.toHaveURL(/finder=/);
+  await expect(page.getByRole("button", { name: "Hapus filter Flagship" })).toBeVisible();
+  await expect(page.getByText("Masuk kurasi kebutuhan flagship")).toHaveCount(0);
 });
 
 test("Katalog memakai urutan Paling relevan saat filter kebutuhan aktif", async ({ page }) => {
@@ -294,7 +325,7 @@ test("Katalog memakai urutan Paling relevan saat filter kebutuhan aktif", async 
   await page.goto("/");
   await expect(page.getByRole("group", { name: "Periode unggahan" })).toHaveCount(0);
   const footer = page.getByRole("contentinfo");
-  await expect(footer.getByRole("navigation", { name: "Jelajahi" }).getByRole("link")).toHaveCount(4);
+  await expect(footer.getByRole("navigation", { name: "Jelajahi" }).getByRole("link")).toHaveCount(3);
   await expect(footer.getByRole("navigation", { name: "Info" }).getByRole("link")).toHaveCount(4);
 });
 

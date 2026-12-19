@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { creators, curated, getModel3d, getPhone, matchVideoPhone, models3d, phones, recommendations, searchPhones } from "@/lib/data/catalog";
-import { activeSort, bigBatteryMah, filterPhones, parseFilters } from "@/lib/data/filters";
+import { activeSort, bigBatteryMah, filterPhones, parseFilters, prioritiesOf } from "@/lib/data/filters";
 import { budgets, formatPriceNote } from "@/lib/data/labels";
 import { brands, creatorSchema, curatedSchema, phoneSchema, recommendationSchema } from "@/lib/data/schema";
-import { recommend, type Preferences } from "@/lib/finder/recommend";
+import { priorityScore, recommend, type Preferences } from "@/lib/finder/recommend";
 import phoneRows from "@/data/phones.json";
 import creatorRows from "@/data/creators.json";
 import curatedRows from "@/data/curated.json";
@@ -155,6 +155,34 @@ describe("Katalog JSON", () => {
     const [result] = recommend([{ ...fixture, needs: [...fixture.needs] }], { ...input, brand: "", priorities: ["gaming", "display", "battery"] });
     expect(result.score).toBe(6);
     expect(result.reasons).toHaveLength(2);
+  });
+
+  it("Smart Finder di Katalog memakai filter biasa, penyimpanan minimal, prioritas, dan urutan dekat budget", () => {
+    // Penyimpanan sekarang minimal, sama seperti di Smart Finder.
+    const storage = filtered("storage=256");
+    expect(storage.length).toBeGreaterThan(0);
+    expect(storage.every((phone) => (phone.specs.storageGb ?? 0) >= 256)).toBe(true);
+    expect(storage.some((phone) => (phone.specs.storageGb ?? 0) > 256)).toBe(true);
+    // Prioritas yang tidak dikenal dibuang dan urutannya dirapikan.
+    expect(parseFilters(new URLSearchParams("priority=battery,foo,gaming,battery")).priority).toBe("gaming,battery");
+    expect(parseFilters(new URLSearchParams("priority=foo")).priority).toBeUndefined();
+    expect(parseFilters(new URLSearchParams("finder=hasil")).finder).toBe("hasil");
+    expect(parseFilters(new URLSearchParams("finder=lain")).finder).toBeUndefined();
+    // Budget maksimal mengaktifkan Paling relevan, dengan harga paling dekat ke budget lebih dulu.
+    expect(activeSort(parseFilters(new URLSearchParams("maxPrice=3000000")))).toBe("relevance");
+    const flagship = filtered("maxPrice=30000000&need=flagship");
+    const prices = flagship.map((phone) => phone.priceIdr!);
+    expect(prices).toEqual([...prices].sort((a, b) => b - a));
+    expect(prices).toEqual(recommend(phones, { budget: 30_000_000, need: "flagship", brand: "", priorities: [], storage: 0 }).map(({ phone }) => phone.priceIdr!));
+    expect(flagship.slice(0, 5).some((phone) => phone.brand === "Apple")).toBe(true);
+    // Hemat tetap dimulai dari harga terendah.
+    const value = filtered("maxPrice=6000000&need=best-value").map((phone) => phone.priceIdr!);
+    expect(value).toEqual([...value].sort((a, b) => a - b));
+    // Prioritas menentukan urutan lebih dulu.
+    const camera = parseFilters(new URLSearchParams("maxPrice=8000000&need=gaming&priority=camera"));
+    const scores = filterPhones(phones, camera).map((phone) => priorityScore(phone, prioritiesOf(camera)));
+    expect(scores).toEqual([...scores].sort((a, b) => b - a));
+    expect(scores[0]).toBeGreaterThan(0);
   });
 
   it("Smart Finder hanya memuat HP sesuai kebutuhan dan mendahulukan harga yang dekat dengan budget", () => {

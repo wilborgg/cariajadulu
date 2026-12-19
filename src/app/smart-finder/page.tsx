@@ -1,14 +1,7 @@
-import { Finder } from "@/components/finder/finder";
-import { PageIntro } from "@/components/ui/sections";
-import { phones } from "@/lib/data/catalog";
-import { pageMetadata } from "@/lib/site";
+import { redirect } from "next/navigation";
 
-export const metadata = pageMetadata("Smart Finder", "/smart-finder");
-
+// Smart Finder kini menjadi panel di Katalog. Alamat lama tetap dipakai di tautan lama dan hasil pencarian,
+// jadi diarahkan ke Katalog dengan panel Smart Finder terbuka.
 export default function SmartFinderPage() {
-  return <div className="wrap page">
-    <PageIntro title={["Bingung pilih HP? Cari yang cocok buat kamu.", "Need a new phone? Find your match."]}
-      description={["Jawab tiga langkah singkat. Kami saring dari " + phones.length + " HP di katalog sesuai budget dan prioritasmu.", "Answer three short steps to filter the catalog by your budget and priorities."]} />
-    <Finder />
-  </div>;
+  redirect("/explore?finder=1");
 }
